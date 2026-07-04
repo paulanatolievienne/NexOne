@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt engineering : 10 techniques qui marchent vraiment | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Rôle, exemples, chaîne de raisonnement, format de sortie : 10 techniques de prompt engineering pour de meilleurs résultats avec une IA.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/prompt-engineering-techniques.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/prompt-engineering-techniques.html">
+  <meta property="og:title" content="Prompt engineering : 10 techniques qui marchent vraiment">
+  <meta property="og:description" content="Rôle, exemples, chaîne de raisonnement, format de sortie : 10 techniques de prompt engineering pour de meilleurs résultats avec une IA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Prompt engineering : 10 techniques qui marchent vraiment",
+    "description": "Rôle, exemples, chaîne de raisonnement, format de sortie : 10 techniques de prompt engineering pour de meilleurs résultats avec une IA.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/prompt-engineering-techniques.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">IA</span>
+      <h1>Prompt engineering : 10 techniques qui marchent vraiment</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Le <strong>prompt engineering</strong>, c'est l'art de formuler une demande à une intelligence artificielle pour obtenir exactement le résultat attendu. Le modèle ne lit pas dans vos pensées : il répond à ce que vous écrivez, ni plus ni moins. Une consigne floue donne une réponse floue, une consigne précise donne une réponse précise. La bonne nouvelle, c'est que quelques techniques de prompt engineering suffisent pour transformer des résultats médiocres en réponses solides et réutilisables. Voici les dix qui font vraiment la différence au quotidien, chacune accompagnée d'un mini-exemple.</p>
+
+        <h2>Pourquoi la formulation change tout</h2>
+        <p>Un modèle de langage prédit la suite la plus probable à partir de votre texte. Si vous restez vague, il comble les trous par des suppositions souvent à côté de vos besoins. Si vous cadrez la demande, vous orientez ces prédictions vers ce que vous voulez réellement. Les techniques qui suivent ne sont pas des astuces magiques : ce sont des façons d'être plus explicite, plus structuré et plus exigeant. Vous pouvez les combiner librement dans un même prompt.</p>
+
+        <h2>Les 10 techniques de prompt engineering</h2>
+
+        <h3>1. Donner un rôle au modèle</h3>
+        <p>Commencer par attribuer une posture oriente le ton, le vocabulaire et le niveau de détail de la réponse. Le modèle adopte le point de vue demandé et filtre ce qui n'est pas pertinent pour ce rôle.</p>
+        <p>Exemple : au lieu de « Explique-moi les sauvegardes de base de données », écrivez « Tu es administrateur système avec dix ans d'expérience. Explique à un développeur junior comment mettre en place une stratégie de sauvegarde fiable. »</p>
+
+        <h3>2. Donner un contexte clair</h3>
+        <p>Le modèle ne connaît ni votre projet, ni votre public, ni vos contraintes. Plus vous donnez de contexte utile, plus la réponse colle à votre situation réelle plutôt qu'à un cas générique.</p>
+        <p>Exemple : « Je rédige un e-mail pour des clients d'un restaurant qui n'ont pas réservé depuis six mois. Le ton doit être chaleureux et court. Propose-moi trois versions. »</p>
+
+        <h3>3. Montrer des exemples (few-shot)</h3>
+        <p>Plutôt que de décrire le résultat voulu, montrez-en un ou deux. Le modèle imite le format et le style des exemples fournis : c'est souvent plus efficace qu'une longue explication.</p>
+        <p>Exemple de prompt few-shot :</p>
+        <pre><code>Transforme chaque produit en slogan court.
+
+Produit : café en grain bio
+Slogan : Le réveil qui respecte la planète.
+
+Produit : thé vert détox
+Slogan : Votre pause sérénité en une tasse.
+
+Produit : chocolat chaud épicé
+Slogan :</code></pre>
+
+        <h3>4. Demander une chaîne de raisonnement</h3>
+        <p>Pour les tâches qui demandent de la logique (calcul, analyse, décision), demandez au modèle de raisonner étape par étape avant de conclure. Ce déroulé réduit les erreurs en évitant les réponses précipitées.</p>
+        <p>Exemple : « Calcule la marge de ce menu. Détaille ton raisonnement étape par étape, puis donne le chiffre final sur une ligne séparée. »</p>
+
+        <h3>5. Imposer un format de sortie</h3>
+        <p>Si vous avez besoin d'un tableau, d'une liste, de JSON ou d'un nombre maximal de phrases, dites-le explicitement. Sans consigne de format, le modèle choisit pour vous, et rarement ce qui vous arrange.</p>
+        <p>Exemple : « Réponds uniquement par un tableau à trois colonnes : tâche, durée estimée, priorité. Pas de texte avant ni après le tableau. »</p>
+
+        <h3>6. Découper la tâche</h3>
+        <p>Une demande énorme en un seul bloc produit souvent une réponse superficielle. Décomposez en étapes, ou enchaînez plusieurs prompts. Vous gardez le contrôle et corrigez le tir à chaque étape.</p>
+        <p>Exemple : au lieu de « Écris-moi un plan marketing complet », commencez par « Liste d'abord les cinq canaux d'acquisition les plus adaptés à un restaurant local. » Vous développerez chaque canal ensuite.</p>
+
+        <h3>7. Poser des contraintes explicites</h3>
+        <p>Ce que vous ne voulez pas est aussi important que ce que vous voulez. Longueur, vocabulaire interdit, public cible, niveau de technicité : nommez vos limites pour éviter les hors-sujets.</p>
+        <p>Exemple : « Résume cet article en cinq points maximum, en moins de cent mots, sans jargon technique, pour un lecteur qui découvre le sujet. »</p>
+
+        <h3>8. Demander au modèle de vérifier son travail</h3>
+        <p>Une fois la première réponse produite, demandez une relecture critique. Le modèle repère souvent ses propres incohérences quand on l'invite à se contrôler.</p>
+        <p>Exemple : « Relis ta réponse précédente, identifie les points discutables ou non vérifiés, et propose une version corrigée. »</p>
+
+        <h3>9. Itérer plutôt que tout attendre du premier coup</h3>
+        <p>Le premier résultat est un brouillon, pas un verdict. Affinez par retours successifs : « plus court », « plus formel », « ajoute un exemple concret ». Chaque ajustement rapproche de la cible sans tout recommencer.</p>
+        <p>Exemple : après une première réponse, « C'est trop long et trop technique. Réécris en deux paragraphes accessibles, en gardant uniquement les idées principales. »</p>
+
+        <h3>10. Éviter l'ambiguïté</h3>
+        <p>Les mots vagues comme « bien », « beaucoup », « rapidement » ou « professionnel » se prêtent à mille interprétations. Remplacez-les par des critères mesurables et des références concrètes.</p>
+        <p>Exemple : au lieu de « Fais un texte professionnel et pas trop long », écrivez « Rédige un texte de 150 mots, au ton formel, à la deuxième personne du pluriel, destiné à des clients professionnels. »</p>
+
+        <h2>Comment combiner ces techniques</h2>
+        <p>Les meilleurs prompts en empilent plusieurs : un rôle, du contexte, un format imposé et des contraintes claires dans une seule consigne. Voici un exemple complet qui réunit plusieurs de ces principes.</p>
+        <pre><code>Tu es rédacteur web spécialisé en restauration.
+Contexte : je gère un bistrot de quartier, clientèle locale.
+Tâche : rédige une fiche de présentation du restaurant.
+Format : un titre, puis trois paragraphes courts.
+Contraintes : 200 mots maximum, ton chaleureux, pas de superlatifs creux.
+Avant de répondre, liste en une phrase l'angle que tu choisis.</code></pre>
+
+        <h2>Conclusion</h2>
+        <p>Le prompt engineering n'a rien d'ésotérique : il s'agit d'être clair, structuré et exigeant. Donnez un rôle, posez le contexte, montrez des exemples, imposez un format, fixez des contraintes, puis itérez. En pratiquant ces dix techniques, vous obtiendrez des réponses nettement plus utiles, plus fiables et plus réutilisables. Commencez par en appliquer deux ou trois dès votre prochain échange avec une IA : la différence est immédiate.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="comment-fonctionne-un-llm.html">Comment fonctionne un LLM ?</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

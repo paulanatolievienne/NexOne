@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lancer un SaaS en solo : la stack minimale en 2026 | Paul-Anatolie Vienne</title>
+  <meta name="description" content="La stack que j'utilise pour passer de l'idée au produit payant sans équipe ni levée de fonds : front, back, automatisation, paiement, déploiement et IA.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/saas-en-solo-stack-minimale.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/saas-en-solo-stack-minimale.html">
+  <meta property="og:title" content="Lancer un SaaS en solo : la stack minimale en 2026">
+  <meta property="og:description" content="De l'idée au produit payant, seul et sans levée : ma stack minimale.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Lancer un SaaS en solo : la stack minimale en 2026",
+    "description": "De l'idée au produit payant, seul et sans levée : ma stack minimale.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/saas-en-solo-stack-minimale.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">SaaS</span>
+      <h1>Lancer un SaaS en solo : la stack minimale en 2026</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 26 juin 2026 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Quand j'ai commencé à construire des produits seul, je passais plus de temps à choisir mes outils qu'à écrire du code utile. Trois ans plus tard, j'ai une conviction simple : un fondateur solo n'a pas besoin d'une infrastructure de licorne. Il a besoin d'une stack qui lui permet de passer de l'idée au premier client payant en quelques semaines, pas en quelques mois.</p>
+
+        <p>Cet article, c'est mon retour d'expérience. La stack que j'utilise aujourd'hui pour bâtir et faire tourner un SaaS solo, brique par brique, sans équipe et sans levée de fonds. C'est exactement avec cette approche que je développe <a href="https://nexone-landing.netlify.app/">NexOne</a>, mon standard téléphonique IA pour restaurants.</p>
+
+        <h2>La philosophie avant les outils</h2>
+
+        <p>Avant de parler technique, le plus important : la mentalité. En solo, votre ressource la plus rare n'est pas l'argent, c'est votre temps et votre attention. Chaque heure passée à configurer Kubernetes pour un produit qui a zéro utilisateur est une heure volée à la seule chose qui compte au début : valider que des gens veulent payer.</p>
+
+        <p>Ma règle est devenue une obsession : faire simple, livrer vite, éviter la sur-ingénierie. Tant que je n'ai pas la preuve que le marché veut mon produit, je refuse de construire pour une échelle que je n'ai pas encore atteinte. La sur-ingénierie est la maladie préférée des indie hackers qui aiment coder plus qu'ils n'aiment vendre. On scale après avoir validé, jamais avant.</p>
+
+        <h2>Le front : rester proche du HTML</h2>
+
+        <p>Pour la partie visible, je commence presque toujours par du HTML, CSS et JavaScript classiques. Pour une landing page ou un MVP, un framework lourd est souvent une dette inutile. Si l'application devient plus interactive, je passe à un framework léger comme Astro, SvelteKit ou un React minimal, mais jamais avant d'en avoir réellement besoin.</p>
+
+        <p>Côté hébergement, Netlify ou Vercel font tout le travail : déploiement automatique à chaque <em>push</em> sur le dépôt, HTTPS gratuit, distribution mondiale via CDN. Je connecte mon dépôt, je pousse mon code, le site est en ligne. Aucun serveur à administrer, aucune mise à jour de sécurité à gérer à la main. Pour un fondateur seul, c'est exactement le bon niveau d'abstraction.</p>
+
+        <h2>Le back et la base de données : Supabase</h2>
+
+        <p>C'est probablement la brique qui a le plus changé ma façon de travailler. Supabase me donne d'un coup une base PostgreSQL, une authentification complète, du stockage de fichiers, des API générées automatiquement et des fonctions serverless. Tout ce que je devais autrefois assembler à la main, et sécuriser, est là dès le premier jour.</p>
+
+        <p>L'authentification, à elle seule, fait gagner des semaines. Inscription, connexion, réinitialisation de mot de passe, connexion via Google : c'est livré et testé. Le fait que ce soit du vrai PostgreSQL me rassure aussi pour la suite. Si un jour je dois migrer, je pars sur une base standard, pas sur un format propriétaire qui me piège. Je détaille la comparaison dans mon article Supabase vs Firebase, mais pour un SaaS solo, mon choix par défaut est Supabase.</p>
+
+        <h2>L'automatisation : n8n comme colonne vertébrale</h2>
+
+        <p>Voici la pièce que beaucoup oublient. Un SaaS, ce n'est pas qu'une interface et une base de données : c'est une foule de petites tâches qui doivent s'enchaîner. Envoyer un e-mail de bienvenue, prévenir Slack d'un nouveau paiement, relancer un utilisateur inactif, synchroniser deux services.</p>
+
+        <p>Plutôt que de coder chacune de ces tâches, je les orchestre dans n8n. C'est un outil d'automatisation visuelle, open source, que j'héberge moi-même. Je relie mes briques entre elles avec des scénarios, et je garde la possibilité d'insérer du code quand le no-code atteint ses limites. Cette approche hybride est, pour moi, le vrai super-pouvoir du fondateur solo en 2026 : je délègue à des automatisations ce que j'aurais dû coder, et je garde mon énergie pour le cœur du produit.</p>
+
+        <h2>L'IA : une API LLM plutôt qu'un modèle maison</h2>
+
+        <p>L'intelligence artificielle est aujourd'hui une brique comme une autre, accessible via une simple API. La règle reste la même : ne réinventez rien. Entraîner ou héberger son propre modèle quand on est seul est presque toujours une erreur de priorité. Je consomme un LLM via son API, je paie à l'usage, et je me concentre sur la qualité de mes <em>prompts</em> et sur l'expérience que je construis autour.</p>
+
+        <p>Pour <a href="https://nexone-landing.netlify.app/">NexOne</a>, c'est exactement ce schéma : le moteur de compréhension du langage repose sur une API LLM, et toute ma valeur est dans la manière dont je l'intègre au parcours d'un restaurateur, pas dans le modèle lui-même. Un conseil tiré de l'expérience : isolez vos appels IA derrière votre propre couche, pour pouvoir changer de fournisseur sans réécrire la moitié de votre application.</p>
+
+        <h2>Le paiement : Stripe, sans hésiter</h2>
+
+        <p>Pour encaisser, Stripe est le standard et il n'y a pas vraiment de débat. Abonnements, paiements ponctuels, périodes d'essai, facturation : tout est prévu, documenté et fiable. Avec Stripe Checkout, je délègue carrément la page de paiement à un écran hébergé par Stripe, ce qui m'évite de manipuler des données bancaires et allège énormément ma charge de conformité.</p>
+
+        <p>Un point que je répète souvent : la première version de votre facturation doit être bête et simple. Un ou deux forfaits, une page de paiement, un webhook qui débloque l'accès. On peaufine les essais gratuits, les coupons et les paliers une fois qu'on a de vrais clients, pas avant.</p>
+
+        <h2>Les e-mails transactionnels</h2>
+
+        <p>Trop de fondateurs envoient leurs e-mails depuis leur propre serveur et finissent en spam. Pour les messages transactionnels, confirmations, réinitialisations de mot de passe, factures, j'utilise un service dédié comme Resend ou Postmark. La délivrabilité est meilleure, et je branche ces envois directement dans mes scénarios n8n. Un compte, une clé d'API stockée en variable d'environnement, et c'est réglé.</p>
+
+        <h2>L'analytics : mesurer sans s'enterrer</h2>
+
+        <p>Au début, on n'a pas besoin d'un tableau de bord avec deux cents métriques. On a besoin de savoir trois choses : combien de personnes visitent, combien s'inscrivent, et combien paient. Un outil léger et respectueux de la vie privée comme Plausible suffit largement pour le trafic. Pour le comportement dans l'application, je préfère poser quelques événements bien choisis plutôt que de tout instrumenter. Mesurer ce qui guide une décision, ignorer le reste.</p>
+
+        <h2>Les assistants IA de code : mon coéquipier invisible</h2>
+
+        <p>Impossible de parler de stack solo en 2026 sans parler des assistants IA de code. Ils ont transformé ce qu'une seule personne peut produire. Je les utilise pour générer du code répétitif, déboguer plus vite, explorer une bibliothèque que je ne connais pas, ou écrire mes premiers tests.</p>
+
+        <p>Une précision honnête : ils accélèrent, ils ne remplacent pas la compréhension. Je relis tout ce qu'ils produisent, surtout sur l'authentification, la gestion des accès et les paiements, là où une erreur coûte cher. Et je ne laisse jamais une clé d'API ou un secret traîner dans le code : tout passe par des variables d'environnement. L'assistant IA est un excellent coéquipier junior, à condition de garder la responsabilité finale.</p>
+
+        <h2>Récapitulatif de la stack</h2>
+
+        <ul>
+          <li><strong>Front</strong> : HTML/CSS/JS ou framework léger, hébergé sur Netlify ou Vercel.</li>
+          <li><strong>Back et base de données</strong> : Supabase (PostgreSQL, auth, stockage, API).</li>
+          <li><strong>Automatisation</strong> : n8n auto-hébergé pour orchestrer les tâches.</li>
+          <li><strong>IA</strong> : une API LLM consommée à l'usage, isolée derrière sa propre couche.</li>
+          <li><strong>Paiement</strong> : Stripe avec Checkout et webhooks.</li>
+          <li><strong>E-mails</strong> : un service transactionnel dédié type Resend ou Postmark.</li>
+          <li><strong>Analytics</strong> : Plausible et quelques événements clés.</li>
+          <li><strong>Productivité</strong> : assistants IA de code, relus systématiquement.</li>
+        </ul>
+
+        <h2>Ce que cette stack vous achète vraiment</h2>
+
+        <p>Cette stack minimale n'est pas la plus impressionnante sur le papier. Elle ne fera rêver personne dans une discussion d'architecture. Mais elle a une qualité décisive pour un fondateur seul : elle me laisse passer l'essentiel de mon temps sur le produit et sur les clients, pas sur la plomberie.</p>
+
+        <p>Le no-code et les services gérés ne sont pas un aveu de faiblesse, ce sont des leviers. Ils me permettent de tester une idée vite, de la jeter si elle ne prend pas, et de remettre une couche d'ingénierie classique uniquement là où la traction le justifie. La complexité, ça se mérite. On ajoute de la sophistication quand un vrai problème de croissance l'exige, jamais par anticipation ou par confort intellectuel.</p>
+
+        <p>Si je devais résumer trois ans d'essais et d'erreurs en une phrase : choisissez les outils qui vous rapprochent du premier client payant, et méfiez-vous de tout ce qui vous en éloigne. Le reste, vous l'ajouterez plus tard, quand vous aurez gagné le droit de scaler.</p>
+      </div>
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="supabase-vs-firebase-mvp.html">Supabase vs Firebase : lequel pour un MVP ?</a></li>
+          <li><a href="n8n-automatisation-sans-code.html">n8n : automatiser sans (presque) coder</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠ Remplace nexone-landing.netlify.app par ton vrai domaine -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nexone-landing.netlify.app/</loc>
+    <lastmod>2026-06-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url><loc>https://nexone-landing.netlify.app/mentions-legales.html</loc><priority>0.2</priority></url>
+  <url><loc>https://nexone-landing.netlify.app/confidentialite.html</loc><priority>0.2</priority></url>
+  <url><loc>https://nexone-landing.netlify.app/cgu.html</loc><priority>0.2</priority></url>
+</urlset>

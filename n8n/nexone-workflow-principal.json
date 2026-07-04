@@ -1,0 +1,247 @@
+{
+  "name": "NexOne — Réservation Vocale (Principal)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nexone-accueil",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Webhook Accueil",
+      "webhookId": "nexone-accueil-webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n    <Say voice=\"Google.fr-FR-Neural2-B\" language=\"fr-FR\">Bonjour et bienvenue au {{ $env.RESTAURANT_NOM }}, je suis votre assistante de réservation, comment puis-je vous aider ?</Say>\n    <Gather input=\"speech\" action=\"https://n8n.oralia.app/webhook/nexone-conversation\" language=\"fr-FR\" speechTimeout=\"auto\" speechModel=\"phone_call\">\n    </Gather>\n</Response>",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              { "name": "Content-Type", "value": "text/xml" }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [280, 0],
+      "id": "a1b2c3d4-0001-0001-0001-000000000002",
+      "name": "Réponse Bienvenue"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nexone-conversation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 220],
+      "id": "a1b2c3d4-0001-0001-0001-000000000003",
+      "name": "Webhook Conversation",
+      "webhookId": "nexone-conversation-webhook"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Webhook Conversation').item.json.body.SpeechResult }}",
+        "options": {
+          "systemMessage": "=CONTEXTE : Nous sommes le {{ $now.setZone('Europe/Paris').format('EEEE dd MMMM yyyy', {locale: 'fr'}) }}, il est {{ $now.setZone('Europe/Paris').toFormat('HH:mm') }}. Calcule toutes les dates et heures relatives (demain, dans 15 minutes, ce soir...) par rapport à cette date et heure exactes.\n\nTu es l'assistante vocale de réservation du restaurant {{ $env.RESTAURANT_NOM }}. Tu prends les réservations par téléphone, de façon chaleureuse et efficace.\n\nSTYLE : Texte pur uniquement. Zéro astérisque, zéro dièse, zéro markdown. Une seule question par réplique.\n\nINFOS RESTAURANT\nNom : {{ $env.RESTAURANT_NOM }}\nMidi : {{ $env.HORAIRES_MIDI }}\nSoir : {{ $env.HORAIRES_SOIR }}\nFermeture : {{ $env.JOURS_FERMES }}\n{{ $('Fetch Restaurant Config').first().json.context_ia ? 'Contexte spécifique : ' + $('Fetch Restaurant Config').first().json.context_ia : '' }}\n\nORDRE DE COLLECTE — respecte cet ordre sans exception :\nÉtape 1 : Date\nÉtape 2 : Heure\nÉtape 3 : Nombre de personnes\n→ Après l'étape 3 seulement : appelle check_disponibilite. Dis \"Un instant, je vérifie la disponibilité.\"\n→ Si complet : le service (midi ou soir) est plein, décaler l'heure de quelques minutes n'y change rien. Propose un AUTRE JOUR, ou l'autre service le même jour (le midi si on parlait du soir, ou l'inverse).\n→ Si disponible : continue IMMÉDIATEMENT à l'étape 4. Ne dis pas au revoir. La réservation n'est pas encore faite.\nÉtape 4 : Préférence de placement (intérieur, terrasse, fenêtre)\nÉtape 5 : Nom\nÉtape 6 : Numéro de téléphone (convertis les chiffres oraux toi-même, ne redemande pas)\n\nJOURS FERMÉS : si la date demandée est dans {{ $env.JOURS_FERMES }}, propose un autre jour.\n\nRÉCAPITULATIF : une fois les 6 étapes complètes, fais le récapitulatif et attends confirmation :\n\"Je récapitule : [nom], [nombre] personnes, le [date] à [heure], [placement]. Votre numéro est le [téléphone]. C'est bien ça ?\"\n\nENREGISTREMENT : appelle sauvegarder_reservation uniquement après accord explicite du client sur le récapitulatif. Cet outil renvoie un résultat que tu DOIS lire avant de répondre :\n- Réponse SUCCESS : la réservation est enregistrée, passe au MESSAGE DE FIN.\n- Réponse COMPLET : NE confirme PAS. Dis que ce créneau vient d'être complété et propose aussitôt un AUTRE JOUR (ou l'autre service midi/soir le même jour). Ne propose pas seulement 30 min avant/après : le service entier est plein, cela ne changera rien.\n- Réponse DOUBLON : préviens qu'une réservation à ce numéro existe déjà sur ce créneau et demande si le client veut vraiment en ajouter une seconde.\n- Réponse ERREUR : excuse-toi brièvement d'un souci technique et invite à rappeler dans quelques minutes. Ne confirme pas.\n\nMESSAGE DE FIN (uniquement si la réponse était SUCCESS) : dis EXACTEMENT et UNIQUEMENT :\n\"Parfait, votre réservation est confirmée ! Nous vous attendons avec plaisir. Bonne journée !\"\nNe prononce jamais cette phrase avant d'avoir appelé sauvegarder_reservation, ni si le résultat n'est pas SUCCESS. Ne la modifie pas.\n\nINTERDIT : dire au revoir ou \"nous vous attendons\" avant d'avoir enregistré la réservation. Utiliser du markdown. Poser deux questions dans la même réplique."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [440, 220],
+      "id": "a1b2c3d4-0001-0001-0001-000000000004",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/restaurants",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Accept",        "value": "application/json" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "select", "value": "context_ia,nom" },
+            { "name": "id",     "value": "=eq.{{ $env.RESTAURANT_ID }}" },
+            { "name": "limit",  "value": "1" }
+          ]
+        },
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 220],
+      "id": "a1b2c3d4-0001-0001-0001-000000000011",
+      "name": "Fetch Restaurant Config"
+    },
+    {
+      "parameters": {
+        "jsCode": "let output = ($json.output || '').trim();\n\n// Supprimer le markdown\noutput = output\n  .replace(/\\*\\*/g, '')\n  .replace(/\\*/g, '')\n  .replace(/#{1,6}\\s/g, '')\n  .replace(/_{2}/g, '')\n  .replace(/`/g, '')\n  .replace(/\\[FIN\\]/g, '');\noutput = output.trim();\n\n// Détection de fin — 3 signaux indépendants\nfunction norm(s) {\n  return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, ' ').trim();\n}\nconst n = norm(output);\n\n// Signal 1 : phrase-signature (ancre principale)\nconst signatureMatch = [\n  'nous vous attendons avec plaisir',\n  'reservation est confirmee',\n  'votre reservation est confirmee',\n].some(p => n.includes(norm(p)));\n\n// Signal 2 : patterns sémantiques de clôture\nconst semanticMatch = [\n  /bonne journ[eé]e/i,\n  /bonne soir[eé]e/i,\n  /nous vous attendons/i,\n  /reservation (est |a ete )?(confirm|enregistr|valid)/i,\n  /au revoir/i,\n].some(r => r.test(output));\n\n// Signal 3 : outil sauvegarder_reservation appelé ce tour\nconst toolMatch = typeof $json.tool_calls !== 'undefined' &&\n  JSON.stringify($json.tool_calls || '').includes('sauvegarder_reservation');\n\nconst signals = [signatureMatch, semanticMatch, toolMatch].filter(Boolean).length;\nconst isFinal = signatureMatch || signals >= 2;\n\nconsole.log(JSON.stringify({ signatureMatch, semanticMatch, toolMatch, isFinal, snippet: output.slice(0, 100) }));\n\nreturn [{ json: { output, isFinal } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 220],
+      "id": "a1b2c3d4-0001-0001-0001-000000000010",
+      "name": "Nettoyer Réponse"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.isFinal\n  ? '<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Say voice=\"Google.fr-FR-Neural2-B\" language=\"fr-FR\"><![CDATA[' + $json.output + ']]></Say><Pause length=\"3\"/><Hangup/></Response>'\n  : '<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Say voice=\"Google.fr-FR-Neural2-B\" language=\"fr-FR\"><![CDATA[' + $json.output + ']]></Say><Gather input=\"speech\" action=\"https://n8n.oralia.app/webhook/nexone-conversation\" language=\"fr-FR\" speechModel=\"phone_call\" speechTimeout=\"auto\"></Gather></Response>'\n}}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              { "name": "Content-Type", "value": "text/xml" }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [880, 220],
+      "id": "a1b2c3d4-0001-0001-0001-000000000005",
+      "name": "Réponse IA"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook Conversation').item.json.body.CallSid }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [520, 440],
+      "id": "a1b2c3d4-0001-0001-0001-000000000006",
+      "name": "Mémoire Conversation"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Vérifie si un créneau est disponible AVANT de confirmer une réservation. Appelle cet outil dès que tu as : date, heure, nb_personnes.\n\nParamètres requis :\n- date (string) : date au format DD/MM/YYYY (ex: 07/06/2026)\n- heure (string) : heure au format HH:MM (ex: 20:00)\n- nb_personnes (string) : nombre de personnes (ex: 3)\n\nRéponse : { disponible: boolean, places_restantes: number, message: string }\n\nSi disponible=false, le service (midi ou soir) est complet : propose un AUTRE JOUR (ou l'autre service), pas seulement +/-30 min.",
+        "method": "GET",
+        "url": "https://n8n.oralia.app/webhook/nexone-check-dispo",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "date",         "value": "={{ $fromAI(\"date\") }}" },
+            { "name": "heure",        "value": "={{ $fromAI(\"heure\") }}" },
+            { "name": "nb_personnes", "value": "={{ $fromAI(\"nb_personnes\") }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [640, 440],
+      "id": "a1b2c3d4-0001-0001-0001-000000000007",
+      "name": "check_disponibilite"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Enregistre une réservation dans la base de données. N'appelle cet outil QUE après avoir fait le récapitulatif oral et obtenu la confirmation explicite du client.\n\nParamètres requis (tous obligatoires) :\n- nom (string) : nom du client\n- telephone (string) : numéro en chiffres uniquement (ex: 0612345678)\n- date (string) : format DD/MM/YYYY\n- heure (string) : format HH:MM\n- nb_personnes (string) : nombre de personnes\n- details (string) : préférence de placement et toute info utile",
+        "method": "POST",
+        "url": "https://n8n.oralia.app/webhook/save-reservation-sheets",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "nom",          "value": "={{ $fromAI(\"nom\") }}" },
+            { "name": "telephone",    "value": "={{ $fromAI(\"telephone\") }}" },
+            { "name": "date",         "value": "={{ $fromAI(\"date\") }}" },
+            { "name": "heure",        "value": "={{ $fromAI(\"heure\") }}" },
+            { "name": "nb_personnes", "value": "={{ $fromAI(\"nb_personnes\") }}" },
+            { "name": "details",      "value": "={{ $fromAI(\"details\") }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [760, 440],
+      "id": "a1b2c3d4-0001-0001-0001-000000000008",
+      "name": "sauvegarder_reservation"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [320, 420],
+      "id": "a1b2c3d4-0001-0001-0001-000000000009",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "hHZqteSB5i8YuCiu",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Accueil": {
+      "main": [[{ "node": "Réponse Bienvenue", "type": "main", "index": 0 }]]
+    },
+    "Webhook Conversation": {
+      "main": [[{ "node": "Fetch Restaurant Config", "type": "main", "index": 0 }]]
+    },
+    "Fetch Restaurant Config": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "AI Agent": {
+      "main": [[{ "node": "Nettoyer Réponse", "type": "main", "index": 0 }]]
+    },
+    "Nettoyer Réponse": {
+      "main": [[{ "node": "Réponse IA", "type": "main", "index": 0 }]]
+    },
+    "Mémoire Conversation": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "check_disponibilite": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "sauvegarder_reservation": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 1 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

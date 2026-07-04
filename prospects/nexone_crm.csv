@@ -1,0 +1,22 @@
+ID,Restaurant,Ville,Zone,Cuisine,Telephone,Email,Site,Instagram,Statut,Priorite,Canal,Dernier_contact,Prochaine_action,Date_action,Notes,Source
+L01,La Table du 11,Versailles,Versailles,Gastronomique moderne,0983347600,reservation@latabledu11.com,https://www.latabledu11.com,,À contacter,,Email + Physique,,Envoyer email + Form,,"Étoilé / haut de gamme — sans doute résa en ligne, à qualifier",Gemini
+L02,Ore - Ducasse au Château de Versailles,Versailles,Versailles,Gastronomique historique,0130841296,ore@ducasse-chateauversailles.com,https://www.ducasse-chateauversailles.com,,À contacter,,Email,,Envoyer email + Form,,"Très haut de gamme, cible peu probable",Gemini
+L03,La Ménagerie du Roi,Versailles,Versailles,Brasserie traditionnelle,0987360997,contact@brasserieduroi.com,https://www.lamenagerieduroi.com,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L04,Au Petit Marquis,Versailles,Versailles,Bistrot / Brasserie,0139501418,aupetitmarquis@yahoo.com,https://www.aupetitmarquis.com,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L05,Café Marion,Versailles,Versailles,Brasserie / Bistrot,0130246562,cafemarion.versailles@gmail.com,https://www.cafemarion-versailles.com,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L06,Carré Aux Crêpes,Versailles,Versailles,Crêperie,0139502964,cacversailles@gmail.com,https://www.carreauxcrepes.com,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L07,Le Bout du Parc,Versailles,Versailles,Bistrot / Café,0180670085,contact@hotel-boutduparc.com,https://www.hotel-boutduparc.com,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L08,Dom Zébulon,Carrières-sur-Seine,Yvelines-Ouest,Bistrot / Bar à vins,0139131667,domzebulon78@gmail.com,https://domzebulon.eatbu.com/,@domzebulon78,À contacter,,Email + Physique,,Envoyer email + Form,,"Proche de chez Paul",Gemini
+L09,La Bonne Humeur,Maisons-Laffitte,Yvelines-Ouest,Crêperie,0139628408,contact@la-bonne-humeur.fr,https://www.creperie-la-bonne-humeur.fr/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L10,Papillote Bistrot,Sartrouville,Yvelines-Ouest,Bistrot / Cuisine de marché,0159490039,commandes@papillote.org,https://www.papillotebistrot.fr/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L11,L'Entre-pots,Sartrouville,Yvelines-Ouest,Française traditionnelle,0139141211,tafa2608@gmail.com,https://lentre-pots.eatbu.com/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L12,Le Village,Le Vésinet,Yvelines-Ouest,Bistrot de quartier,0175935202,momobouanou@hotmail.fr,https://le-village-du-vesinet.eatbu.com/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L13,Le Pavillon des Ibis,Le Vésinet,Yvelines-Ouest,Bistronomique,0185391014,contact@lepavillondesibis.com,https://restaurant.lepavillondesibis.com/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L14,Le Bistrot de Paris,Saint-Germain-en-Laye,Yvelines-Ouest,Bistrot parisien,0134510616,lebistrotdeparis3878@gmail.com,https://lebistrotdeparis.eatbu.com/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L15,Le Toucan,Saint-Germain-en-Laye,Yvelines-Ouest,Bistrot traditionnel,0953019925,letoucan.reservation@gmail.com,https://letoucan-bistro.com/,,À contacter,,Email + Physique,,Envoyer email + Form,,,Gemini
+L16,Eden Flow,Bormes-les-Mimosas,Sud-Var,Gastronomique moderne,0494981981,restaurant@edenrose-grandhotel.fr,https://eden-flow.eu/,,À contacter,,Email,,Envoyer email + Form,,"Mailing été",Gemini
+L17,Il Divino,Cavalaire-sur-Mer,Sud-Var,Traditionnel / Poisson,0494295297,ildivinocavalaire@gmail.com,https://il-divino-restaurant-cavalaire-sur-mer-83.fr/,,À contacter,,Email,,Envoyer email + Form,,"Mailing été",Gemini
+L18,L'Oursin,Le Lavandou,Sud-Var,Gastronomique / Mer,0483693350,contact@hotellesroches.com,https://www.hotellesroches.com/,,À contacter,,Email,,Envoyer email + Form,,"Mailing été",Gemini
+L19,Le Jardin,Bormes-les-Mimosas,Sud-Var,Provençale traditionnelle,0494711486,contact@lejardinrestaurantbormes.com,https://lejardinrestaurantbormes.com/,,À contacter,,Email,,Envoyer email + Form,,"Mailing été",Gemini
+L20,La Puce,Saint-Ouen-sur-Seine,Hors-zone,Gastronomique de saison,0140126375,,,,Démo planifiée,Chaud,Visio,,Préparer et faire la démo,2026-07,"ZenChef actuellement ; chefs Valérie & Loig Gicquel ; visio début juillet ; via Paul Dupuis",Réseau
+L21,La Suite,Versailles,Versailles,Bistrot,,,,,Perdu,Froid,Physique,2026-06-03,—,,"Associé du patron développe déjà un agent IA ; email-only ; validation marché forte (19 ans = atout)",Terrain

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents IA vocaux : du speech-to-text au LLM, comment ça marche | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Les briques d'un agent conversationnel téléphonique : reconnaissance vocale, LLM, gestion du dialogue, synthèse vocale et téléphonie. Panorama clair, sans jargon inutile.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/agents-ia-vocaux-fonctionnement.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/agents-ia-vocaux-fonctionnement.html">
+  <meta property="og:title" content="Agents IA vocaux : du speech-to-text au LLM, comment ça marche">
+  <meta property="og:description" content="Reconnaissance vocale, LLM, gestion du dialogue, synthèse vocale et téléphonie, brique par brique.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Agents IA vocaux : du speech-to-text au LLM, comment ça marche",
+    "description": "Reconnaissance vocale, LLM, gestion du dialogue, synthèse vocale et téléphonie, brique par brique.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/agents-ia-vocaux-fonctionnement.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">IA</span>
+      <h1>Agents IA vocaux : du speech-to-text au LLM, comment ça marche</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 26 juin 2026 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Quand vous appelez un service et qu'une voix synthétique vous répond, comprend votre demande, vérifie une disponibilité puis confirme un rendez-vous, vous avez affaire à un agent IA vocal. Derrière cette conversation fluide se cache une chaîne technique étonnamment dense : plusieurs systèmes spécialisés s'enchaînent en une fraction de seconde pour transformer votre voix en texte, raisonner sur votre intention, agir, puis vous répondre par une voix naturelle. Cet article décortique cette chaîne, brique par brique, sans jargon inutile.</p>
+
+        <p>L'enjeu central, que nous garderons en tête tout du long, est le temps réel. Une conversation humaine tolère mal les silences : au-delà d'une seconde de blanc, l'interlocuteur croit que la ligne a coupé. Tout l'art d'un agent vocal consiste à faire passer la voix par cinq ou six systèmes différents en restant sous ce seuil psychologique.</p>
+
+        <h2>La chaîne d'un agent vocal, vue d'ensemble</h2>
+
+        <p>Un agent conversationnel téléphonique repose sur une boucle qui se répète à chaque tour de parole :</p>
+
+        <ol>
+          <li><strong>Téléphonie</strong> : capter le flux audio de l'appel et le diffuser dans l'agent.</li>
+          <li><strong>ASR (speech-to-text)</strong> : transcrire la voix de l'appelant en texte.</li>
+          <li><strong>NLU / LLM</strong> : comprendre l'intention et décider quoi faire ou dire.</li>
+          <li><strong>Gestion d'état du dialogue</strong> : se souvenir du contexte et savoir où on en est.</li>
+          <li><strong>Function calling</strong> : aller chercher ou écrire une donnée dans un outil externe.</li>
+          <li><strong>TTS (synthèse vocale)</strong> : transformer la réponse texte en voix.</li>
+        </ol>
+
+        <p>Chaque maillon ajoute de la latence et chaque maillon peut se tromper. Comprendre leur rôle respectif aide à saisir pourquoi un bon agent vocal est difficile à construire, et où se logent les limites.</p>
+
+        <h2>La couche téléphonie : faire entrer la voix dans la machine</h2>
+
+        <p>Tout commence par le réseau téléphonique. Un appel classique transite par le protocole <strong>SIP</strong> (Session Initiation Protocol), qui établit et gère la session vocale, tandis que l'audio lui-même circule via RTP. Pour qu'un logiciel puisse traiter cet appel, on passe par un fournisseur de téléphonie programmable, type Twilio, Vonage ou Telnyx, qui fait le pont entre le réseau téléphonique traditionnel et le monde du logiciel.</p>
+
+        <p>Concrètement, ce fournisseur reçoit l'appel, ouvre un flux audio en continu et l'envoie vers l'agent, généralement via un <em>websocket</em> ou un media stream. À l'arrivée, ce flux est échantillonné, souvent à 8 kHz pour la téléphonie classique, ce qui pose déjà une contrainte : la qualité audio du téléphone est médiocre comparée à un micro de studio. Cette compression, ajoutée au bruit de fond et aux aléas du réseau, dégrade le signal avant même qu'il n'atteigne la reconnaissance vocale.</p>
+
+        <h2>ASR : transcrire la parole en texte</h2>
+
+        <p>L'<strong>ASR</strong> (Automatic Speech Recognition), aussi appelée <strong>speech-to-text</strong>, est la première brique d'intelligence. Son travail : convertir le flux audio en texte exploitable. Les modèles modernes, dérivés d'architectures comme Whisper ou de moteurs propriétaires temps réel (Deepgram, AssemblyAI, Google Speech), sont entraînés sur des milliers d'heures d'audio.</p>
+
+        <h3>Le streaming, indispensable au temps réel</h3>
+
+        <p>Un point technique majeur : un bon ASR pour la voix fonctionne en <strong>streaming</strong>. Plutôt que d'attendre la fin d'une phrase pour la transcrire, il produit une transcription partielle au fil des mots, qu'il affine ensuite. Cela permet à l'agent de commencer à réfléchir avant même que l'appelant ait fini de parler, gagnant un temps précieux.</p>
+
+        <p>L'ASR doit aussi détecter la fin d'un tour de parole, c'est ce qu'on appelle l'<em>endpointing</em>. Détecter trop tôt coupe la parole de l'appelant ; trop tard, l'agent paraît lent. Ce réglage fin est l'une des sources les plus courantes d'inconfort dans une conversation avec un agent vocal.</p>
+
+        <h2>NLU et LLM : comprendre et décider</h2>
+
+        <p>Une fois le texte obtenu, il faut le comprendre. Historiquement, on parlait de <strong>NLU</strong> (Natural Language Understanding) avec des systèmes à intentions prédéfinies : on classait la phrase dans une catégorie connue (réserver, annuler, demander les horaires) et on extrayait des entités (date, nombre de personnes, nom).</p>
+
+        <p>Aujourd'hui, cette tâche est massivement confiée à un <strong>LLM</strong> (Large Language Model). Un grand modèle de langage comprend des formulations qu'on n'a jamais prévues, gère les phrases ambiguës et tient une conversation naturelle sans script rigide. C'est ce qui distingue un agent vocal moderne d'un serveur vocal interactif à touches des années 2000.</p>
+
+        <p>Le LLM reçoit en entrée une <em>instruction système</em> (le rôle qu'il doit jouer, le ton, les règles), l'historique de la conversation, et la dernière phrase de l'appelant. Il produit en sortie soit une réponse à dire, soit une décision d'action. C'est ici que se joue la personnalité de l'agent, et c'est aussi ici que la latence devient critique : générer du texte mot à mot prend du temps, d'où l'importance du <em>streaming</em> de la réponse, là encore.</p>
+
+        <h2>La gestion d'état du dialogue</h2>
+
+        <p>Un échange téléphonique n'est pas une suite de questions isolées. Si l'appelant dit « finalement, plutôt jeudi », l'agent doit savoir de quelle réservation on parle. C'est le rôle de la <strong>gestion d'état du dialogue</strong> : maintenir en mémoire le contexte, les informations déjà collectées, l'étape en cours et les objectifs non encore atteints.</p>
+
+        <p>Deux approches coexistent. La première s'appuie sur la fenêtre de contexte du LLM : on lui renvoie tout l'historique à chaque tour. Simple, mais coûteux et limité quand la conversation s'allonge. La seconde maintient un état structuré explicite, une sorte de formulaire que l'agent remplit progressivement (date demandée, heure, nombre de couverts, nom), et qui guide la suite du dialogue. En pratique, les agents robustes combinent les deux : un état structuré pour ne rien perdre des informations clés, et le contexte conversationnel pour la fluidité.</p>
+
+        <h2>Function calling : agir sur le monde réel</h2>
+
+        <p>Un agent qui ne fait que parler n'a qu'un intérêt limité. La valeur arrive quand il peut <strong>agir</strong> : consulter un agenda, vérifier une disponibilité, enregistrer une réservation, envoyer un SMS de confirmation. C'est le rôle du <strong>function calling</strong> (appel d'outils).</p>
+
+        <p>Le principe est élégant. On décrit au LLM une liste d'outils disponibles, chacun avec son nom, sa description et ses paramètres attendus. Quand le modèle estime qu'un outil est pertinent, il ne répond pas par du texte mais par une demande structurée : « appelle <code>verifier_disponibilite</code> avec la date 2026-07-03 et 4 personnes ». Le système exécute alors réellement cette fonction, par exemple une requête vers une base de données ou une API, récupère le résultat, et le réinjecte dans le LLM pour qu'il formule sa réponse.</p>
+
+        <p>C'est ce mécanisme qui ancre l'agent dans la réalité opérationnelle. Sans lui, un agent vocal ne serait qu'un beau parleur incapable de tenir une promesse. Dans le cas d'un standard téléphonique pour restaurant comme <a href="https://nexone-landing.netlify.app/">NexOne</a>, ce sont précisément ces appels d'outils qui transforment une conversation en une réservation réellement inscrite dans le carnet de l'établissement.</p>
+
+        <h2>TTS : redonner une voix à l'agent</h2>
+
+        <p>Une fois la réponse formulée en texte, il faut la prononcer. C'est le travail de la <strong>synthèse vocale</strong>, ou <strong>TTS</strong> (Text-to-Speech). Les moteurs récents (ElevenLabs, Cartesia, Azure et autres) produisent des voix d'un naturel saisissant, avec intonation, respirations et nuances émotionnelles.</p>
+
+        <p>Là encore, le streaming est la clé. Un bon TTS commence à générer l'audio des premiers mots avant que la phrase complète ne soit prête. Combiné au streaming du LLM en amont, cela crée un effet de cascade : dès que le modèle a produit le début de sa réponse, la synthèse démarre, et l'appelant entend l'agent parler presque instantanément. C'est cet enchaînement qui donne l'impression d'une conversation vivante plutôt que d'un échange de messages.</p>
+
+        <h2>Pourquoi le temps réel est si difficile</h2>
+
+        <p>Additionnons les délais : transport téléphonique, transcription, raisonnement du LLM, éventuel appel d'outil avec un aller-retour réseau, puis synthèse vocale. Chaque maillon prend de quelques dizaines à quelques centaines de millisecondes. L'objectif d'un agent agréable est de maintenir le délai total de réponse sous la barre de 800 millisecondes à une seconde, le seuil au-delà duquel un humain perçoit un silence gênant.</p>
+
+        <p>Tenir ce budget impose des choix d'ingénierie permanents : tout faire en streaming, paralléliser ce qui peut l'être, choisir des modèles rapides quitte à sacrifier un peu de finesse, et placer les serveurs au plus près géographiquement pour réduire les allers-retours réseau. Un appel d'outil lent, par exemple une API de réservation qui répond en deux secondes, peut à lui seul casser toute la fluidité, d'où l'importance de prévoir des réponses d'attente (« je vérifie, un instant ») pour combler le silence.</p>
+
+        <h3>La gestion des interruptions (barge-in)</h3>
+
+        <p>Un humain coupe régulièrement la parole. Si l'agent récite une longue phrase et que l'appelant l'interrompt, l'agent doit s'arrêter net et écouter. Ce mécanisme s'appelle le <strong>barge-in</strong>. Techniquement, il faut détecter en continu que l'appelant parle pendant que l'agent parle lui-même, stopper immédiatement la synthèse vocale, vider l'audio en cours, et rebasculer en mode écoute. Un barge-in mal géré donne ces conversations frustrantes où l'agent continue imperturbablement son monologue pendant qu'on essaie de l'arrêter.</p>
+
+        <h2>Les limites à connaître</h2>
+
+        <p>Aucun agent vocal n'est parfait, et il est honnête de poser les limites :</p>
+
+        <ul>
+          <li><strong>Le bruit</strong> : un appelant dans la rue, un restaurant bondé ou une mauvaise réception dégradent la transcription. L'ASR peut alors inventer des mots, et toute la chaîne en hérite.</li>
+          <li><strong>Les accents et le multilingue</strong> : les modèles restent plus fragiles sur les accents marqués, les langues régionales ou les mélanges de langues dans une même phrase.</li>
+          <li><strong>Les noms propres et chiffres</strong> : un nom de famille rare, une adresse ou un numéro mal entendu sont des sources d'erreur classiques. Faire répéter ou épeler, et confirmer les informations critiques, reste indispensable.</li>
+          <li><strong>Les hallucinations du LLM</strong> : un grand modèle de langage peut affirmer avec aplomb une information fausse. Pour un agent vocal en production, on encadre strictement cette tendance : on impose au modèle de s'appuyer sur les données réelles via le function calling plutôt que sur sa mémoire, et on borne ce qu'il a le droit d'affirmer.</li>
+        </ul>
+
+        <p>Ces garde-fous, instructions système précises, confirmations systématiques, accès aux données réelles, refus de répondre hors périmètre, sont ce qui sépare une démo impressionnante d'un agent réellement fiable au quotidien.</p>
+
+        <h2>En résumé</h2>
+
+        <p>Un agent IA vocal n'est pas un bloc magique mais un assemblage : la téléphonie capte la voix, l'ASR la transcrit, le LLM la comprend et décide, l'état du dialogue garde le fil, le function calling agit sur le monde réel, et le TTS répond. Le tout doit tenir dans moins d'une seconde, gérer les interruptions et composer avec le bruit, les accents et les limites des modèles. C'est cette orchestration serrée, plus que n'importe quelle brique prise isolément, qui fait la qualité d'un bon agent conversationnel. Et c'est aussi ce qui explique pourquoi, derrière une conversation qui paraît simple, se cache une ingénierie temps réel particulièrement exigeante.</p>
+      </div>
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="comment-ia-vocale-prend-reservation.html">Comment une IA vocale prend une réservation en 30 secondes</a></li>
+          <li><a href="mistral-gpt-gemini-quel-llm.html">Mistral, GPT ou Gemini : quel LLM choisir ?</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

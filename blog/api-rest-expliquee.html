@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'API REST expliquée simplement | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Qu'est-ce qu'une API REST, à quoi ça sert, les méthodes GET/POST, le JSON : les bases pour comprendre comment les applications communiquent.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/api-rest-expliquee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/api-rest-expliquee.html">
+  <meta property="og:title" content="L'API REST expliquée simplement">
+  <meta property="og:description" content="Qu'est-ce qu'une API REST, à quoi ça sert, les méthodes GET/POST, le JSON : les bases pour comprendre comment les applications communiquent.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "L'API REST expliquée simplement",
+    "description": "Qu'est-ce qu'une API REST, à quoi ça sert, les méthodes GET/POST, le JSON : les bases pour comprendre comment les applications communiquent.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/api-rest-expliquee.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Dev</span>
+      <h1>L'API REST expliquée simplement</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 7 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Une API REST est le langage commun qui permet à deux applications de se parler sur Internet. Dès que votre téléphone affiche la météo, qu'un site e-commerce vérifie un paiement ou qu'une application réserve une table dans un restaurant, une API REST travaille en coulisses. Le terme paraît technique, mais le concept est simple. Cet article vous donne les bases pour comprendre comment les applications communiquent, sans jargon inutile.</p>
+
+        <h2>Qu'est-ce qu'une API, au juste ?</h2>
+        <p>API signifie « Application Programming Interface » : une interface qui permet à un programme d'en utiliser un autre. Imaginez un restaurant. Vous, le client, ne rentrez pas dans la cuisine pour préparer votre plat. Vous passez par un serveur : vous lui transmettez votre commande, il la porte en cuisine, puis revient avec le plat. L'API joue exactement ce rôle de serveur entre deux logiciels. Elle reçoit une demande, la transmet au système concerné, et rapporte la réponse.</p>
+        <p>Grâce à ce mécanisme, une application n'a pas besoin de connaître le fonctionnement interne de l'autre. Une application mobile peut interroger un service de cartographie, un système de paiement ou une base de données sans en comprendre les rouages. Elle se contente d'envoyer des demandes au bon format et de lire les réponses.</p>
+
+        <h2>Le principe REST : tout est ressource</h2>
+        <p>REST (Representational State Transfer) est un ensemble de conventions pour construire ce type d'interface au-dessus du web. L'idée centrale est que tout ce qui est manipulé est une <strong>ressource</strong> : un utilisateur, un produit, une commande, une réservation. Chaque ressource possède une adresse, une URL, qui l'identifie de manière unique.</p>
+        <p>Une API REST bien conçue organise donc ses URL autour de ces ressources :</p>
+        <ul>
+          <li><code>/clients</code> représente l'ensemble des clients</li>
+          <li><code>/clients/42</code> représente le client portant l'identifiant 42</li>
+          <li><code>/clients/42/commandes</code> représente les commandes de ce client</li>
+        </ul>
+        <p>Cette logique rend les API prévisibles et lisibles. En lisant simplement une URL, un développeur devine ce qu'elle contient, ce qui facilite grandement la collaboration entre équipes et services.</p>
+
+        <h2>Les méthodes HTTP : GET, POST, PUT, DELETE</h2>
+        <p>Une URL indique <em>quelle</em> ressource on vise. La méthode HTTP indique <em>quelle action</em> on veut effectuer dessus. Ce sont des verbes standardisés, compris par tous les serveurs web :</p>
+        <ul>
+          <li><strong>GET</strong> : lire une ressource. « Donne-moi la liste des clients » ou « affiche le client 42 ». Une requête GET ne modifie jamais les données.</li>
+          <li><strong>POST</strong> : créer une nouvelle ressource. « Ajoute ce nouveau client » ou « enregistre cette réservation ».</li>
+          <li><strong>PUT</strong> : mettre à jour une ressource existante. « Remplace les informations du client 42 par celles-ci ».</li>
+          <li><strong>DELETE</strong> : supprimer une ressource. « Efface la réservation 17 ».</li>
+        </ul>
+        <p>Cette correspondance entre verbes et actions est l'un des grands atouts de REST. Les opérations courantes (créer, lire, modifier, supprimer) se traduisent directement en méthodes que tout le monde connaît.</p>
+
+        <h2>Le JSON : le format des échanges</h2>
+        <p>Quand une API REST renvoie des données, elle a besoin d'un format clair, lisible à la fois par les machines et par les humains. Le standard quasi universel aujourd'hui est le <strong>JSON</strong> (JavaScript Object Notation). C'est un texte structuré en paires « clé : valeur », simple à lire d'un coup d'œil.</p>
+        <p>Voici à quoi ressemble la réponse d'une API pour un client donné :</p>
+        <pre><code>{
+  "id": 42,
+  "nom": "Dupont",
+  "email": "contact@exemple.fr",
+  "actif": true
+}</code></pre>
+        <p>Le JSON gère aussi les listes et les structures imbriquées, ce qui permet de représenter des données complexes : un client avec ses commandes, chaque commande avec ses articles, et ainsi de suite. C'est ce qui en fait un format aussi polyvalent.</p>
+
+        <h2>Les codes de statut : la réponse en un chiffre</h2>
+        <p>À chaque réponse, l'API renvoie un code de statut HTTP : un nombre qui résume immédiatement le résultat de la requête. Inutile de les mémoriser tous, ils suivent une logique par familles :</p>
+        <ul>
+          <li><strong>2xx (succès)</strong> : tout s'est bien passé. <code>200</code> signifie « OK », <code>201</code> signifie « créé avec succès ».</li>
+          <li><strong>4xx (erreur côté client)</strong> : la demande est mal formulée. <code>404</code> veut dire « ressource introuvable », <code>401</code> « authentification requise ».</li>
+          <li><strong>5xx (erreur côté serveur)</strong> : le serveur a rencontré un problème interne, comme un <code>500</code>.</li>
+        </ul>
+        <p>Ces codes permettent à une application de réagir automatiquement : afficher un message d'erreur, réessayer plus tard, ou rediriger l'utilisateur vers une page de connexion.</p>
+
+        <h2>L'authentification : prouver qui l'on est</h2>
+        <p>Beaucoup d'API ne sont pas ouvertes à tous : il faut prouver son identité avant d'y accéder. Le mécanisme le plus répandu repose sur une <strong>clé d'API</strong> ou un <strong>token</strong>, une longue chaîne de caractères secrète fournie au moment de l'inscription au service. À chaque requête, l'application joint ce token, généralement dans un en-tête HTTP, pour montrer qu'elle est autorisée.</p>
+        <p>Cette clé est un secret sensible : elle ne doit jamais être écrite en dur dans le code visible ni partagée publiquement. La bonne pratique consiste à la stocker dans une variable d'environnement, à l'écart du code source, afin d'éviter toute fuite.</p>
+
+        <h2>Un exemple concret de requête</h2>
+        <p>Mettons toutes ces notions ensemble. Supposons que l'on veuille récupérer les informations du client 42 sur une API protégée par token. La requête ressemble à ceci :</p>
+        <pre><code>GET /clients/42 HTTP/1.1
+Host: api.exemple.fr
+Authorization: Bearer VOTRE_TOKEN
+Accept: application/json</code></pre>
+        <p>On y retrouve tous les éléments : la méthode <code>GET</code> (lire), l'URL de la ressource <code>/clients/42</code>, le token d'authentification, et le format souhaité pour la réponse. Le serveur traite la demande, vérifie le token, et renvoie un code <code>200</code> accompagné du JSON décrivant le client. En quelques lignes, deux machines se sont comprises parfaitement.</p>
+
+        <h2>Pourquoi ça compte</h2>
+        <p>Les API REST sont la plomberie invisible des applications modernes. Comprendre leurs quatre piliers (les ressources et leurs URL, les méthodes HTTP, le format JSON et les codes de statut) suffit à saisir comment les services se connectent les uns aux autres. C'est aussi le socle qui rend possibles l'automatisation, les intégrations entre outils et l'écosystème d'applications que nous utilisons chaque jour. Une fois ces bases en tête, le reste du vocabulaire technique devient bien plus facile à apprivoiser.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="webhooks-cest-quoi.html">Webhooks : c'est quoi et à quoi ça sert ?</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

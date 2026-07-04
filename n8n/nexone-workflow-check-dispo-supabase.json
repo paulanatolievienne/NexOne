@@ -1,0 +1,116 @@
+{
+  "name": "NexOne — Check Disponibilité",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nexone-check-dispo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000001",
+      "name": "Webhook Check Dispo",
+      "webhookId": "nexone-check-dispo-webhook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/restaurants",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "select", "value": "max_couverts" },
+            { "name": "id",     "value": "=eq.{{ $env.RESTAURANT_ID }}" },
+            { "name": "limit",  "value": "1" }
+          ]
+        },
+        "options": { "response": { "response": { "neverError": true, "responseFormat": "json" } } }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000005",
+      "name": "Fetch Max Couverts"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "restaurant_id",
+              "value": "=eq.{{ $env.RESTAURANT_ID }}"
+            },
+            {
+              "name": "date_resa",
+              "value": "=eq.{{ (() => { const p = $('Webhook Check Dispo').first().json.query.date.split('/'); return p.length===3 ? p[2]+'-'+p[1]+'-'+p[0] : p[0]; })() }}"
+            },
+            {
+              "name": "statut",
+              "value": "neq.annulé"
+            },
+            {
+              "name": "select",
+              "value": "nb_personnes,heure_resa"
+            }
+          ]
+        },
+        "options": { "response": { "response": { "neverError": true, "responseFormat": "json" } } }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000002",
+      "name": "Supabase — Lire Réservations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parametres du webhook\nconst heure = $('Webhook Check Dispo').first().json.query.heure;\nconst nb_personnes = parseInt($('Webhook Check Dispo').first().json.query.nb_personnes, 10);\nconst date = $('Webhook Check Dispo').first().json.query.date;\n\n// Reservations du jour depuis Supabase (tableau JSON)\nconst rows = $input.first().json;\n\n// MAX_COUVERTS : source unique = restaurants.max_couverts (coherent avec book_reservation).\n// Repli sur $env.MAX_COUVERTS puis 60 si la lecture echoue.\nconst rest = $('Fetch Max Couverts').first().json;\nconst restRow = Array.isArray(rest) ? rest[0] : rest;\nconst MAX_COUVERTS = parseInt((restRow || {}).max_couverts, 10) || parseInt($env.MAX_COUVERTS || '60', 10);\n\n// Service midi ou soir — comparaison en MINUTES (robuste aux heures sans zero initial, ex 9h30)\nfunction toMin(h) { const m = String(h || '').match(/(\\d{1,2}):(\\d{2})/); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 0; }\nconst SERVICE_SPLIT = 16 * 60; // 16:00 — aligne sur book_reservation (extract(hour) < 16)\nconst service = toMin(heure) < SERVICE_SPLIT ? 'midi' : 'soir';\n\n// Filtrer par service via l'heure de reservation\nconst rowsFiltrees = (Array.isArray(rows) ? rows : []).filter(r => {\n  const hrMin = toMin(r.heure_resa);\n  return service === 'midi' ? hrMin < SERVICE_SPLIT : hrMin >= SERVICE_SPLIT;\n});\n\n// Somme des couverts reserves\nconst couverts_reserves = rowsFiltrees.reduce((acc, r) => acc + (parseInt(r.nb_personnes) || 0), 0);\n\n// Calcul\nconst places_restantes = MAX_COUVERTS - couverts_reserves;\nconst disponible = places_restantes >= nb_personnes;\n\nconst message = disponible\n  ? `Disponible. ${places_restantes} place(s) restante(s) sur ce service.`\n  : `Complet. ${places_restantes} place(s) restante(s), ${nb_personnes} demandee(s).`;\n\nreturn [{ json: { disponible, places_restantes, couverts_reserves, max_couverts: MAX_COUVERTS, service, date, heure, nb_personnes, message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000003",
+      "name": "Calcul Disponibilité"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [960, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000004",
+      "name": "Réponse JSON"
+    }
+  ],
+  "connections": {
+    "Webhook Check Dispo":          { "main": [[{ "node": "Fetch Max Couverts",            "type": "main", "index": 0 }]] },
+    "Fetch Max Couverts":           { "main": [[{ "node": "Supabase — Lire Réservations", "type": "main", "index": 0 }]] },
+    "Supabase — Lire Réservations": { "main": [[{ "node": "Calcul Disponibilité",          "type": "main", "index": 0 }]] },
+    "Calcul Disponibilité":         { "main": [[{ "node": "Réponse JSON",                   "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "NexOne — Enregistrer Réservation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "save-reservation-sheets",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "id": "c3d4e5f6-0003-0003-0003-000000000001",
+      "name": "Webhook Réception",
+      "webhookId": "save-reservation-sheets-webhook"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/15qHzFlSQoLq_fRPqjqBfLRP7YOhJhV4jFZbRYxObYuU/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Feuille1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date_Appel":   "={{ $now.setZone('Europe/Paris').format('dd/MM/yyyy HH:mm') }}",
+            "Nom_Client":   "={{ ($json.body.nom || '').toString().replace(/^=/, '') }}",
+            "Telephone":    "={{ ($json.body.telephone || '').toString().replace(/\\D/g, '') }}",
+            "Nb_Personnes": "={{ ($json.body.nb_personnes || '').toString().replace(/^=/, '') }}",
+            "Date_Resa":    "={{ ($json.body.date || '').toString().replace(/^=/, '') }}",
+            "Heure_Resa":   "={{ ($json.body.heure || '').toString().replace(/^=/, '') }}",
+            "Details_Supp": "={{ ($json.body.details || '').toString().replace(/^=/, '') }}",
+            "Statut":       "confirmé"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "Date_Appel",   "displayName": "Date_Appel",   "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Nom_Client",   "displayName": "Nom_Client",   "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Telephone",    "displayName": "Telephone",    "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Nb_Personnes", "displayName": "Nb_Personnes", "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Date_Resa",    "displayName": "Date_Resa",    "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Heure_Resa",   "displayName": "Heure_Resa",   "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Details_Supp", "displayName": "Details_Supp", "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "Statut",       "displayName": "Statut",       "required": false, "defaultMatch": false, "canBeUsedToMatch": true, "display": true, "type": "string", "readOnly": false, "removed": false }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [260, 0],
+      "id": "c3d4e5f6-0003-0003-0003-000000000002",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5HJAGW7X2Imun5tt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": true, \"message\": \"Réservation enregistrée\", \"nom\": $json.body.nom, \"date\": $json.body.date, \"heure\": $json.body.heure } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [520, 0],
+      "id": "c3d4e5f6-0003-0003-0003-000000000003",
+      "name": "Réponse Succès"
+    }
+  ],
+  "connections": {
+    "Webhook Réception": {
+      "main": [[{ "node": "Google Sheets", "type": "main", "index": 0 }]]
+    },
+    "Google Sheets": {
+      "main": [[{ "node": "Réponse Succès", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

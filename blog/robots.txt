@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Crawlers IA autorisés (visibilité ChatGPT, Gemini, Perplexity, Claude)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://blog-nexone.netlify.app/sitemap.xml

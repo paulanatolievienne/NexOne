@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le RAG expliqué simplement : faire répondre une IA à partir de vos documents | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Retrieval-Augmented Generation sans équations : embeddings, base vectorielle, récupération et génération, avec des exemples concrets et les pièges à éviter.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/rag-explique-simplement.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/rag-explique-simplement.html">
+  <meta property="og:title" content="Le RAG expliqué simplement : faire répondre une IA à partir de vos documents">
+  <meta property="og:description" content="Embeddings, base vectorielle, récupération et génération, sans équations.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Le RAG expliqué simplement : faire répondre une IA à partir de vos documents",
+    "description": "Embeddings, base vectorielle, récupération et génération, sans équations.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/rag-explique-simplement.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">IA</span>
+      <h1>Le RAG expliqué simplement : faire répondre une IA à partir de vos documents</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 26 juin 2026 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Vous avez sans doute déjà posé une question pointue à un assistant IA et obtenu une réponse confiante… mais fausse. C'est normal : un grand modèle de langage (LLM) répond à partir de ce qu'il a appris pendant son entraînement. Il ne connaît ni vos documents internes, ni votre catalogue produit, ni les informations apparues après sa date de coupure. Le RAG, pour <em>Retrieval-Augmented Generation</em> (génération augmentée par récupération), est la technique qui comble exactement ce trou. Voyons comment elle fonctionne, sans une seule équation.</p>
+
+        <h2>Le problème : un LLM ne connaît pas vos données</h2>
+        <p>Un modèle comme GPT, Gemini ou Mistral a digéré une énorme quantité de texte public. Mais il souffre de deux limites structurelles pour un usage professionnel.</p>
+        <ul>
+          <li><strong>Il ne connaît pas vos données privées.</strong> Vos procédures internes, vos contrats, votre FAQ client, votre menu du jour : rien de tout cela n'était dans ses données d'entraînement.</li>
+          <li><strong>Il a une date de coupure.</strong> Tout ce qui est arrivé après l'entraînement lui est inconnu. Une nouvelle tarification de la semaine dernière n'existe pas pour lui.</li>
+        </ul>
+        <p>On pourrait imaginer réentraîner le modèle à chaque changement, mais c'est lent, coûteux et inadapté à des données qui bougent tous les jours. On pourrait aussi tout coller dans le prompt, mais la fenêtre de contexte est limitée et envoyer 500 pages à chaque requête revient vite cher. Le RAG propose une voie médiane : ne donner au modèle que les morceaux pertinents, au bon moment.</p>
+
+        <h2>Le principe du RAG, étape par étape</h2>
+        <p>L'idée tient en une phrase : avant de répondre, on va <strong>chercher</strong> les passages utiles dans vos documents, puis on les <strong>glisse dans le prompt</strong> pour que le modèle s'appuie dessus. Concrètement, le travail se découpe en deux temps : une préparation faite une fois (l'indexation), puis la récupération et la génération à chaque question.</p>
+
+        <h3>1. Le découpage en chunks</h3>
+        <p>On ne stocke pas un document entier d'un bloc. On le découpe en petits morceaux appelés <em>chunks</em> : un paragraphe, une section, quelques phrases. Un bon découpage respecte le sens : on évite de couper une idée en plein milieu. La taille typique va de quelques centaines à mille mots, souvent avec un léger chevauchement entre deux chunks pour ne pas perdre le fil.</p>
+
+        <h3>2. Les embeddings</h3>
+        <p>Chaque chunk est ensuite transformé en <strong>embedding</strong> : une liste de nombres qui représente le <em>sens</em> du texte. C'est le point clé du RAG. Deux passages qui parlent de la même chose avec des mots différents auront des embeddings proches. Ainsi, « comment annuler ma commande » et « procédure de remboursement » se ressemblent pour la machine, même sans mot commun. Cette transformation est faite par un modèle d'embeddings dédié, distinct du LLM qui rédigera la réponse.</p>
+
+        <h3>3. La base vectorielle</h3>
+        <p>Tous ces embeddings sont rangés dans une <strong>base vectorielle</strong>, une base de données conçue pour retrouver très vite les vecteurs les plus proches d'un vecteur donné. Vous avez le choix entre des solutions spécialisées et des options plus accessibles comme <code>pgvector</code>, une extension de PostgreSQL, disponible notamment sur Supabase. L'avantage de pgvector : vos chunks vivent dans la même base que le reste de vos données, sans serveur supplémentaire à gérer.</p>
+
+        <h3>4. La recherche par similarité</h3>
+        <p>Quand un utilisateur pose une question, on transforme cette question en embedding avec le même modèle, puis on demande à la base vectorielle : « quels sont les chunks dont le sens est le plus proche de cette question ? » La base renvoie les meilleurs candidats, par exemple les cinq passages les plus pertinents. C'est la phase de <em>retrieval</em>, la récupération.</p>
+
+        <h3>5. L'injection du contexte et la génération</h3>
+        <p>On assemble alors un prompt qui contient deux choses : la question de l'utilisateur et les chunks récupérés. On donne au modèle une consigne du type « réponds uniquement à partir des extraits fournis ». Le LLM génère enfin sa réponse, ancrée dans vos documents et non dans ses souvenirs flous. C'est le <em>R</em> (récupération) qui augmente le <em>G</em> (génération) : d'où le nom.</p>
+
+        <pre><code>// Indexation (une fois)
+pour chaque document :
+    chunks = decouper(document)
+    pour chaque chunk :
+        vecteur = embedding(chunk)
+        base.inserer(vecteur, chunk)
+
+// À chaque question
+v_question = embedding(question)
+passages = base.recherche_proches(v_question, k=5)
+prompt = "Réponds à partir de ces extraits :\n" + passages + "\nQuestion : " + question
+reponse = llm(prompt)</code></pre>
+
+        <h2>Un exemple concret</h2>
+        <p>Imaginez un chatbot branché sur la documentation interne d'une entreprise. Un employé demande « combien de jours de télétravail par semaine ? ». Sans RAG, le modèle invente une réponse plausible mais générique. Avec RAG, la question est convertie en embedding, la base vectorielle retrouve le paragraphe exact de l'accord d'entreprise, et le modèle répond « deux jours, selon la charte mise à jour en mai » en citant la bonne source. La réponse devient vérifiable et fidèle à votre réalité.</p>
+        <p>Le même mécanisme alimente un agent vocal pour un restaurant. Pour répondre au téléphone, l'agent a besoin d'un contexte propre à l'établissement : horaires, présence d'une terrasse, plats du jour, allergènes, conditions de réservation de groupe. Plutôt que de tout réécrire dans chaque prompt, on indexe ces informations une fois, et l'agent récupère uniquement le passage utile quand un client demande « est-ce que vous avez une option sans gluten ce soir ? ». C'est exactement le type de socle de connaissances qu'un service comme <a href="https://nexone-landing.netlify.app/">NexOne</a> utilise pour qu'un standard téléphonique IA réponde juste, sans inventer.</p>
+
+        <h2>Les pièges à éviter</h2>
+        <p>Le RAG paraît simple, mais sa qualité dépend de détails qui font toute la différence en production.</p>
+        <ul>
+          <li><strong>La qualité du découpage.</strong> Des chunks trop gros noient l'information utile dans du bruit. Des chunks trop petits perdent le contexte nécessaire pour comprendre. Le découpage est souvent le premier levier d'amélioration, avant même le choix du modèle.</li>
+          <li><strong>Les chunks non pertinents.</strong> La recherche par similarité peut remonter des passages proches en apparence mais hors sujet. On corrige cela en filtrant par métadonnées (date, catégorie, source) et parfois en ajoutant une étape de reclassement des résultats.</li>
+          <li><strong>Les hallucinations malgré le RAG.</strong> Fournir le bon contexte ne garantit pas une réponse fidèle. Sans consigne ferme, le modèle peut mélanger ses connaissances et vos extraits. Demandez-lui explicitement de ne répondre qu'à partir du contexte et d'admettre quand l'information est absente.</li>
+          <li><strong>La fraîcheur des données.</strong> Le RAG ne reste à jour que si vous réindexez quand vos documents changent. Un menu modifié et non réindexé donnera des réponses périmées. Prévoyez une mise à jour automatique de la base vectorielle.</li>
+          <li><strong>Les coûts.</strong> Chaque requête déclenche un embedding de la question, une recherche dans la base et un appel au LLM avec un prompt enrichi, donc plus long. Un prompt qui gonfle, ce sont des tokens facturés. Calibrer le nombre de chunks récupérés et la taille des passages garde la facture sous contrôle.</li>
+        </ul>
+
+        <h2>Faut-il toujours faire du RAG ?</h2>
+        <p>Pas systématiquement. Si votre base de connaissances tient en quelques pages, la coller directement dans le prompt suffit souvent et évite toute l'infrastructure. Le RAG devient pertinent quand le volume dépasse ce qu'une fenêtre de contexte peut absorber, quand les données changent souvent, ou quand vous voulez tracer précisément d'où vient chaque réponse. Pour la majorité des cas professionnels, base interne, support client, agent vocal, c'est aujourd'hui l'approche la plus robuste.</p>
+
+        <h2>En résumé</h2>
+        <p>Le RAG ne rend pas le modèle plus intelligent : il lui donne les bonnes notes au bon moment. On découpe les documents en chunks, on les transforme en embeddings, on les range dans une base vectorielle, on recherche par similarité à chaque question, puis on injecte les passages trouvés dans le prompt avant la génération. Tout l'art consiste à soigner le découpage, à filtrer les résultats et à cadrer le modèle pour qu'il reste fidèle à vos sources. Bien fait, le RAG transforme un assistant générique en expert de vos données.</p>
+      </div>
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="mistral-gpt-gemini-quel-llm.html">Mistral, GPT ou Gemini : quel LLM choisir ?</a></li>
+          <li><a href="agents-ia-vocaux-fonctionnement.html">Agents IA vocaux : du speech-to-text au LLM</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

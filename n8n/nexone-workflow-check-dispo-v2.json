@@ -1,0 +1,98 @@
+{
+  "name": "NexOne — Check Disponibilité",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nexone-check-dispo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "09c56933-fd08-4fbd-b6bb-b25fe89ae7fd",
+      "name": "Webhook Check Dispo1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [240, 300],
+      "webhookId": "nexone-check-dispo-webhook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Accept",        "value": "application/json" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "select",
+              "value": "nb_personnes.sum()"
+            },
+            {
+              "name": "restaurant_id",
+              "value": "=eq.{{ $env.RESTAURANT_ID }}"
+            },
+            {
+              "name": "date_resa",
+              "value": "=eq.{{ (() => { const raw = $('Webhook Check Dispo1').first().json.query.date; const p = raw.split('/'); return p.length === 3 ? p[2]+'-'+p[1]+'-'+p[0] : raw; })() }}"
+            },
+            {
+              "name": "statut",
+              "value": "neq.annulé"
+            },
+            {
+              "name": "heure_resa",
+              "value": "={{ (() => { const h = $('Webhook Check Dispo1').first().json.query.heure; const parts = h.split(':'); const totalMin = parseInt(parts[0]) * 60 + parseInt(parts[1]); return totalMin < 960 ? 'lt.16:00:00' : 'gte.16:00:00'; })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3e2f1a0-7c4d-4e8b-9f2a-1d3c5e7b9a0f",
+      "name": "Supabase — Lire Réservations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Paramètres depuis le webhook\nconst query = $('Webhook Check Dispo1').first().json.query || {};\nconst dateRaw = query.date || '';\nconst heure = query.heure || '';\nconst nbPersonnes = parseInt(query.nb_personnes) || 1;\n\n// Conversion date DD/MM/YYYY → YYYY-MM-DD\nconst dateParts = dateRaw.split('/');\nconst dateISO = dateParts.length === 3 ? dateParts[2]+'-'+dateParts[1]+'-'+dateParts[0] : dateRaw;\n\n// Résultat aggregate Supabase — TOUJOURS 1 ligne même si 0 réservations\n// [{ \"sum\": null }] si aucune résa, [{ \"sum\": N }] sinon\nconst sumRaw = $input.first().json.sum;\nconst couvertsReserves = (sumRaw === null || sumRaw === undefined) ? 0 : parseInt(sumRaw);\n\n// MAX_COUVERTS hardcodé (N8N_BLOCK_ENV_ACCESS_IN_NODE peut bloquer $env ici)\nconst MAX_COUVERTS = 60;\n\n// Service\nconst heureParts = heure.split(':');\nconst totalMin = parseInt(heureParts[0] || 0) * 60 + parseInt(heureParts[1] || 0);\nconst service = totalMin < 960 ? 'midi' : 'soir';\n\n// Calcul\nconst couvertsDisponibles = MAX_COUVERTS - couvertsReserves;\nconst disponible = couvertsDisponibles >= nbPersonnes;\n\nreturn [{\n  json: {\n    disponible,\n    date: dateISO,\n    heure,\n    service,\n    nb_personnes_demandees: nbPersonnes,\n    couverts_reserves: couvertsReserves,\n    couverts_disponibles: couvertsDisponibles,\n    capacite_max: MAX_COUVERTS,\n    message: disponible\n      ? `Disponible pour ${nbPersonnes} personne(s) le ${dateRaw} à ${heure}. Il reste ${couvertsDisponibles} place(s).`\n      : `Complet le ${dateRaw} à ${heure}. Seulement ${couvertsDisponibles} place(s) restante(s) pour ${nbPersonnes} demandée(s).`\n  }\n}];"
+      },
+      "id": "c7f4a2b1-8d5e-4f9c-a3b6-2e4d6f8b0c1e",
+      "name": "Calcul Disponibilité1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [{ "name": "Content-Type", "value": "application/json" }]
+          }
+        }
+      },
+      "id": "d8e5b3c2-9f6a-4a0d-b4c7-3f5e7a9b1d2f",
+      "name": "Réponse JSON1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Check Dispo1":          { "main": [[{ "node": "Supabase — Lire Réservations", "type": "main", "index": 0 }]] },
+    "Supabase — Lire Réservations":  { "main": [[{ "node": "Calcul Disponibilité1",         "type": "main", "index": 0 }]] },
+    "Calcul Disponibilité1":         { "main": [[{ "node": "Réponse JSON1",                  "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

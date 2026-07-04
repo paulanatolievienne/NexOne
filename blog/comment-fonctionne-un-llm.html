@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment fonctionne un LLM (grand modèle de langage) ? | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Tokens, entraînement, prédiction du mot suivant : le fonctionnement d'un grand modèle de langage expliqué simplement, sans maths.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/comment-fonctionne-un-llm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/comment-fonctionne-un-llm.html">
+  <meta property="og:title" content="Comment fonctionne un LLM (grand modèle de langage) ?">
+  <meta property="og:description" content="Tokens, entraînement, prédiction du mot suivant : le fonctionnement d'un grand modèle de langage expliqué simplement, sans maths.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Comment fonctionne un LLM (grand modèle de langage) ?",
+    "description": "Tokens, entraînement, prédiction du mot suivant : le fonctionnement d'un grand modèle de langage expliqué simplement, sans maths.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/comment-fonctionne-un-llm.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">IA</span>
+      <h1>Comment fonctionne un LLM (grand modèle de langage) ?</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Comprendre comment fonctionne un LLM, ou grand modèle de langage, ne demande aucune équation. Ces systèmes derrière ChatGPT, Mistral ou Gemini paraissent magiques : ils écrivent du code, résument un contrat, répondent à une question médicale ou rédigent un poème. Pourtant, leur principe de base tient en une phrase : un LLM est une machine entraînée à prédire le mot suivant. Tout le reste découle de cette idée, poussée à une échelle colossale. Cet article explique, sans maths et avec des mots simples, ce qui se passe réellement quand vous tapez une question.</p>
+
+        <h2>Un LLM, c'est quoi exactement ?</h2>
+        <p>LLM est l'acronyme de <em>Large Language Model</em>, soit grand modèle de langage. Le mot « grand » désigne sa taille : un tel modèle contient des milliards de paramètres, des valeurs numériques ajustées pendant l'apprentissage. Le mot « langage » indique son terrain de jeu : le texte. Et « modèle » signifie qu'il s'agit d'une représentation statistique, pas d'une base de données où l'on irait chercher des réponses toutes faites.</p>
+        <p>La meilleure image est celle de l'autocomplétion de votre téléphone, mais sous stéroïdes. Quand vous écrivez « Je rentre à la… », votre clavier propose « maison ». Un LLM fait la même chose, sauf qu'il a appris sur une quantité de texte gigantesque et qu'il peut continuer non pas un mot, mais des pages entières en gardant le fil.</p>
+
+        <h2>Les tokens : la matière première du modèle</h2>
+        <p>Un LLM ne lit pas des mots comme nous. Il découpe le texte en petites unités appelées <strong>tokens</strong>. Un token peut être un mot court, un morceau de mot, un signe de ponctuation ou même une espace. Le mot « anticonstitutionnellement » sera découpé en plusieurs morceaux, tandis que « chat » tient sur un seul.</p>
+        <p>Pourquoi ce découpage ? Parce qu'il offre un bon compromis. Travailler lettre par lettre serait trop lent, et travailler mot entier par mot entier obligerait à gérer un vocabulaire infini, avec tous les néologismes et les fautes de frappe. Les tokens permettent de représenter n'importe quel texte, dans n'importe quelle langue, avec un nombre raisonnable de briques de base.</p>
+        <p>Quelques repères utiles sur les tokens :</p>
+        <ul>
+          <li>En français, un token représente en moyenne un peu moins d'un mot.</li>
+          <li>Chaque token est converti en une suite de nombres, car un modèle ne manipule que des chiffres.</li>
+          <li>La fameuse « fenêtre de contexte » d'un modèle se mesure en tokens, pas en mots.</li>
+        </ul>
+
+        <h3>Du mot au nombre : représenter le langage</h3>
+        <p>Une fois le texte transformé en tokens, chaque token devient un vecteur, c'est-à-dire une liste de nombres. L'idée géniale est que ces nombres encodent du sens. Des mots aux significations proches finissent avec des représentations proches : « roi » et « reine », « Paris » et « Lyon », « heureux » et « content » se retrouvent dans des régions voisines de cet espace numérique.</p>
+        <p>Le modèle n'a jamais reçu de dictionnaire ni de règles de grammaire. Il a déduit ces proximités tout seul, en observant des milliards de fois comment les mots s'emploient ensemble. C'est la première clé : le sens, pour un LLM, n'est rien d'autre qu'un voisinage statistique entre des suites de nombres.</p>
+
+        <h2>Le cœur du système : prédire le mot suivant</h2>
+        <p>Voici le mécanisme central, et il est plus simple qu'on ne le croit. À chaque instant, le modèle regarde tout le texte qu'il a sous les yeux et calcule, pour chaque token possible de son vocabulaire, une probabilité d'être le prochain. Puis il en choisit un, l'ajoute au texte, et recommence.</p>
+        <p>Prenons « Le ciel est ». Le modèle estime que « bleu » est très probable, « gris » plausible, « content » très improbable. Il pioche un token, par exemple « bleu », puis se repose la question pour le suivant, et ainsi de suite, token après token. Une réponse de plusieurs paragraphes n'est que cette opération répétée des centaines de fois.</p>
+        <p>Un détail important : la sélection n'est pas toujours le choix le plus probable. Une part de hasard contrôlée, qu'on appelle la « température », est introduite pour éviter des réponses monotones et donner un peu de variété. C'est pourquoi la même question peut produire deux formulations différentes.</p>
+
+        <h2>Comment un LLM apprend : l'entraînement en deux temps</h2>
+        <p>Un modèle ne naît pas compétent. Il devient utile au terme d'un entraînement qui se déroule, pour simplifier, en deux grandes phases.</p>
+
+        <h3>Le pré-entraînement</h3>
+        <p>Dans cette première phase, on montre au modèle d'énormes volumes de texte : livres, articles, pages web, code informatique, forums. À chaque passage, on lui cache le mot suivant et on lui demande de le deviner. Quand il se trompe, ses paramètres internes sont légèrement corrigés. Répétée des milliards de fois, cette boucle lui fait absorber la grammaire, des connaissances générales, des styles d'écriture et même des bribes de raisonnement.</p>
+        <p>À la fin du pré-entraînement, le modèle sait beaucoup de choses mais reste brut. Il complète du texte sans vraiment chercher à être utile, poli ou sûr. Il peut continuer une question par une autre question au lieu d'y répondre.</p>
+
+        <h3>L'alignement et le RLHF</h3>
+        <p>La seconde phase transforme cette base en assistant fréquentable. On lui montre d'abord des exemples de bonnes réponses rédigées par des humains, pour lui apprendre le format attendu d'un dialogue utile. Puis vient une étape appelée <strong>RLHF</strong>, pour apprentissage par renforcement à partir de retours humains.</p>
+        <p>Le principe, en mots simples : on génère plusieurs réponses, des évaluateurs humains classent lesquelles sont les meilleures, et le modèle est récompensé quand il s'en rapproche. Petit à petit, il apprend à être clair, à refuser les demandes dangereuses et à reconnaître ses limites. C'est cette phase d'alignement qui distingue un générateur de texte brut d'un assistant comme ceux que vous utilisez.</p>
+
+        <h2>Le contexte : la mémoire de la conversation</h2>
+        <p>Un LLM n'a pas de mémoire persistante entre deux conversations. Ce qu'il « retient » se limite à sa fenêtre de contexte : l'ensemble du texte présent dans l'échange en cours, votre question comprise. Tout ce qui s'y trouve influence la prédiction du mot suivant.</p>
+        <p>Cette fenêtre a une taille maximale, exprimée en tokens. Quand une conversation devient très longue, les premiers échanges peuvent sortir du champ de vision du modèle, qui semble alors « oublier » le début. C'est aussi pourquoi reformuler une consigne ou rappeler une information dans le contexte améliore souvent la réponse : vous remettez l'élément utile sous ses yeux.</p>
+
+        <h2>Pourquoi il « comprend » sans comprendre</h2>
+        <p>Voilà le point le plus subtil. Un LLM produit des réponses si pertinentes qu'on a l'impression qu'il comprend. En réalité, il manipule des régularités statistiques du langage, sans intention ni conscience, sans vécu ni modèle du monde au sens humain.</p>
+        <p>Cette nuance n'enlève rien à son utilité. Mais elle explique son comportement : un LLM n'a pas de croyances, il a des probabilités. Il ne sait pas qu'il a raison ou tort ; il produit la suite de tokens la plus plausible compte tenu de ce qu'il a appris. Garder cela en tête aide à anticiper ses forces comme ses faiblesses.</p>
+
+        <h2>Les limites à connaître</h2>
+        <p>Comprendre le mécanisme rend ses limites évidentes plutôt que surprenantes.</p>
+        <ul>
+          <li><strong>Les hallucinations.</strong> Comme le modèle vise la suite la plus plausible, il peut inventer un fait, une citation ou une référence avec un aplomb total. Une réponse confiante n'est jamais une garantie d'exactitude.</li>
+          <li><strong>Les biais.</strong> Le modèle reflète le texte sur lequel il a appris. Si ces données contiennent des stéréotypes ou des déséquilibres, il peut les reproduire.</li>
+          <li><strong>La date de coupure.</strong> Les connaissances d'un modèle s'arrêtent à la fin de son entraînement, sa « cutoff ». Sans outil de recherche connecté, il ignore les événements survenus depuis.</li>
+          <li><strong>Le raisonnement fragile.</strong> Sur des calculs précis ou des chaînes logiques longues, un LLM peut commettre des erreurs qu'un humain attentif éviterait.</li>
+        </ul>
+        <p>La bonne posture est donc simple : un LLM est un assistant remarquable pour rédiger, reformuler, explorer et résumer, mais il demande une vérification dès que l'exactitude compte vraiment. Le considérer comme un collègue brillant mais parfois imprudent, plutôt que comme une source de vérité, est la façon la plus saine de l'utiliser.</p>
+
+        <h2>En résumé</h2>
+        <p>Un grand modèle de langage découpe le texte en tokens, les représente sous forme de nombres porteurs de sens, et prédit le mot suivant un token à la fois. Il acquiert cette capacité par un pré-entraînement massif puis un alignement guidé par des humains. Il raisonne dans la limite de son contexte, ne comprend pas au sens humain, et reste sujet aux hallucinations, aux biais et à une date de coupure. Une fois ce fonctionnement saisi, ces machines cessent d'être de la magie pour devenir des outils que l'on peut utiliser lucidement.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="mistral-gpt-gemini-quel-llm.html">Mistral, GPT ou Gemini : quel LLM choisir ?</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

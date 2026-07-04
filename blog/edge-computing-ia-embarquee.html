@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge computing : faire tourner l'IA directement sur l'appareil | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Edge computing et IA embarquée : exécuter des modèles sur l'appareil plutôt que dans le cloud, avantages, limites et cas d'usage.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/edge-computing-ia-embarquee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/edge-computing-ia-embarquee.html">
+  <meta property="og:title" content="Edge computing : faire tourner l'IA directement sur l'appareil">
+  <meta property="og:description" content="Edge computing et IA embarquée : exécuter des modèles sur l'appareil plutôt que dans le cloud, avantages, limites et cas d'usage.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Edge computing : faire tourner l'IA directement sur l'appareil",
+    "description": "Edge computing et IA embarquée : exécuter des modèles sur l'appareil plutôt que dans le cloud, avantages, limites et cas d'usage.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/edge-computing-ia-embarquee.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Électronique</span>
+      <h1>Edge computing : faire tourner l'IA directement sur l'appareil</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 7 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>L'<strong>edge computing</strong> désigne le fait de traiter les données là où elles sont produites, directement sur l'appareil ou à proximité immédiate, plutôt que de tout envoyer vers un serveur distant. Appliqué à l'intelligence artificielle, ce principe donne ce qu'on appelle l'IA embarquée : un modèle qui s'exécute sur votre smartphone, votre caméra ou votre voiture, sans dépendre en permanence d'une connexion vers le cloud. Cet article fait le tour de ce qu'est l'edge computing, en quoi il diffère du cloud, pourquoi on choisit d'exécuter l'IA sur l'appareil, et où se situent ses limites.</p>
+
+        <h2>Qu'est-ce que l'edge computing ?</h2>
+        <p>Le terme « edge » signifie « bordure » : la bordure du réseau, c'est-à-dire l'endroit où les données naissent. Au lieu de remonter chaque mesure, chaque image ou chaque commande vocale vers un centre de données lointain, l'edge computing place une partie de la capacité de calcul au plus près de la source. L'appareil lui-même, ou une petite passerelle locale, prend en charge tout ou partie du traitement.</p>
+        <p>Cette approche s'oppose au modèle centralisé qui a dominé les années 2010, où l'essentiel de l'intelligence vivait dans le cloud. L'edge ne remplace pas le cloud : il vient le compléter, en déchargeant certaines tâches qui gagnent à être traitées localement. On parle souvent d'un continuum, où chaque calcul est placé là où il a le plus de sens, entre l'appareil et le serveur distant.</p>
+
+        <h2>Edge ou cloud : quelle différence ?</h2>
+        <p>Dans une architecture cloud classique, l'appareil joue surtout le rôle de capteur et d'interface. Il collecte les données, les transmet par le réseau, attend la réponse du serveur, puis l'affiche. La puissance de calcul se trouve à distance, dans des centres de données mutualisés.</p>
+        <p>Avec l'edge computing, le raisonnement bascule. Voici les principaux points qui distinguent les deux approches :</p>
+        <ul>
+          <li><strong>Lieu du traitement</strong> : sur l'appareil ou à proximité pour l'edge, dans un centre de données distant pour le cloud.</li>
+          <li><strong>Dépendance au réseau</strong> : faible ou nulle pour l'edge, permanente pour le cloud.</li>
+          <li><strong>Données qui circulent</strong> : l'edge limite ce qui sort de l'appareil, le cloud suppose un transfert systématique.</li>
+          <li><strong>Évolutivité</strong> : le cloud offre une puissance quasi illimitée à la demande, l'edge est contraint par le matériel local.</li>
+        </ul>
+        <p>En pratique, beaucoup de systèmes combinent les deux : l'appareil traite l'urgent et le sensible en local, et délègue au cloud les calculs lourds, l'archivage ou l'entraînement des modèles.</p>
+
+        <h2>Pourquoi exécuter l'IA sur l'appareil ?</h2>
+        <p>Faire tourner un modèle directement sur le matériel répond à plusieurs besoins concrets qui ne sont pas toujours bien servis par le cloud.</p>
+        <ul>
+          <li><strong>Latence réduite</strong> : sans aller-retour vers un serveur, la réponse est quasi instantanée. C'est décisif pour la reconnaissance vocale, la détection d'obstacle ou tout ce qui doit réagir en temps réel.</li>
+          <li><strong>Vie privée</strong> : les données sensibles, comme une voix, un visage ou des informations de santé, restent sur l'appareil. Moins elles circulent, moins elles risquent d'être interceptées ou exploitées.</li>
+          <li><strong>Fonctionnement hors-ligne</strong> : l'IA embarquée continue de fonctionner sans connexion, dans un tunnel, une zone blanche ou un site isolé.</li>
+          <li><strong>Coût et bande passante</strong> : traiter localement évite de transférer en continu de gros volumes de données et de payer des serveurs pour chaque requête.</li>
+        </ul>
+        <p>Ces avantages expliquent pourquoi les fabricants intègrent désormais des puces spécialisées dans leurs appareils. Pour comprendre ce matériel, le sujet rejoint celui des <a href="gpu-npu-tpu-puces-ia.html">GPU, NPU et TPU</a>, les processeurs qui rendent ces calculs possibles à faible consommation.</p>
+
+        <h2>Les limites de l'IA embarquée</h2>
+        <p>Exécuter l'IA sur l'appareil n'est pas une solution universelle. Plusieurs contraintes encadrent ce qu'il est réaliste de faire en local.</p>
+        <ul>
+          <li><strong>Puissance de calcul limitée</strong> : un appareil dispose de bien moins de ressources qu'un centre de données. Les modèles les plus volumineux restent difficiles à faire tourner en local.</li>
+          <li><strong>Consommation d'énergie</strong> : sur un appareil sur batterie, chaque calcul coûte de l'autonomie. Il faut arbitrer entre performance et durée de vie.</li>
+          <li><strong>Taille des modèles</strong> : la mémoire et le stockage embarqués imposent de compresser, d'élaguer ou de quantifier les modèles pour qu'ils tiennent, souvent au prix d'une légère perte de précision.</li>
+          <li><strong>Mise à jour et maintenance</strong> : déployer un nouveau modèle sur une flotte d'appareils dispersés est plus complexe que de mettre à jour un serveur central unique.</li>
+        </ul>
+        <p>Ces limites poussent à une répartition réfléchie : on garde sur l'appareil ce qui exige réactivité et confidentialité, et on confie au cloud ce qui demande une grande puissance ou une vue d'ensemble.</p>
+
+        <h2>Des exemples concrets</h2>
+        <p>L'IA embarquée est déjà présente dans de nombreux objets du quotidien, souvent sans qu'on s'en rende compte.</p>
+        <ul>
+          <li><strong>Smartphones</strong> : reconnaissance faciale pour le déverrouillage, traitement photo, dictée vocale et traduction hors-ligne s'appuient sur des modèles exécutés directement sur l'appareil.</li>
+          <li><strong>Caméras intelligentes</strong> : la détection de présence ou de mouvement peut être analysée localement, ce qui évite d'envoyer un flux vidéo permanent et préserve la vie privée.</li>
+          <li><strong>Capteurs industriels</strong> : sur une chaîne de production, un capteur peut repérer une anomalie ou une vibration anormale et déclencher une alerte sans attendre le cloud.</li>
+          <li><strong>Voitures</strong> : les aides à la conduite analysent l'environnement en temps réel, une tâche où la moindre latence serait inacceptable.</li>
+        </ul>
+        <p>Dans chacun de ces cas, le choix de l'edge ne tient pas au hasard : il répond à un besoin de réactivité, de confidentialité ou d'autonomie face au réseau.</p>
+
+        <h2>Quand choisir l'edge plutôt que le cloud ?</h2>
+        <p>Le bon réflexe n'est pas de tout basculer en local, mais de se poser quelques questions. Le traitement doit-il être instantané ? Les données sont-elles sensibles ? L'appareil doit-il fonctionner sans connexion fiable ? Le volume de données à transférer est-il trop coûteux ? Si la réponse penche vers le oui, l'edge computing devient pertinent.</p>
+        <p>À l'inverse, lorsqu'on a besoin d'une puissance considérable, d'entraîner des modèles ou de croiser des données venues de partout, le cloud reste le terrain naturel. L'avenir de l'IA embarquée se dessine donc moins comme une rivalité que comme une collaboration entre l'appareil et le serveur, chacun jouant le rôle pour lequel il est le plus adapté.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="gpu-npu-tpu-puces-ia.html">GPU, NPU, TPU : les puces de l'IA</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

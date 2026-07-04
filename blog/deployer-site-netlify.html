@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déployer un site sur Netlify : le guide pas à pas | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Mettre un site en ligne gratuitement avec Netlify : déploiement par glisser-déposer ou Git, domaine personnalisé, HTTPS et formulaires. Tutoriel pour débutants.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/deployer-site-netlify.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/deployer-site-netlify.html">
+  <meta property="og:title" content="Déployer un site sur Netlify : le guide pas à pas">
+  <meta property="og:description" content="Mettre un site en ligne gratuitement avec Netlify : déploiement par glisser-déposer ou Git, domaine personnalisé, HTTPS et formulaires. Tutoriel pour débutants.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Déployer un site sur Netlify : le guide pas à pas",
+    "description": "Mettre un site en ligne gratuitement avec Netlify : déploiement par glisser-déposer ou Git, domaine personnalisé, HTTPS et formulaires. Tutoriel pour débutants.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/deployer-site-netlify.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Dev</span>
+      <h1>Déployer un site sur Netlify : le guide pas à pas</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 7 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Déployer un site sur Netlify est l'une des manières les plus rapides de mettre un projet web en ligne sans gérer de serveur. En quelques minutes, votre site statique devient accessible sur une URL publique, avec un certificat HTTPS valide et la possibilité d'y brancher votre propre nom de domaine. Ce guide pas à pas vous accompagne depuis votre premier déploiement jusqu'aux bonnes pratiques qui font gagner du temps sur le long terme.</p>
+
+        <h2>Qu'est-ce que Netlify ?</h2>
+        <p>Netlify est une plateforme d'hébergement et de déploiement pensée pour les sites statiques et les applications front-end. Un site statique, c'est un ensemble de fichiers HTML, CSS, JavaScript et d'images : pas de base de données ni de code serveur à exécuter à chaque visite. C'est exactement ce que produisent les générateurs de sites comme Hugo, Eleventy, Astro ou Next.js en mode export, mais aussi une simple page écrite à la main.</p>
+        <p>L'intérêt de Netlify tient à ce qu'il automatise tout ce qui entoure la mise en ligne : la distribution des fichiers sur un réseau mondial, le certificat HTTPS, la gestion des versions et même quelques fonctionnalités dynamiques comme les formulaires. Vous vous concentrez sur le contenu de votre site, la plateforme s'occupe de l'infrastructure.</p>
+        <p>Pour démarrer, il suffit de créer un compte gratuit sur netlify.com. L'offre gratuite couvre largement les besoins d'un site personnel, d'un portfolio ou d'une vitrine d'entreprise.</p>
+
+        <h2>Méthode 1 : le déploiement par glisser-déposer</h2>
+        <p>C'est la façon la plus immédiate de mettre un site en ligne. Une fois connecté à votre tableau de bord Netlify, repérez la zone de dépôt « Deploy manually » (ou « Drag and drop »). Glissez-y simplement le dossier qui contient votre site, celui où se trouve votre fichier <code>index.html</code>.</p>
+        <p>Netlify envoie les fichiers, les publie et vous attribue aussitôt une adresse temporaire du type <code>nom-aleatoire.netlify.app</code>. Votre site est en ligne. Si vous modifiez vos fichiers en local, il vous suffit de reglisser le dossier mis à jour pour publier une nouvelle version.</p>
+        <p>Cette méthode est parfaite pour :</p>
+        <ul>
+          <li>tester rapidement un site avant de le partager ;</li>
+          <li>publier une page ponctuelle ou un projet qui change rarement ;</li>
+          <li>se familiariser avec la plateforme sans configurer d'outils.</li>
+        </ul>
+        <p>Sa limite : chaque mise à jour est manuelle. Dès que votre site évolue souvent, la seconde méthode devient bien plus confortable.</p>
+
+        <h2>Méthode 2 : connecter un dépôt Git pour le déploiement continu</h2>
+        <p>La vraie force de Netlify, c'est le déploiement continu. Vous reliez la plateforme à un dépôt hébergé sur GitHub, GitLab ou Bitbucket, et chaque fois que vous poussez du code, Netlify reconstruit et republie votre site automatiquement.</p>
+        <p>Le principe est le suivant : depuis le tableau de bord, choisissez « Add new site », puis « Import an existing project ». Autorisez Netlify à accéder à votre dépôt, sélectionnez la branche à surveiller (souvent <code>main</code>), puis indiquez deux informations clés. La commande de build, qui génère les fichiers de votre site, et le dossier de publication, qui contient le résultat final à mettre en ligne.</p>
+        <p>Pour un générateur courant, la configuration ressemble à ceci :</p>
+        <pre><code>[build]
+  command = "npm run build"
+  publish = "dist"</code></pre>
+        <p>Ce fichier, nommé <code>netlify.toml</code> et placé à la racine du dépôt, permet de versionner la configuration avec le reste du projet. Dès qu'il est en place, votre flux de travail devient limpide : vous codez, vous validez, vous poussez, et le site se met à jour seul. Chaque déploiement est conservé, ce qui permet de revenir à une version antérieure en un clic si besoin.</p>
+
+        <h2>Brancher un domaine personnalisé</h2>
+        <p>L'adresse en <code>.netlify.app</code> fait le travail, mais un nom de domaine personnalisé donne une identité professionnelle à votre site. Le processus se déroule en deux temps.</p>
+        <p>D'abord, dans les réglages du site, rubrique « Domain management », ajoutez votre domaine, par exemple <code>monsite.fr</code>. Netlify vous indique alors comment le pointer vers ses serveurs. Deux options existent : déléguer la gestion DNS complète à Netlify en changeant les serveurs de noms chez votre registrar, ou ajouter manuellement les enregistrements DNS demandés (souvent un enregistrement de type A ou CNAME) depuis l'interface de votre fournisseur de domaine.</p>
+        <p>La propagation DNS peut prendre un certain temps avant que le domaine soit pleinement actif. Une fois la configuration validée par Netlify, votre site répond sur votre propre adresse.</p>
+
+        <h2>HTTPS automatique</h2>
+        <p>La sécurité n'est pas une option à activer manuellement avec Netlify. Dès qu'un domaine est correctement configuré, la plateforme génère et installe automatiquement un certificat HTTPS via Let's Encrypt, et le renouvelle sans intervention de votre part.</p>
+        <p>Concrètement, vos visiteurs accèdent au site en <code>https://</code> avec le cadenas dans le navigateur, et le trafic est chiffré. Vous pouvez aussi activer la redirection forcée pour que toute requête en <code>http://</code> bascule vers la version sécurisée. C'est une bonne pratique systématique, autant pour la confiance des visiteurs que pour le référencement.</p>
+
+        <h2>Les formulaires Netlify</h2>
+        <p>Un site statique ne peut pas, en théorie, traiter l'envoi d'un formulaire de contact, faute de code serveur. Netlify résout ce problème avec une fonctionnalité de formulaires intégrée. Il vous suffit d'ajouter un attribut spécial à votre balise de formulaire pour que la plateforme intercepte et stocke les soumissions.</p>
+        <p>Dans la pratique, vous ajoutez l'attribut <code>data-netlify="true"</code> à votre balise <code>form</code>, et chaque envoi remonte directement dans votre tableau de bord, sous la rubrique « Forms ». Vous pouvez ensuite recevoir une notification par e-mail à chaque nouvelle réponse. Cela couvre parfaitement le besoin d'un formulaire de contact sur un site vitrine, sans aucun back-end à développer.</p>
+
+        <h2>Bonnes pratiques : redirections et variables d'environnement</h2>
+        <p>Deux réglages méritent d'être connus dès vos premiers déploiements.</p>
+        <p>Les redirections servent à gérer proprement les anciennes URL, les pages renommées ou le rendu des applications à page unique. Elles se déclarent dans un fichier <code>_redirects</code> placé dans le dossier publié, ou directement dans le <code>netlify.toml</code>. Bien utilisées, elles évitent les pages d'erreur 404 et préservent votre référencement quand la structure du site change.</p>
+        <p>Les variables d'environnement permettent de stocker des informations de configuration sans les écrire en clair dans le code. Elles se définissent dans les réglages du site, rubrique « Environment variables », et sont injectées au moment du build. C'est l'endroit où placer une clé d'API ou un identifiant de service tiers : ne mettez jamais ce type de valeur sensible directement dans un fichier versionné sur Git.</p>
+        <ul>
+          <li>Versionnez votre <code>netlify.toml</code> pour garder une configuration reproductible.</li>
+          <li>Activez la redirection HTTPS forcée dès la mise en ligne.</li>
+          <li>Conservez les secrets dans les variables d'environnement, jamais dans le dépôt.</li>
+          <li>Utilisez le déploiement continu dès que le site évolue régulièrement.</li>
+        </ul>
+
+        <h2>En résumé</h2>
+        <p>Déployer un site sur Netlify combine simplicité et puissance. Le glisser-déposer met une page en ligne en quelques secondes, tandis que la connexion à un dépôt Git installe un véritable flux de déploiement continu. Avec le HTTPS automatique, le branchement d'un domaine personnalisé, les formulaires intégrés et la gestion des redirections et des variables d'environnement, vous disposez de tout le nécessaire pour faire vivre un site professionnel sans gérer la moindre infrastructure.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="saas-en-solo-stack-minimale.html">Lancer un SaaS en solo : la stack minimale</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

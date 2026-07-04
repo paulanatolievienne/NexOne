@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ══ SEO ══ ⚠ Remplace partout https://nexone-landing.netlify.app par ton vrai domaine ══ -->
+  <title>NexOne — Standard téléphonique IA pour restaurants | Réservations 24/7</title>
+  <meta name="description" content="NexOne, le standard téléphonique IA pour restaurants : l'IA décroche 24h/24, prend les réservations par téléphone et remplit votre planning automatiquement. Zéro appel manqué, zéro commission.">
+  <meta name="keywords" content="IA restaurant, standard téléphonique IA, agent IA réservation restaurant, prise de réservation automatique, répondeur intelligent restaurant, réservation restaurant par téléphone, logiciel réservation restaurant, assistant vocal restaurant, NexOne">
+  <meta name="author" content="NexOne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#09090B">
+  <link rel="canonical" href="https://nexone-landing.netlify.app/">
+
+  <!-- Open Graph (partage Facebook, LinkedIn, WhatsApp, SMS) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexOne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://nexone-landing.netlify.app/">
+  <meta property="og:title" content="NexOne — Standard téléphonique IA pour restaurants">
+  <meta property="og:description" content="L'IA qui décroche 24h/24 et prend les réservations de votre restaurant. Zéro appel manqué, zéro commission par couvert.">
+  <meta property="og:image" content="https://nexone-landing.netlify.app/images/hero.jpg">
+  <meta property="og:image:alt" content="NexOne, le standard téléphonique IA qui prend les réservations des restaurants">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexOne — Standard téléphonique IA pour restaurants">
+  <meta name="twitter:description" content="L'IA qui décroche 24h/24 et prend les réservations de votre restaurant. Zéro appel manqué.">
+  <meta name="twitter:image" content="https://nexone-landing.netlify.app/images/hero.jpg">
+
+  <!-- Données structurées : aide Google à comprendre le produit (rich results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NexOne",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://nexone-landing.netlify.app/",
+    "description": "Standard téléphonique IA pour restaurants : NexOne répond au téléphone 24h/24, prend les réservations et remplit le planning du restaurant automatiquement.",
+    "inLanguage": "fr-FR",
+    "offers": [
+      { "@type": "Offer", "name": "Starter", "price": "30", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Pro", "price": "50", "priceCurrency": "EUR" }
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "NexOne",
+      "url": "https://nexone-landing.netlify.app/",
+      "logo": "https://nexone-landing.netlify.app/images/logo-mark-removebg-preview.png"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #1D1D1F;
+      --ink-2:   #6E6E73;
+      --ink-3:   #86868B;
+      --accent:  #4338CA;
+      --bg:      #FFFFFF;
+      --bg-2:    #F5F5F7;
+      --white:   #FFFFFF;
+      --border:  rgba(0,0,0,0.08);
+      --border-d:#2D2D2F;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── TYPOGRAPHY ── */
+    .t-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .t-hero {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(5.5rem, 14vw, 13rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 0.88;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .t-section {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    .t-feature {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .t-body {
+      font-size: 1rem;
+      color: var(--ink-2);
+      line-height: 1.7;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .container-tight { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.88);
+      border-bottom-color: rgba(0,0,0,0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    nav.scrolled .nav-links a { color: var(--ink-2); }
+    nav.scrolled .nav-links a:hover { color: var(--ink); }
+    nav.scrolled .nav-logo span { color: var(--ink); }
+    nav.scrolled .nav-logo-mark { background: none; }
+    nav.scrolled #nav-connexion { color: var(--ink-2); }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: none;
+    }
+
+    .nav-logo-mark img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      transform: rotate(90deg);
+    }
+
+    nav.scrolled .nav-logo-mark img {
+      filter: brightness(0);
+    }
+
+    .nav-logo span {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0 1rem;
+      line-height: 56px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-primary { background: #fff; color: #09090B; }
+    .btn-primary:hover { background: #E5E5E7; }
+
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-white:hover { background: #F1F5F9; }
+
+    .btn-outline-white {
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline-white:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline-dark:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .btn-lg { padding: 0.875rem 1.75rem; font-size: 0.9375rem; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #09090B;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: blur(4px);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+
+    /* Dark overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(9,9,11,0.92) 0%,
+        rgba(9,9,11,0.75) 55%,
+        rgba(9,9,11,0.45) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Dot grid on top of overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10rem 2rem 7rem;
+      width: 100%;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 0.875rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+      margin-top: 1.75rem;
+      font-weight: 400;
+    }
+
+    /* Live indicator */
+    .hero-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+      margin-bottom: 2rem;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .hero-live-dot {
+      width: 6px; height: 6px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* ── DASHBOARD PREVIEW ── */
+    .preview-wrap {
+      position: relative;
+    }
+
+    .preview-window {
+      background: #111113;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+      transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+      transform-style: preserve-3d;
+    }
+
+    .preview-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: #0D0D0F;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .preview-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .preview-title-text {
+      flex: 1;
+      text-align: center;
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.04em;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .preview-body { padding: 1rem; }
+
+    /* Mini nav */
+    .preview-nav {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .preview-nav-item {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.3);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .preview-nav-item.active {
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+    }
+
+    /* Reservation rows */
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.5rem 0.625rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .preview-row:last-child { border-bottom: none; }
+
+    .preview-status {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .s-confirmed { background: #4ADE80; }
+    .s-pending   { background: #FBBF24; }
+    .s-live      { background: #60A5FA; animation: blink 1.5s infinite; }
+
+    .preview-name {
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.8);
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .preview-time {
+      font-size: 0.625rem;
+      color: rgba(255,255,255,0.3);
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-covers {
+      font-size: 0.625rem;
+      color: rgba(255,255,255,0.25);
+      font-family: 'DM Sans', sans-serif;
+      width: 32px;
+      text-align: right;
+    }
+
+    /* Live call bar */
+    .preview-live-bar {
+      margin-top: 0.75rem;
+      padding: 0.625rem 0.75rem;
+      background: rgba(67,56,202,0.15);
+      border: 1px solid rgba(67,56,202,0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .preview-live-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    @keyframes wave-mini { 0%,100%{height:3px} 50%{height:10px} }
+    .wave-mini { width: 2px; background: #818CF8; border-radius: 1px; animation: wave-mini 1s ease-in-out infinite; }
+    .wave-mini:nth-child(2){animation-delay:.15s}
+    .wave-mini:nth-child(3){animation-delay:.3s}
+    .wave-mini:nth-child(4){animation-delay:.15s}
+
+    .preview-live-text {
+      font-size: 0.625rem;
+      color: #818CF8;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Stats row */
+    .preview-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .preview-stat {
+      background: rgba(255,255,255,0.03);
+      padding: 0.5rem 0.625rem;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .preview-stat-num {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .preview-stat-lbl {
+      font-size: 0.5625rem;
+      color: rgba(255,255,255,0.25);
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 1px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .preview-wrap { display: none; }
+    }
+
+
+    /* ── SECTION ── */
+    section { padding: 7rem 0; }
+
+    .section-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    /* ── PROBLEM ── */
+    .problem { background: var(--bg-2); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .problem-img-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+
+    .problem-notification {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.25rem 1.5rem;
+      background: rgba(15,23,42,0.95);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .notif-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(239,68,68,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-icon svg { width: 16px; height: 16px; color: #F87171; stroke: currentColor; }
+
+    .notif-text { flex: 1; }
+    .notif-text p:first-child { font-size: 0.875rem; font-weight: 600; color: #fff; }
+    .notif-text p:last-child  { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 2px; }
+    .notif-time { font-size: 0.75rem; color: rgba(255,255,255,0.2); white-space: nowrap; }
+
+    .pain-list { list-style: none; margin-top: 2.5rem; }
+
+    .pain-item {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pain-item:first-child { border-top: 1px solid var(--border); }
+
+    .pain-number {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      padding-top: 3px;
+      flex-shrink: 0;
+      width: 20px;
+    }
+
+    .pain-title { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+    .pain-body  { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.25rem; line-height: 1.6; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--bg); overflow: hidden; }
+
+    /* Accroche : 3 lignes de longueur croissante, point final */
+    .flow-title { display: flex; flex-direction: column; }
+    .flow-title span { display: block; }
+
+    /* Zone de flux : un cordon vertical centré, étapes alternées de part et d'autre */
+    .flow { position: relative; max-width: 780px; margin: 4rem auto 0; }
+
+    /* La courbe (SVG) occupe toute la zone, derrière les étapes */
+    .flow-curve {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    /* non-scaling-stroke : l'épaisseur reste fine malgré l'étirement du viewBox */
+    .flow-curve path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .flow-track    { stroke: var(--border); stroke-width: 2.5; }
+    .flow-progress { stroke: var(--accent); stroke-width: 2.5; }
+
+    /* La bille qui glisse le long de la courbe */
+    .flow-ball {
+      position: absolute; top: 0; left: 0;
+      width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
+      border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(67,56,202,0.12), 0 3px 10px rgba(67,56,202,0.35);
+      z-index: 2; will-change: transform;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .flow.is-active .flow-ball { opacity: 1; }
+
+    /* Étapes empilées ; chaque étape = icône centrée sur le cordon, texte alterné */
+    .flow-steps {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 3.5rem;
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .flow-icon { grid-column: 2; justify-self: center; }
+    .flow-icon img { width: 96px; height: 96px; object-fit: contain; display: block; }
+
+    .flow-body { max-width: 300px; }
+    .flow-step.right .flow-body { grid-column: 3; justify-self: start; text-align: left; }
+    .flow-step.left  .flow-body { grid-column: 1; justify-self: end;   text-align: right; }
+
+    .flow-num {
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 0.4rem; display: block;
+    }
+    .flow-step h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em;
+      color: var(--ink); margin-bottom: 0.4rem;
+    }
+    .flow-step p { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.6; }
+
+    /* Révélation pilotée par la bille — activée seulement sur desktop + motion OK.
+       Par défaut (no-JS, mobile, reduced-motion) les étapes restent visibles. */
+    /* Les 3 étapes restent visibles en permanence (lisibilité) ;
+       seules la courbe et la bille s'animent au scroll. */
+    @media (prefers-reduced-motion: reduce) {
+      .flow-ball { display: none; }
+      .flow.is-active .flow-step { opacity: 1; transform: none; }
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--bg-2); }
+
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      margin-bottom: 2px;
+    }
+
+    .feature-block:first-of-type { margin-top: 4rem; }
+
+    .feature-img {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--bg-2);
+    }
+
+    .feature-img.right { order: 2; }
+    .feature-img.left  { order: 1; }
+
+    .feature-text {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feature-text.right { order: 1; }
+    .feature-text.left  { order: 2; }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .feature-icon svg { width: 18px; height: 18px; stroke: var(--ink); }
+
+    .feature-text h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .feature-text p { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.7; margin-bottom: 1.75rem; }
+
+    .check-list { list-style: none; }
+    .check-list li {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-list li:last-child { border-bottom: none; }
+    .check-list li::before {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background: var(--ink);
+      flex-shrink: 0;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      mask-size: contain; mask-repeat: no-repeat;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-bg { display: none; }
+
+    .testimonials-inner { position: relative; }
+
+    .testimonials-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3rem;
+      margin-bottom: 0;
+    }
+
+    .tgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .tcard {
+      padding: 2rem;
+      background: var(--bg-2);
+    }
+    .tcard:last-child { border-right: none; }
+
+    .tcard-stars { color: #1D1D1F; font-size: 0.8125rem; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+
+    .tcard-quote {
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .tcard-author {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tcard-avatar {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .tcard-name  { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .tcard-resto { font-size: 0.75rem; color: var(--ink-3); margin-top: 2px; }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--bg-2); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      max-width: 680px;
+    }
+
+    .pcard { padding: 2.5rem; background: var(--bg); }
+    .pcard.featured { background: var(--ink); }
+
+    .pcard-tier {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .pcard-tier.light { color: var(--ink-3); }
+    .pcard-tier.dark  { color: rgba(255,255,255,0.4); }
+
+    .pcard-price {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .pcard-price.light { color: var(--ink); }
+    .pcard-price.dark  { color: #fff; }
+
+    .pcard-period {
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .pcard-period.light { color: var(--ink-3); }
+    .pcard-period.dark  { color: rgba(255,255,255,0.35); }
+
+    .pcard-list { list-style: none; margin-bottom: 2rem; }
+    .pcard-list li {
+      font-size: 0.875rem;
+      padding: 0.625rem 0;
+      border-bottom: 1px solid;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pcard-list.light li { color: var(--ink-2); border-color: var(--border); }
+    .pcard-list.dark  li { color: rgba(255,255,255,0.6); border-color: var(--border-d); }
+    .pcard-list li:last-child { border-bottom: none; }
+
+    .pcard-list .check {
+      width: 14px;
+      height: 14px;
+      background: #22C55E;
+      flex-shrink: 0;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      mask-size: contain; mask-repeat: no-repeat;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+      -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat;
+    }
+
+    .pcard-list .cross {
+      width: 14px;
+      height: 14px;
+      background: var(--border);
+      flex-shrink: 0;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'/%3E%3C/svg%3E");
+      mask-size: contain; mask-repeat: no-repeat;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'/%3E%3C/svg%3E");
+      -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+    }
+
+    .cta-inner { position: relative; padding: 7rem 0; }
+
+    .cta-form {
+      display: flex;
+      gap: 0;
+      margin-top: 2.5rem;
+      max-width: 460px;
+    }
+
+    .cta-input {
+      flex: 1;
+      padding: 0.875rem 1.25rem;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.95);
+      color: var(--ink);
+    }
+
+    .cta-input::placeholder { color: var(--ink-3); }
+
+    .cta-btn {
+      padding: 0.875rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: #3730A3; }
+
+    .cta-note {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0A0F1A;
+      padding: 4rem 0 2.5rem;
+      border-top: 1px solid var(--border-d);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-d);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li + li { margin-top: 0.75rem; }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: rgba(255,255,255,0.8); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p { font-size: 0.8125rem; color: rgba(255,255,255,0.2); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    [data-reveal] {
+      opacity: 0;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    [data-reveal="up"]    { transform: translateY(36px); }
+    [data-reveal="left"]  { transform: translateX(-40px); }
+    [data-reveal="right"] { transform: translateX(40px); }
+    [data-reveal="fade"]  { transform: none; }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* stagger via delay */
+    [data-delay="1"] { transition-delay: 0.1s; }
+    [data-delay="2"] { transition-delay: 0.2s; }
+    [data-delay="3"] { transition-delay: 0.3s; }
+    [data-delay="4"] { transition-delay: 0.4s; }
+    [data-delay="5"] { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .problem-grid, .feature-block, .tgrid, .pricing-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow { max-width: 100%; }
+      .flow-curve, .flow-ball { display: none; }
+      .flow-steps { gap: 2rem; }
+      .flow-step { grid-template-columns: 64px 1fr; gap: 1.25rem; align-items: start; }
+      .flow-icon { grid-column: 1; justify-self: start; }
+      .flow-icon img { width: 60px; height: 60px; }
+      .flow-step.left .flow-body, .flow-step.right .flow-body {
+        grid-column: 2; justify-self: start; text-align: left; max-width: 100%;
+      }
+      .feature-block { display: block; }
+      .feature-img, .feature-img.right, .feature-img.left { order: unset; aspect-ratio: 16/9; }
+      .feature-text, .feature-text.right, .feature-text.left { order: unset; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+      .tcard { border-right: none; border-bottom: 1px solid var(--border-d); }
+      .pcard + .pcard { border-left: none; border-top: 1px solid var(--border); }
+      .cta-form { flex-direction: column; }
+      .pricing-grid { max-width: 100%; }
+      .footer-grid { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">
+        <img src="images/logo-mark-removebg-preview.png" alt="NexOne logo">
+      </div>
+      <span>NexOne</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#comment">Comment ça marche</a></li>
+      <li><a href="#features">Fonctionnalités</a></li>
+      <li><a href="#pricing">Tarifs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://blog-nexone.netlify.app/">Blog</a></li>
+    </ul>
+
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a href="https://dashboard-nexone.netlify.app/" id="nav-connexion" style="font-size:.875rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s">Connexion</a>
+      <a href="#demo" class="btn btn-primary">Demander une démo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════ HERO -->
+<section class="hero">
+  <video class="hero-video" src="images/happy_chief.mp4" poster="images/hero-poster.jpg" preload="metadata" autoplay muted loop playsinline></video>
+  <div class="hero-inner">
+
+    <!-- Left: copy -->
+    <div>
+      <h1 class="t-hero">
+        Zéro appel<br>manqué.
+      </h1>
+
+      <p class="hero-sub">
+        NexOne est le standard téléphonique IA pour restaurants : il décroche à votre place 24h/24, prend les réservations par téléphone et remplit votre planning — vous, vous cuisinez.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#demo" class="btn btn-primary btn-lg">Essai gratuit — 14 jours</a>
+        <a href="#comment" style="font-size:.875rem;color:rgba(255,255,255,.35);text-decoration:none;padding:.875rem 0">Voir comment ça marche →</a>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="problem-grid">
+
+      <div class="problem-img-wrap" data-reveal="left">
+        <video class="lazy-video" data-src="images/exausted_chief.mp4" poster="images/problem-poster.jpg" preload="none" muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);"></video>
+      </div>
+
+      <div data-reveal="right">
+        <span class="section-label">Le problème</span>
+        <h2 class="t-section">Pendant le service, décrocher est impossible</h2>
+
+        <ul class="pain-list">
+          <li class="pain-item">
+            <span class="pain-number">01</span>
+            <div>
+              <p class="pain-title">Appels manqués pendant le rush</p>
+              <p class="pain-body">En plein service, impossible de s'arrêter. Le client raccroche et réserve chez le voisin.</p>
+            </div>
+          </li>
+          <li class="pain-item">
+            <span class="pain-number">02</span>
+            <div>
+              <p class="pain-title">Réservations hors horaires</p>
+              <p class="pain-body">Les clients appellent à 22h ou le dimanche. Votre répondeur décourage au lieu d'engager.</p>
+            </div>
+          </li>
+          <li class="pain-item">
+            <span class="pain-number">03</span>
+            <div>
+              <p class="pain-title">Planning éparpillé</p>
+              <p class="pain-body">Post-its, cahier, tablette — vos réservations sont partout sauf au même endroit.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ HOW -->
+<section class="how" id="comment">
+  <div class="container">
+    <span class="section-label">Comment ça marche</span>
+    <h2 class="t-section flow-title" data-reveal="up">
+      <span>Simple</span>
+      <span>comme un</span>
+      <span>coup de fil.</span>
+    </h2>
+
+    <div class="flow" id="flow">
+      <svg class="flow-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="flow-track"    d="M50,12 C 72,22 72,40 50,50 C 28,60 28,78 50,88" />
+        <path class="flow-progress" id="flow-progress" d="M50,12 C 72,22 72,40 50,50 C 28,60 28,78 50,88" />
+      </svg>
+      <span class="flow-ball" id="flow-ball" aria-hidden="true"></span>
+
+      <div class="flow-steps">
+        <div class="flow-step right">
+          <div class="flow-icon"><img src="images/phone-icon.png" alt="" /></div>
+          <div class="flow-body">
+            <span class="flow-num">01</span>
+            <h3>Un client appelle</h3>
+            <p>NexOne décroche immédiatement à votre place, en votre nom.</p>
+          </div>
+        </div>
+
+        <div class="flow-step left">
+          <div class="flow-icon"><img src="images/light-icon.png" alt="" /></div>
+          <div class="flow-body">
+            <span class="flow-num">02</span>
+            <h3>L'IA comprend et confirme</h3>
+            <p>Date, couverts, allergies, préférences : elle gère toute la demande.</p>
+          </div>
+        </div>
+
+        <div class="flow-step right">
+          <div class="flow-icon"><img src="images/planning-icon.png" alt="" /></div>
+          <div class="flow-body">
+            <span class="flow-num">03</span>
+            <h3>Votre planning se remplit</h3>
+            <p>La réservation apparaît aussitôt dans votre tableau de bord.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <span class="section-label">Fonctionnalités</span>
+    <h2 class="t-section" style="max-width:480px">Tout ce dont vous avez besoin</h2>
+    <p class="t-body" style="margin-top:1rem">Conçu pour les restaurateurs. Pas pour les DSI.</p>
+
+    <!-- Feature 1 -->
+    <div class="feature-block" data-reveal="up">
+      <div class="feature-text right">
+        <div class="feature-icon">
+          <svg fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+          </svg>
+        </div>
+        <h3>IA vocale naturelle</h3>
+        <p>Comprend l'accent, les phrases incomplètes, les demandes complexes. Répond avec le nom de votre restaurant, dans votre style.</p>
+        <ul class="check-list">
+          <li>Gestion des créneaux pleins et alternatives</li>
+          <li>SMS de confirmation automatique au client</li>
+          <li>Paramétrable en quelques minutes</li>
+        </ul>
+      </div>
+      <div class="feature-img left">
+        <img src="images/feature-voice.jpg" alt="Standard téléphonique IA NexOne répondant à un appel de réservation" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature-block" data-reveal="up">
+      <div class="feature-img right">
+        <img src="images/feature-dashboard.jpg" alt="Tableau de bord NexOne avec les réservations du restaurant" loading="lazy" decoding="async">
+      </div>
+      <div class="feature-text left">
+        <div class="feature-icon">
+          <svg fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+        </div>
+        <h3>Dashboard en temps réel</h3>
+        <p>Toutes vos réservations dans un tableau de bord clair. Vue du jour, liste complète, statuts en un clic.</p>
+        <ul class="check-list">
+          <li>Confirmer, annuler, modifier en un tap</li>
+          <li>Accessible depuis téléphone ou tablette</li>
+          <li>Statistiques hebdomadaires automatiques</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="feature-block" data-reveal="up">
+      <div class="feature-text right">
+        <div class="feature-icon">
+          <svg fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M10 4v16M14 4v16"/>
+          </svg>
+        </div>
+        <h3>Plan de salle intelligent</h3>
+        <p>Visualisez vos tables en temps réel. L'IA attribue automatiquement la meilleure table selon la taille du groupe et les préférences.</p>
+        <ul class="check-list">
+          <li>Placement optimal pour chaque service</li>
+          <li>Terrasse, salle, zones séparées</li>
+          <li>Drag &amp; drop, entièrement personnalisable</li>
+        </ul>
+      </div>
+      <div class="feature-img left">
+        <img src="images/feature-tables.jpg" alt="Plan de salle interactif du restaurant dans NexOne" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-bg">
+    <img src="images/testimonial-bg.jpg" alt="" loading="lazy" decoding="async">
+  </div>
+
+  <div class="container testimonials-inner">
+    <div class="testimonials-header">
+      <span class="section-label">Témoignages</span>
+      <h2 class="t-section" style="margin-top:0.75rem">Ce qu'ils en disent</h2>
+    </div>
+
+    <div class="tgrid">
+      <div class="tcard" data-reveal="up" data-delay="1">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">
+          "Le vendredi soir, je perdais 3-4 réservations à cause des appels manqués. Depuis NexOne, c'est terminé. Mes clients reçoivent leur SMS et tout est dans le dashboard."
+        </p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">ML</div>
+          <div>
+            <p class="tcard-name">Marie-Laure</p>
+            <p class="tcard-resto">Le Bistrot du Marché, Lyon</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard" data-reveal="up" data-delay="2">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">
+          "J'étais sceptique sur l'IA pour mon resto. Mais elle gère mieux les demandes spéciales que mon ancien employé à mi-temps. Les clients ne font pas la différence."
+        </p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">RP</div>
+          <div>
+            <p class="tcard-name">Romain P.</p>
+            <p class="tcard-resto">Chez Romain, Bordeaux</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard" data-reveal="up" data-delay="3">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">
+          "Installation en 10 minutes chrono. Le lendemain matin j'avais déjà 2 réservations prises par l'IA pendant la nuit. Je recommande à tous mes collègues restaurateurs."
+        </p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">SC</div>
+          <div>
+            <p class="tcard-name">Sophie C.</p>
+            <p class="tcard-resto">La Table de Sophie, Paris</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ À PROPOS / ÉQUIPE -->
+<style>
+  .about { background: var(--bg-2); }
+  .about h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); margin-top: 0.75rem; }
+  .about-intro { max-width: 640px; margin-top: 1rem; }
+  .about-intro p { color: var(--ink-2); line-height: 1.75; font-size: 1.05rem; }
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .team-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.75rem; display: flex; gap: 1.25rem; align-items: flex-start; }
+  .team-card img { width: 96px; height: 120px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+  .team-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .team-card .role { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin: 0.2rem 0 0.6rem; }
+  .team-card p { color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
+  .team-card a { display: inline-block; margin-top: 0.7rem; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+  .team-card a:hover { text-decoration: underline; }
+  @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="about" id="about">
+  <div class="container">
+    <span class="section-label">Qui sommes-nous</span>
+    <h2>Derrière NexOne, une vraie équipe.</h2>
+    <div class="about-intro">
+      <p>NexOne est né d'un constat simple : trop de restaurants perdent des clients faute de pouvoir décrocher en plein service. On construit le produit nous-mêmes, au contact du terrain, et on reste joignables directement.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="images/photo-profil.jpg" alt="Paul-Anatolie Vienne, cofondateur de NexOne" loading="lazy" decoding="async">
+        <div>
+          <h3>Paul-Anatolie Vienne</h3>
+          <p class="role">Cofondateur — produit &amp; technique</p>
+          <p>Étudiant-ingénieur à l'ECE Paris. Conçoit et développe NexOne, du flux vocal au tableau de bord.</p>
+          <a href="https://paulanatolievienne.netlify.app/" target="_blank" rel="noopener">Portfolio →</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="images/paul.png" alt="Paul Dupuis, cofondateur de NexOne" loading="lazy" decoding="async">
+        <div>
+          <h3>Paul Dupuis</h3>
+          <p class="role">Cofondateur — terrain &amp; relation client</p>
+          <p>Au contact des restaurateurs, il fait le lien entre le produit et leurs besoins réels.</p>
+          <a href="https://www.linkedin.com/in/paul-dupuis-gillet-8b92b0389/" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <span class="section-label">Tarifs</span>
+    <h2 class="t-section">Transparent. Sans surprise.</h2>
+    <p class="t-body" style="margin-top:1rem">14 jours d'essai gratuit. Aucune carte bancaire requise.</p>
+
+    <div class="pricing-grid">
+      <div class="pcard">
+        <p class="pcard-tier light">Démarrage</p>
+        <p class="pcard-price light">Gratuit</p>
+        <p class="pcard-period light">14 jours d'essai complet</p>
+        <ul class="pcard-list light">
+          <li><span class="check"></span> IA vocale illimitée</li>
+          <li><span class="check"></span> Dashboard complet</li>
+          <li><span class="check"></span> SMS de confirmation</li>
+          <li><span class="cross"></span> <span style="color:var(--ink-3)">Support prioritaire</span></li>
+        </ul>
+        <a href="#demo" class="btn btn-outline-dark" style="width:100%;justify-content:center">Essayer gratuitement</a>
+      </div>
+
+      <div class="pcard featured">
+        <p class="pcard-tier dark">Pro — Recommandé</p>
+        <div style="display:flex;align-items:baseline;gap:0.375rem">
+          <p class="pcard-price dark">79€</p>
+          <p class="pcard-period dark" style="margin-bottom:0">/mois</p>
+        </div>
+        <p class="pcard-period dark">par restaurant</p>
+        <ul class="pcard-list dark">
+          <li><span class="check"></span> Tout du plan Démarrage</li>
+          <li><span class="check"></span> Plan de salle intelligent</li>
+          <li><span class="check"></span> Support prioritaire 7j/7</li>
+          <li><span class="check"></span> Onboarding personnalisé</li>
+        </ul>
+        <a href="#demo" class="btn btn-white btn-lg" style="width:100%;justify-content:center">Commencer l'essai gratuit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FAQ -->
+<style>
+  .faq { background: var(--bg); }
+  .faq-list { max-width: 760px; margin: 3rem auto 0; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 1.5rem 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+    font-size: 1.0625rem; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; font-size: 1.5rem; color: var(--ink-3); font-weight: 400; line-height: 1; }
+  .faq-item[open] summary::after { content: '\2212'; }
+  .faq-item p { padding: 0 0 1.5rem; color: var(--ink-2); line-height: 1.7; max-width: 68ch; }
+</style>
+<section class="faq" id="faq">
+  <div class="container">
+    <span class="section-label">Questions fréquentes</span>
+    <h2 class="t-section" style="max-width:600px">Tout savoir sur le standard téléphonique IA pour restaurant</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Qu'est-ce qu'un standard téléphonique IA pour restaurant ?</summary>
+        <p>C'est une intelligence artificielle vocale qui répond au téléphone de votre restaurant à votre place. NexOne décroche en votre nom, comprend la demande du client et enregistre la réservation, même quand vous êtes en plein service ou que le restaurant est fermé.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Comment NexOne prend-il les réservations par téléphone ?</summary>
+        <p>Quand un client appelle, l'IA décroche en quelques secondes, gère la date, l'heure, le nombre de couverts, les allergies et les préférences, puis ajoute la réservation à votre planning en temps réel.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Faut-il changer le numéro de téléphone du restaurant ?</summary>
+        <p>Non. Vous gardez votre numéro actuel. Un simple renvoi d'appel conditionnel bascule vers NexOne uniquement quand vous ne décrochez pas. Vos clients ne voient aucun changement.</p>
+      </details>
+      <details class="faq-item">
+        <summary>NexOne prélève-t-il une commission par réservation ?</summary>
+        <p>Jamais. Contrairement aux plateformes de livraison ou de réservation, NexOne fonctionne avec un abonnement mensuel fixe, sans aucune commission par couvert ni par réservation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Combien coûte NexOne ?</summary>
+        <p>À partir de 30 €/mois (offre Starter) et 50 €/mois (offre Pro avec analytics inclus). Sans engagement, avec un essai gratuit de 14 jours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>NexOne remplace-t-il TheFork ou ZenChef ?</summary>
+        <p>NexOne est complémentaire : ces plateformes gèrent les réservations en ligne mais ne répondent pas au téléphone. NexOne couvre justement les appels manqués, et peut aussi remplacer entièrement votre système de réservation si vous n'en avez pas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Comment installer NexOne dans mon restaurant ?</summary>
+        <p>L'activation prend quelques minutes : on configure le renvoi d'appel et le contexte de votre restaurant (horaires, capacité, menu). Aucune installation matérielle, aucune application à télécharger.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Qu'est-ce qu'un standard téléphonique IA pour restaurant ?", "acceptedAnswer": { "@type": "Answer", "text": "Une intelligence artificielle vocale qui répond au téléphone du restaurant à votre place : NexOne décroche en votre nom, comprend la demande du client et enregistre la réservation, même en plein service ou restaurant fermé." } },
+    { "@type": "Question", "name": "Comment NexOne prend-il les réservations par téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Quand un client appelle, l'IA décroche en quelques secondes, gère la date, l'heure, le nombre de couverts, les allergies et les préférences, puis ajoute la réservation au planning en temps réel." } },
+    { "@type": "Question", "name": "Faut-il changer le numéro de téléphone du restaurant ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Vous gardez votre numéro actuel. Un renvoi d'appel conditionnel bascule vers NexOne uniquement quand vous ne décrochez pas. Les clients ne voient aucun changement." } },
+    { "@type": "Question", "name": "NexOne prélève-t-il une commission par réservation ?", "acceptedAnswer": { "@type": "Answer", "text": "Jamais. NexOne fonctionne avec un abonnement mensuel fixe, sans commission par couvert ni par réservation." } },
+    { "@type": "Question", "name": "Combien coûte NexOne ?", "acceptedAnswer": { "@type": "Answer", "text": "À partir de 30 €/mois (Starter) et 50 €/mois (Pro avec analytics). Sans engagement, essai gratuit de 14 jours." } },
+    { "@type": "Question", "name": "NexOne remplace-t-il TheFork ou ZenChef ?", "acceptedAnswer": { "@type": "Answer", "text": "NexOne est complémentaire : ces plateformes gèrent les réservations en ligne mais ne répondent pas au téléphone. NexOne couvre les appels manqués et peut aussi remplacer un système de réservation si vous n'en avez pas." } },
+    { "@type": "Question", "name": "Comment installer NexOne dans mon restaurant ?", "acceptedAnswer": { "@type": "Answer", "text": "L'activation prend quelques minutes : configuration du renvoi d'appel et du contexte du restaurant (horaires, capacité, menu). Aucune installation matérielle ni application à télécharger." } }
+  ]
+}
+</script>
+
+<!-- ══════════════════════════════════════════ CTA -->
+<section class="cta-section" id="demo">
+  <div class="cta-img">
+    <img src="images/cta-bg.jpg" alt="" loading="lazy" decoding="async">
+  </div>
+
+  <div class="cta-inner">
+    <div class="container-tight">
+      <span class="section-label" style="color:rgba(255,255,255,.4)">Commencer</span>
+      <h2 class="t-section" style="color:#fff;max-width:520px">
+        Prêt à ne plus manquer un seul appel ?
+      </h2>
+      <p style="margin-top:1.25rem;font-size:1.0625rem;color:rgba(255,255,255,.55);max-width:400px;line-height:1.65">
+        Démarrez votre essai gratuit en 3 minutes.<br>
+        Aucun engagement, aucune carte bancaire.
+      </p>
+
+      <form class="cta-form" name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+        <input type="hidden" name="form-name" value="demo">
+        <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
+        <input type="email" name="email" class="cta-input" placeholder="votre@restaurant.fr" required>
+        <button type="submit" class="cta-btn">Démarrer gratuitement</button>
+      </form>
+
+      <p class="cta-note">En envoyant ce formulaire, vous acceptez nos <a href="cgu.html" style="color:rgba(255,255,255,.6);text-decoration:underline">CGU</a> et notre <a href="confidentialite.html" style="color:rgba(255,255,255,.6);text-decoration:underline">politique de confidentialité</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="text-decoration:none">
+          <div class="nav-logo-mark">
+            <img src="images/logo-mark-removebg-preview.png" alt="NexOne logo">
+          </div>
+          <span>NexOne</span>
+        </a>
+        <p>L'IA vocale qui prend vos réservations à votre place. Conçue pour les restaurateurs indépendants.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+          <li><a href="#demo">Démo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="cgu.html">CGU</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NexOne. Tous droits réservés.</p>
+      <p>Fait en France 🇫🇷</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav : transparent sur hero, blanc sur le reste
+  const nav = document.querySelector('nav');
+  const heroH = document.querySelector('.hero').offsetHeight;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > heroH * 0.6);
+  });
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        revealObs.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
+
+  // ── Flux « Comment ça marche » : une bille glisse le long de la courbe au
+  //    scroll et révèle chaque étape quand elle l'atteint. ────────────────────
+  (function () {
+    const flow = document.getElementById('flow');
+    if (!flow) return;
+    const svg   = flow.querySelector('.flow-curve');
+    const prog  = document.getElementById('flow-progress');
+    const ball  = document.getElementById('flow-ball');
+    const steps = Array.from(flow.querySelectorAll('.flow-step'));
+
+    const reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desktop = window.matchMedia('(min-width: 769px)').matches;
+    // Mobile / reduced-motion : étapes statiques et lisibles (gérées en CSS), pas d'animation.
+    if (reduce || !desktop) return;
+
+    flow.classList.add('is-active');
+    const L = prog.getTotalLength();
+    prog.style.strokeDasharray = L;
+    const thresholds = [0.04, 0.5, 0.9];   // progression à laquelle chaque étape apparaît
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const r  = flow.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.80, end = vh * 0.30;
+      const travel = r.height + (start - end);
+      const p = Math.max(0, Math.min(1, (start - r.top) / travel));
+
+      prog.style.strokeDashoffset = L * (1 - p);
+      const pt  = prog.getPointAtLength(L * p);
+      const box = svg.getBoundingClientRect();
+      ball.style.transform = `translate(${(pt.x / 100) * box.width}px, ${(pt.y / 100) * box.height}px)`;
+
+      steps.forEach((el, i) => el.classList.toggle('revealed', p >= thresholds[i]));
+    }
+    function onScroll() { if (!ticking) { requestAnimationFrame(update); ticking = true; } }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  // ── Lazy-load des vidéos hors écran (évite de charger ~24 Mo au démarrage) ──
+  (function () {
+    const vids = document.querySelectorAll('video.lazy-video');
+    if (!vids.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const v = e.target;
+        if (v.dataset.src) { v.src = v.dataset.src; v.load(); v.play().catch(() => {}); }
+        obs.unobserve(v);
+      });
+    }, { rootMargin: '200px' });
+    vids.forEach(v => obs.observe(v));
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NexOne — Blog (Paul-Anatolie Vienne) — feuille de style partagée
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:     #1D1D1F;
+  --ink-2:   #4B4B50;
+  --ink-3:   #86868B;
+  --accent:  #4338CA;
+  --accent-h:#3730A3;
+  --bg:      #FFFFFF;
+  --bg-2:    #F5F5F7;
+  --border:  rgba(0,0,0,0.08);
+  --maxw:    1100px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+.reading   { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── Typo ─────────────────────────────────────────────────────────────────── */
+h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.025em; color: var(--ink); line-height: 1.15; text-wrap: balance; }
+
+/* ── Nav ──────────────────────────────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 700; }
+.nav-logo:hover { text-decoration: none; }
+.nav-logo img { width: 26px; height: 26px; object-fit: contain; transform: rotate(90deg); }
+.nav-cta { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+
+/* ── En-tête du blog (index) ──────────────────────────────────────────────── */
+.blog-head { padding: 5rem 0 3rem; border-bottom: 1px solid var(--border); }
+.blog-head .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.blog-head h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; margin: 0.75rem 0 1rem; }
+.blog-head p { font-size: 1.1rem; color: var(--ink-2); max-width: 620px; }
+
+/* ── Grille d'articles ────────────────────────────────────────────────────── */
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.75rem; padding: 3rem 0 5rem; }
+.post-card { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.07); text-decoration: none; }
+.post-card .tag { align-self: flex-start; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 1rem; }
+.tag.nexone { background: #EEF2FF; color: var(--accent); }
+.tag.tech   { background: var(--bg-2); color: var(--ink-2); }
+.post-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--ink); }
+.post-card p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.6; flex: 1; }
+.post-card .meta { margin-top: 1.25rem; font-size: 0.8rem; color: var(--ink-3); }
+
+/* ── Article ──────────────────────────────────────────────────────────────── */
+.article { padding: 3.5rem 0 4rem; }
+.article .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; background: #EEF2FF; color: var(--accent); margin-bottom: 1.25rem; }
+.article h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; margin-bottom: 1.25rem; }
+.byline { display: flex; align-items: center; gap: 0.6rem; color: var(--ink-3); font-size: 0.9rem; padding-bottom: 1.75rem; margin-bottom: 2.25rem; border-bottom: 1px solid var(--border); }
+.byline .author { color: var(--ink); font-weight: 600; }
+.byline .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+
+.article-body > * + * { margin-top: 1.35rem; }
+.article-body h2 { font-size: 1.65rem; font-weight: 700; margin-top: 2.75rem; }
+.article-body h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
+.article-body p, .article-body li { font-size: 1.0625rem; color: var(--ink-2); line-height: 1.75; }
+.article-body ul, .article-body ol { padding-left: 1.5rem; }
+.article-body li + li { margin-top: 0.5rem; }
+.article-body strong { color: var(--ink); }
+.article-body blockquote { border-left: 3px solid var(--accent); padding: 0.5rem 0 0.5rem 1.25rem; color: var(--ink); font-style: italic; }
+.article-body code { background: var(--bg-2); padding: 0.15em 0.4em; border-radius: 5px; font-size: 0.9em; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.article-body pre { background: #0F172A; color: #E2E8F0; padding: 1.25rem; border-radius: 12px; overflow-x: auto; }
+.article-body pre code { background: none; padding: 0; color: inherit; }
+
+/* Encadré CTA vers NexOne */
+.cta-box { margin: 3rem 0 0; padding: 2rem; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--border); }
+.cta-box h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.cta-box p { color: var(--ink-2); margin-bottom: 1.25rem; }
+.cta-box a.btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 10px; }
+.cta-box a.btn:hover { background: var(--accent-h); text-decoration: none; }
+
+/* Articles liés */
+.related { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.related h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 1rem; }
+.related ul { list-style: none; }
+.related li + li { margin-top: 0.6rem; }
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.footer { border-top: 1px solid var(--border); padding: 2.5rem 0; color: var(--ink-3); font-size: 0.875rem; }
+.footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer a { color: var(--ink-2); }
+
+@media (max-width: 600px) {
+  .post-grid { grid-template-columns: 1fr; }
+  .blog-head { padding: 3.5rem 0 2.5rem; }
+}

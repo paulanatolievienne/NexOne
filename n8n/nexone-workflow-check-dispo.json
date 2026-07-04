@@ -1,0 +1,81 @@
+{
+  "name": "NexOne — Check Disponibilité",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nexone-check-dispo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [0, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000001",
+      "name": "Webhook Check Dispo",
+      "webhookId": "nexone-check-dispo-webhook"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/15qHzFlSQoLq_fRPqjqBfLRP7YOhJhV4jFZbRYxObYuU/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Feuille1",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [240, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000002",
+      "name": "Lire Réservations",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5HJAGW7X2Imun5tt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Paramètres reçus depuis l'agent IA\nconst date = $('Webhook Check Dispo').first().json.query.date;\nconst heure = $('Webhook Check Dispo').first().json.query.heure;\nconst nb_personnes = parseInt($('Webhook Check Dispo').first().json.query.nb_personnes, 10);\n\n// Toutes les lignes du Google Sheet\nconst allRows = $input.all();\n\n// MAX_COUVERTS depuis variable d'environnement, défaut 60\nconst MAX_COUVERTS = parseInt($env.MAX_COUVERTS || '60', 10);\n\n// Détermination du service (avant ou après 16h)\nconst service = heure < '16:00' ? 'midi' : 'soir';\n\n// Filtrage : même date + non annulé + même service\nconst rowsFiltrees = allRows.filter(row => {\n  const data = row.json;\n  const memeDate = data.Date_Resa === date;\n  const nonAnnule = (data.Statut || '').toLowerCase() !== 'annulé';\n  const heureResa = data.Heure_Resa || '00:00';\n  const memeService = service === 'midi' ? heureResa < '16:00' : heureResa >= '16:00';\n  return memeDate && nonAnnule && memeService;\n});\n\n// Somme des couverts déjà réservés\nconst couverts_reserves = rowsFiltrees.reduce((acc, row) => {\n  return acc + parseInt(row.json.Nb_Personnes || '0', 10);\n}, 0);\n\n// Calcul disponibilité\nconst places_restantes = MAX_COUVERTS - couverts_reserves;\nconst disponible = places_restantes >= nb_personnes;\n\n// Message lisible pour l'IA\nconst message = disponible\n  ? `Disponible. ${places_restantes} place(s) restante(s) sur ce service.`\n  : `Complet. Seulement ${places_restantes} place(s) restante(s), ${nb_personnes} demandée(s).`;\n\nreturn [{\n  json: {\n    disponible,\n    places_restantes,\n    couverts_reserves,\n    max_couverts: MAX_COUVERTS,\n    service,\n    date,\n    heure,\n    nb_personnes,\n    message\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000003",
+      "name": "Calcul Disponibilité"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [720, 0],
+      "id": "b2c3d4e5-0002-0002-0002-000000000004",
+      "name": "Réponse JSON"
+    }
+  ],
+  "connections": {
+    "Webhook Check Dispo": {
+      "main": [[{ "node": "Lire Réservations", "type": "main", "index": 0 }]]
+    },
+    "Lire Réservations": {
+      "main": [[{ "node": "Calcul Disponibilité", "type": "main", "index": 0 }]]
+    },
+    "Calcul Disponibilité": {
+      "main": [[{ "node": "Réponse JSON", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

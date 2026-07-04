@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fine-tuning, RAG ou prompt engineering : que choisir pour adapter une IA | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Trois façons d'adapter un LLM à votre besoin : prompt engineering, RAG et fine-tuning. Avantages, coûts et quand utiliser chacune.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/fine-tuning-rag-prompt-engineering.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/fine-tuning-rag-prompt-engineering.html">
+  <meta property="og:title" content="Fine-tuning, RAG ou prompt engineering : que choisir pour adapter une IA">
+  <meta property="og:description" content="Trois façons d'adapter un LLM à votre besoin : prompt engineering, RAG et fine-tuning. Avantages, coûts et quand utiliser chacune.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Fine-tuning, RAG ou prompt engineering : que choisir pour adapter une IA",
+    "description": "Trois façons d'adapter un LLM à votre besoin : prompt engineering, RAG et fine-tuning. Avantages, coûts et quand utiliser chacune.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/fine-tuning-rag-prompt-engineering.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">IA</span>
+      <h1>Fine-tuning, RAG ou prompt engineering : que choisir pour adapter une IA</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Adapter une IA à votre besoin précis ne signifie pas forcément entraîner un modèle. Dans la grande majorité des projets, on dispose de trois leviers : le prompt engineering, le RAG et le fine-tuning. Choisir le bon levier au bon moment, c'est éviter des semaines de travail inutile et des factures qui s'envolent. Ces trois approches ne s'opposent pas : elles répondent à des problèmes différents, et il est fréquent de les combiner. Cet article explique le principe de chacune, son coût réel, ses limites, et propose un arbre de décision concret pour trancher rapidement.</p>
+
+        <h2>Le prompt engineering : guider le modèle par les instructions</h2>
+        <p>Le prompt engineering consiste à formuler vos instructions de façon à obtenir le comportement voulu, sans toucher au modèle lui-même. Vous travaillez uniquement sur le texte envoyé : le rôle assigné à l'IA, le ton attendu, le format de sortie, des exemples de réponses idéales (la technique dite « few-shot »), ou encore une décomposition du raisonnement étape par étape.</p>
+        <p>C'est l'approche à essayer en premier, toujours. Elle ne demande aucune infrastructure, aucun jeu de données, et les résultats sont immédiats : vous modifiez le prompt, vous testez, vous ajustez. Le cycle d'itération se compte en minutes.</p>
+        <ul>
+          <li><strong>Principe</strong> : on agit sur les instructions, pas sur le modèle.</li>
+          <li><strong>Coût et effort</strong> : très faibles. Pas de données à préparer, pas d'entraînement.</li>
+          <li><strong>Quand l'utiliser</strong> : pour ajuster le ton, le format, le style, ou pour des tâches que le modèle sait déjà faire mais qu'il faut cadrer.</li>
+          <li><strong>Limites</strong> : ne donne aucune connaissance nouvelle au modèle. Un prompt trop long coûte plus cher à chaque appel et peut diluer l'attention du modèle. Si l'IA ignore une information, aucun prompt ne la lui apprendra durablement.</li>
+        </ul>
+        <p>En clair : le prompt engineering change la manière de répondre, pas ce que le modèle sait.</p>
+
+        <h2>Le RAG : donner au modèle accès à vos données</h2>
+        <p>Le RAG, pour « génération augmentée par récupération », répond précisément à ce que le prompt engineering ne peut pas faire : injecter de la connaissance à jour. Le principe est d'aller chercher, au moment de la question, les documents pertinents dans votre base (catalogue produit, documentation interne, historique client, menu d'un restaurant) puis de les fournir au modèle dans son contexte pour qu'il fonde sa réponse dessus.</p>
+        <p>Le modèle reste inchangé, mais il répond à partir de vos informations plutôt que de ses connaissances générales. C'est l'approche de référence dès qu'il faut des réponses ancrées dans des données spécifiques et évolutives. Pour une explication détaillée du mécanisme, voir <a href="rag-explique-simplement.html">Le RAG expliqué simplement</a>.</p>
+        <ul>
+          <li><strong>Principe</strong> : on récupère les bons documents et on les passe au modèle au moment de la requête.</li>
+          <li><strong>Coût et effort</strong> : moyens. Il faut préparer une base de connaissances, la découper, l'indexer et maintenir le système de recherche.</li>
+          <li><strong>Quand l'utiliser</strong> : quand les réponses doivent s'appuyer sur des données précises, internes ou changeantes, et quand vous voulez pouvoir citer vos sources.</li>
+          <li><strong>Limites</strong> : la qualité de la réponse dépend de la qualité de la récupération. Si le bon document n'est pas retrouvé, le modèle répond mal ou invente. Il faut entretenir la base et soigner le découpage des documents.</li>
+        </ul>
+        <p>Avantage décisif : mettez à jour un document dans la base, et la réponse change immédiatement, sans réentraînement.</p>
+
+        <h2>Le fine-tuning : spécialiser le modèle en profondeur</h2>
+        <p>Le fine-tuning consiste à poursuivre l'entraînement d'un modèle existant sur vos propres exemples, afin de modifier son comportement de fond. À l'inverse des deux approches précédentes, on touche ici aux paramètres du modèle. On lui montre des centaines ou milliers de paires « entrée attendue / sortie idéale » jusqu'à ce qu'il intègre un style, un format ou une logique métier de manière native.</p>
+        <p>C'est l'approche la plus puissante pour imposer un comportement très spécifique et constant, mais aussi la plus exigeante. Elle suppose un jeu de données de qualité, du temps de préparation, et une infrastructure d'entraînement.</p>
+        <ul>
+          <li><strong>Principe</strong> : on réentraîne le modèle sur des exemples pour ancrer un comportement.</li>
+          <li><strong>Coût et effort</strong> : élevés. Constitution et nettoyage d'un jeu de données, entraînement, évaluation, et nouvel entraînement à chaque évolution majeure.</li>
+          <li><strong>Quand l'utiliser</strong> : pour un style ou un format très particulier à reproduire systématiquement, une tâche répétitive bien définie, ou pour réduire la taille des prompts en déplaçant les instructions dans le modèle.</li>
+          <li><strong>Limites</strong> : n'apporte pas de connaissance factuelle fiable et à jour (c'est le rôle du RAG). Coûteux à maintenir, et un mauvais jeu de données dégrade le modèle au lieu de l'améliorer.</li>
+        </ul>
+        <p>Le fine-tuning enseigne une manière de faire, pas un savoir mouvant. Pour des faits qui changent, le RAG reste plus adapté.</p>
+
+        <h2>Comparer les trois approches</h2>
+        <p>La distinction tient en une phrase. Le prompt engineering change la façon de demander. Le RAG change ce à quoi le modèle a accès. Le fine-tuning change le modèle lui-même.</p>
+        <ul>
+          <li><strong>Effort de mise en place</strong> : faible pour le prompt engineering, moyen pour le RAG, élevé pour le fine-tuning.</li>
+          <li><strong>Vitesse d'itération</strong> : immédiate en prompt engineering, rapide en RAG (mise à jour des documents), lente en fine-tuning (réentraînement).</li>
+          <li><strong>Connaissance à jour</strong> : impossible en prompt engineering, native en RAG, figée en fine-tuning.</li>
+          <li><strong>Constance du comportement</strong> : variable en prompt engineering, bonne en RAG sur le fond, excellente en fine-tuning sur la forme.</li>
+        </ul>
+
+        <h2>Un arbre de décision pratique</h2>
+        <p>Pour trancher sans hésiter, posez-vous les questions suivantes dans cet ordre.</p>
+        <ul>
+          <li><strong>1. Le modèle sait-il déjà faire la tâche, mais mal cadrée ?</strong> Oui : commencez par le prompt engineering. C'est gratuit, rapide, et cela résout une grande partie des cas.</li>
+          <li><strong>2. Le modèle manque-t-il d'informations propres à votre activité (produits, documents, données récentes) ?</strong> Oui : mettez en place un RAG pour lui donner accès à ces données au moment de la requête.</li>
+          <li><strong>3. Avez-vous besoin d'un style, d'un format ou d'une logique très spécifiques reproduits à l'identique en permanence ?</strong> Oui, et le prompt ne suffit plus : envisagez le fine-tuning, à condition de disposer d'un bon jeu de données.</li>
+          <li><strong>4. Votre besoin combine connaissance métier et comportement spécifique ?</strong> Combinez les approches : un modèle fine-tuné pour le ton et le format, alimenté par un RAG pour les faits, le tout cadré par un prompt soigné.</li>
+        </ul>
+        <p>La règle de bon sens est d'avancer du moins cher au plus cher. On épuise d'abord le prompt engineering, on ajoute le RAG quand la connaissance manque, et on ne passe au fine-tuning que lorsque les deux premiers ne suffisent plus à garantir le comportement voulu.</p>
+
+        <h2>Conclusion</h2>
+        <p>Il n'existe pas de meilleure approche dans l'absolu : il y a celle qui correspond à votre problème. Le prompt engineering reste le premier réflexe, peu coûteux et souvent suffisant. Le RAG est la réponse quand l'IA doit s'appuyer sur vos données, surtout si elles évoluent. Le fine-tuning se réserve aux cas où un comportement précis doit être gravé dans le modèle, en sachant qu'il ne remplace pas une bonne source de connaissances. Dans les projets sérieux, ces leviers se cumulent plus qu'ils ne se concurrencent. Commencez simple, mesurez les résultats, et ne montez en complexité que lorsque le besoin le justifie vraiment.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="rag-explique-simplement.html">Le RAG expliqué simplement</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

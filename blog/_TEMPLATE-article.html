@@ -1,0 +1,104 @@
+<!-- ════════════════════════════════════════════════════════════════════════════
+  GABARIT D'ARTICLE — comment publier en 5 minutes :
+  1. Copie ce fichier et renomme-le en <slug>.html (slug = mots-clés, ex.
+     "ia-act-europe-restaurants.html"). Le slug doit décrire le sujet (bon pour le SEO).
+  2. Remplace les 5 valeurs entre {{ }} : {{TITRE}}, {{DESCRIPTION}} (~150 caractères,
+     accrocheuse, avec le mot-clé), {{SLUG}} (= nom du fichier sans .html),
+     {{CATEGORIE}} (IA, Dev, SaaS, Automatisation, NexOne…), {{MINUTES}} (temps de lecture).
+  3. Écris l'article dans <div class="article-body"> : 1 <h1> (déjà là), plusieurs <h2>,
+     des <p>, des <ul>. 800-1500 mots. Mets le mot-clé dans le titre, le 1er paragraphe et 1-2 <h2>.
+  4. Ajoute une carte dans index.html (copie un bloc <a class="post-card">… et adapte).
+  5. Ajoute une ligne <url> dans sitemap.xml.
+  L'encadré CTA NexOne est OPTIONNEL : garde-le pour les sujets restauration / NexOne, supprime-le sinon.
+  ════════════════════════════════════════════════════════════════════════════ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITRE}} | Paul-Anatolie Vienne</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/{{SLUG}}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/{{SLUG}}.html">
+  <meta property="og:title" content="{{TITRE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{TITRE}}",
+    "description": "{{DESCRIPTION}}",
+    "inLanguage": "fr-FR",
+    "datePublished": "AAAA-MM-JJ",
+    "dateModified": "AAAA-MM-JJ",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/{{SLUG}}.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">{{CATEGORIE}}</span>
+      <h1>{{TITRE}}</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · AAAA-MM-JJ · {{MINUTES}} min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Ton paragraphe d'introduction (place le mot-clé dès les premières lignes).</p>
+
+        <h2>Premier sous-titre</h2>
+        <p>…</p>
+
+        <h2>Deuxième sous-titre</h2>
+        <p>…</p>
+      </div>
+
+      <!-- Encadré CTA optionnel — à garder pour les sujets NexOne / restauration :
+      <div class="cta-box">
+        <h3>NexOne ne rate plus aucun appel</h3>
+        <p>Le standard téléphonique IA qui décroche 24h/24 et prend les réservations de votre restaurant.</p>
+        <a class="btn" href="https://nexone-landing.netlify.app/">Voir NexOne →</a>
+      </div>
+      -->
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles du blog</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

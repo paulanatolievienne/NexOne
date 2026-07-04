@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠ Remplace blog-nexone.netlify.app par ton vrai domaine de blog. Ajoute une <url> à chaque nouvel article. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://blog-nexone.netlify.app/</loc><lastmod>2026-06-26</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://blog-nexone.netlify.app/appels-manques-restaurant-cout.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/standard-telephonique-ia-vs-thefork-zenchef.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/comment-ia-vocale-prend-reservation.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/agents-ia-vocaux-fonctionnement.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/n8n-automatisation-sans-code.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/rag-explique-simplement.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/supabase-vs-firebase-mvp.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/geo-etre-cite-par-chatgpt-gemini.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/saas-en-solo-stack-minimale.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/mistral-gpt-gemini-quel-llm.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/quest-ce-quun-agent-ia.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/fine-tuning-rag-prompt-engineering.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/ia-generative-pme-cas-usage.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/comment-fonctionne-un-llm.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/prompt-engineering-techniques.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/hallucinations-ia-pourquoi-limiter.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/souverainete-numerique-france.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/cloud-souverain-explique.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/rgpd-et-ia-entreprise.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/mistral-ai-champion-francais.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/heberger-donnees-en-europe.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/gpu-npu-tpu-puces-ia.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/semi-conducteurs-strategiques.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/debuter-raspberry-pi-microcontroleurs.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/edge-computing-ia-embarquee.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/arm-vs-x86.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/vivatech-guide.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/ces-las-vegas-comprendre.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/preparer-salon-tech-startup.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/salons-tech-france-europe.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/devenir-ingenieur-informatique.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/prepa-ecole-post-bac-fac-tech.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/apprendre-a-coder-2026.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/entrepreneuriat-etudiant-startup.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/api-rest-expliquee.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/webhooks-cest-quoi.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/no-code-vs-code.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/deployer-site-netlify.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/cybersecurite-tpe-bases.html</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://blog-nexone.netlify.app/automatiser-son-entreprise-ia.html</loc><lastmod>2026-06-26</lastmod></url>
+</urlset>

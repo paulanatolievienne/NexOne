@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPU, NPU, TPU : comprendre les puces qui font tourner l'IA | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Pourquoi l'IA a besoin de puces spécialisées : différences entre GPU, NPU et TPU, et à quoi sert chacune.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/gpu-npu-tpu-puces-ia.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/gpu-npu-tpu-puces-ia.html">
+  <meta property="og:title" content="GPU, NPU, TPU : comprendre les puces qui font tourner l'IA">
+  <meta property="og:description" content="Pourquoi l'IA a besoin de puces spécialisées : différences entre GPU, NPU et TPU, et à quoi sert chacune.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "GPU, NPU, TPU : comprendre les puces qui font tourner l'IA",
+    "description": "Pourquoi l'IA a besoin de puces spécialisées : différences entre GPU, NPU et TPU, et à quoi sert chacune.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/gpu-npu-tpu-puces-ia.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Électronique</span>
+      <h1>GPU, NPU, TPU : comprendre les puces qui font tourner l'IA</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 7 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Derrière chaque chatbot, chaque générateur d'images et chaque assistant vocal se cachent des puces très particulières. On parle beaucoup de modèles d'IA, mais rarement du matériel qui les fait tourner. Pourtant, les sigles GPU, NPU et TPU reviennent partout dès qu'on s'intéresse à l'IA. Ces puces spécialisées sont la raison pour laquelle l'intelligence artificielle moderne existe à grande échelle. Cet article explique simplement à quoi sert chacune, pourquoi un processeur classique ne suffit pas, et ce que ces choix de matériel impliquent en termes de coût et d'énergie.</p>
+
+        <h2>Pourquoi le CPU ne suffit pas pour l'IA</h2>
+        <p>Le CPU (processeur central) est le cerveau polyvalent de votre ordinateur. Il est conçu pour exécuter une grande variété de tâches l'une après l'autre, très rapidement, en suivant une logique séquentielle. Il dispose d'un petit nombre de cœurs très puissants, parfaits pour des opérations complexes et variées : ouvrir un fichier, faire tourner un système d'exploitation, gérer un tableur.</p>
+        <p>Le problème, c'est que l'IA ne fonctionne pas comme ça. Entraîner ou faire fonctionner un réseau de neurones revient à effectuer d'énormes quantités de multiplications de matrices, c'est-à-dire les mêmes opérations mathématiques simples répétées des milliards de fois en parallèle. Demander cela à un CPU, c'est comme demander à quelques experts ultra-qualifiés de remplir à la main des millions de cases identiques : ils sont brillants, mais beaucoup trop peu nombreux pour la tâche.</p>
+        <p>La solution tient en un mot : le <strong>calcul parallèle</strong>. Au lieu de quelques cœurs très rapides, on utilise des puces dotées de milliers de petits cœurs capables de traiter une multitude d'opérations identiques en même temps. C'est précisément ce que proposent les puces spécialisées dans l'IA.</p>
+
+        <h2>Le GPU, roi de l'entraînement</h2>
+        <p>Le GPU (processeur graphique) a été inventé pour le jeu vidéo et l'affichage 3D. Pour calculer la couleur de millions de pixels simultanément, il a été conçu dès le départ pour le calcul parallèle massif. Cette architecture s'est révélée idéale pour l'IA, presque par accident.</p>
+        <p>Un GPU contient des milliers de cœurs qui exécutent les mêmes calculs en parallèle. C'est exactement ce dont a besoin un réseau de neurones. Résultat : le GPU est devenu l'outil de référence pour <strong>entraîner</strong> les grands modèles d'IA, c'est-à-dire la phase où le modèle apprend à partir d'immenses volumes de données.</p>
+        <p>Plusieurs raisons expliquent sa domination :</p>
+        <ul>
+          <li><strong>Polyvalence</strong> : un GPU sait faire bien d'autres choses que de l'IA, ce qui le rend rentable et facile à réutiliser.</li>
+          <li><strong>Écosystème logiciel mature</strong> : la plupart des outils d'IA ont été pensés pour fonctionner sur GPU, ce qui simplifie le travail des développeurs.</li>
+          <li><strong>Disponibilité</strong> : on en trouve aussi bien dans un ordinateur personnel que dans les immenses centres de données qui alimentent les services d'IA.</li>
+        </ul>
+        <p>C'est aussi pour cette raison que les GPU sont devenus une ressource stratégique très convoitée, au cœur de la compétition entre les grandes entreprises technologiques.</p>
+
+        <h2>Le NPU, l'IA dans votre poche</h2>
+        <p>Le NPU (unité de traitement neuronal) répond à un besoin différent : faire tourner de l'IA directement sur de petits appareils, sans dépendre d'un centre de données distant. On le trouve de plus en plus dans les smartphones, les ordinateurs portables récents, les objets connectés et les voitures.</p>
+        <p>Contrairement au GPU généraliste, le NPU est une puce très spécialisée, optimisée pour exécuter des modèles d'IA déjà entraînés en consommant très peu d'énergie. C'est ce qui rend possible, sur un téléphone, des fonctions comme la reconnaissance faciale, l'amélioration automatique des photos, la transcription vocale ou la traduction en temps réel, le tout sans envoyer vos données vers un serveur.</p>
+        <p>Le NPU est l'élément clé de ce qu'on appelle l'<a href="edge-computing-ia-embarquee.html">edge computing</a> : faire le calcul au plus près de l'utilisateur. Ses atouts principaux sont la faible consommation d'énergie, la rapidité de réponse et le respect de la vie privée, puisque les données ne quittent pas l'appareil.</p>
+
+        <h2>Le TPU, la puce sur mesure de Google</h2>
+        <p>Le TPU (unité de traitement de tenseurs) est une puce conçue par Google spécifiquement pour ses propres besoins en apprentissage automatique. Là où le GPU reste polyvalent, le TPU est taillé sur mesure pour un seul type de travail : les calculs de tenseurs, ces structures mathématiques au cœur des réseaux de neurones.</p>
+        <p>En se concentrant sur cette seule mission, Google a pu optimiser le matériel à l'extrême pour ses centres de données. Les TPU servent aussi bien à entraîner qu'à faire fonctionner de très grands modèles, et alimentent de nombreux services accessibles via le cloud de Google.</p>
+        <p>Le TPU illustre une tendance de fond : les très grandes entreprises conçoivent désormais leurs propres puces, plutôt que de dépendre uniquement de fournisseurs externes, afin de mieux maîtriser leurs performances, leurs coûts et leur consommation.</p>
+
+        <h2>Entraînement et inférence : deux mondes différents</h2>
+        <p>Pour comprendre quelle puce sert à quoi, il faut distinguer deux grandes phases dans la vie d'un modèle d'IA.</p>
+        <ul>
+          <li><strong>L'entraînement</strong> : c'est l'apprentissage. Le modèle ajuste des milliards de paramètres en analysant d'énormes jeux de données. Cette phase est extrêmement gourmande en calcul et se déroule dans des centres de données, souvent sur des GPU ou des TPU.</li>
+          <li><strong>L'inférence</strong> : c'est l'utilisation. Une fois entraîné, le modèle répond à une question ou analyse une image. C'est plus léger que l'entraînement, mais cela doit être rapide et peu coûteux, surtout quand des millions de requêtes arrivent en continu.</li>
+        </ul>
+        <p>Cette distinction explique la répartition des rôles. L'entraînement, ponctuel mais colossal, mobilise la puissance brute des GPU et TPU dans le cloud. L'inférence, elle, peut être confiée à des puces plus économes : un NPU sur votre téléphone pour les petites tâches, ou des puces spécialisées dans les centres de données pour les services à grande échelle.</p>
+
+        <h2>Ce que ça implique : coût et énergie</h2>
+        <p>Ces choix de matériel ne sont pas qu'une affaire de technique. Ils ont des conséquences concrètes. Les puces dédiées à l'IA, surtout pour l'entraînement, sont coûteuses à fabriquer et à acheter, et leur demande dépasse souvent l'offre. C'est l'un des principaux postes d'investissement des acteurs de l'IA.</p>
+        <p>L'énergie est l'autre enjeu majeur. Faire tourner des milliers de puces en parallèle, jour et nuit, consomme énormément d'électricité et dégage beaucoup de chaleur, ce qui suppose des systèmes de refroidissement importants. C'est pourquoi l'efficacité énergétique est devenue un critère central : une puce capable de faire le même travail en consommant moins représente à la fois une économie financière et un atout écologique.</p>
+        <p>C'est aussi ce qui rend le NPU si intéressant pour l'avenir : en rapprochant le calcul de l'utilisateur et en réduisant la consommation, il permet d'apporter de l'IA partout sans faire exploser ni la facture ni l'empreinte environnementale.</p>
+
+        <h2>En résumé</h2>
+        <p>Retenez l'essentiel : le CPU est le généraliste, mais il n'est pas taillé pour le calcul parallèle massif de l'IA. Le GPU, conçu pour le graphisme, domine l'entraînement grâce à sa puissance et sa polyvalence. Le NPU apporte l'IA directement sur vos appareils, avec une faible consommation. Le TPU est la puce sur mesure de Google pour ses besoins d'apprentissage automatique. Comprendre ces différences, c'est mieux saisir pourquoi l'IA est à la fois si puissante et si exigeante en ressources.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="edge-computing-ia-embarquee.html">Edge computing : l'IA sur l'appareil</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

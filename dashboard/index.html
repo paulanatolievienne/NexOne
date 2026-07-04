@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOne — Tableau de bord</title>
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Tokens ────────────────────────────────────────────────────────── */
+    :root {
+      --ink:        #0F172A;   /* slate-900 — texte principal */
+      --ink-2:      #475569;   /* slate-600 — texte secondaire */
+      --ink-3:      #94A3B8;   /* slate-400 — placeholder, labels */
+      --accent:     #4F46E5;   /* indigo-600 — couleur brand */
+      --accent-h:   #4338CA;   /* indigo-700 — hover */
+      --accent-lt:  #EEF2FF;   /* indigo-50  — fond léger */
+      --accent-mid: #C7D2FE;   /* indigo-200 — bordures accent */
+      --bg:         #F8FAFC;   /* slate-50   — fond général */
+      --card:       #FFFFFF;
+      --border:     #E2E8F0;   /* slate-200  — bordures cards */
+      --border-s:   #CBD5E1;   /* slate-300  — bordures inputs */
+      --sidebar:    #0F172A;   /* slate-900  — sidebar */
+      --sh-sm:  0 1px 2px rgba(15,23,42,0.06), 0 1px 3px rgba(15,23,42,0.05);
+      --sh-md:  0 4px 6px rgba(15,23,42,0.07), 0 10px 15px rgba(15,23,42,0.06);
+      --sh-lg:  0 20px 25px rgba(15,23,42,0.1), 0 8px 10px rgba(15,23,42,0.06);
+    }
+
+    /* ─── Police ────────────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Couleur de marque — remplace orange partout (HTML statique + JS) */
+    .text-orange-500, .text-orange-400            { color: var(--accent)   !important; }
+    .text-orange-600, .text-orange-700            { color: var(--accent-h) !important; }
+    .bg-orange-500, .bg-orange-400                { background: var(--accent)   !important; }
+    .bg-orange-600                                { background: var(--accent-h) !important; }
+    .bg-orange-50                                 { background: var(--accent-lt) !important; }
+    .bg-orange-100                                { background: #E0E7FF !important; }
+    .hover\:bg-orange-600:hover                   { background: var(--accent-h) !important; }
+    .hover\:bg-orange-100:hover                   { background: #C7D2FE !important; }
+    .hover\:bg-orange-50:hover                    { background: var(--accent-lt) !important; }
+    .border-orange-200                            { border-color: var(--accent-mid) !important; }
+    .border-orange-400, .border-orange-500        { border-color: var(--accent) !important; }
+    .accent-orange-500                            { accent-color: var(--accent) !important; }
+
+    /* ─── Corps ─────────────────────────────────────────────────────────── */
+    body { background: var(--bg); color: var(--ink); }
+
+    /* ─── Sidebar ───────────────────────────────────────────────────────── */
+    aside { background: var(--sidebar) !important; }
+    .sidebar-link {
+      border-radius: 8px;
+      transition: background 0.12s, color 0.12s;
+      color: #94A3B8;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .sidebar-link:hover  { background: rgba(255,255,255,0.07) !important; color: #E2E8F0; }
+    .sidebar-link.active { background: var(--accent) !important; color: #FFFFFF !important; }
+    .sidebar-link.active svg { opacity: 1; }
+
+    /* ─── Cards ─────────────────────────────────────────────────────────── */
+    .bg-white.rounded-xl, .bg-white.rounded-2xl {
+      border: 1px solid var(--border) !important;
+      border-radius: 12px  !important;
+      box-shadow: var(--sh-sm) !important;
+    }
+    .card-hover { transition: box-shadow 0.2s, transform 0.2s; }
+    .card-hover:hover { box-shadow: var(--sh-md) !important; transform: translateY(-2px); }
+
+    /* ─── Headers — dépoli ──────────────────────────────────────────────── */
+    .bg-white.border-b.sticky {
+      background: rgba(248,250,252,0.9) !important;
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-color: var(--border) !important;
+    }
+
+    /* ─── Inputs ────────────────────────────────────────────────────────── */
+    input:not([type='range']):not([type='checkbox']),
+    select, textarea {
+      border: 1px solid var(--border-s) !important;
+      border-radius: 8px  !important;
+      background: #fff    !important;
+      color: var(--ink)   !important;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.15) !important;
+    }
+
+    /* ─── Statuts ───────────────────────────────────────────────────────── */
+    .status-confirmed { background: #DCFCE7; color: #15803D; border-radius: 20px; }
+    .status-pending   { background: #FEF9C3; color: #A16207; border-radius: 20px; }
+    .status-cancelled { background: #FEE2E2; color: #DC2626; border-radius: 20px; }
+
+    /* ─── Toggle service ────────────────────────────────────────────────── */
+    .tab-active {
+      background: white !important;
+      color: var(--ink) !important;
+      box-shadow: var(--sh-sm) !important;
+      border-radius: 6px !important;
+      font-weight: 600  !important;
+    }
+
+    /* ─── Barre capacité ────────────────────────────────────────────────── */
+    .capacity-bar { transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+
+    /* ─── Scrollbars ────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-s); border-radius: 99px; }
+
+    /* ─── Modals ────────────────────────────────────────────────────────── */
+    .bg-black\/30, .bg-black\/40 {
+      background: rgba(15,23,42,0.5) !important;
+      backdrop-filter: blur(8px)     !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    .shadow-xl { box-shadow: var(--sh-lg) !important; }
+
+    /* ─── Toast ─────────────────────────────────────────────────────────── */
+    #toast {
+      background: var(--sidebar)              !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 10px                     !important;
+      box-shadow: var(--sh-lg)                !important;
+    }
+
+    /* ─── Border-radius overrides ───────────────────────────────────────── */
+    .rounded-lg  { border-radius: 8px  !important; }
+    .rounded-xl  { border-radius: 12px !important; }
+    .rounded-2xl { border-radius: 16px !important; }
+    .rounded-full { border-radius: 999px !important; }
+
+    /* ─── Canvas ────────────────────────────────────────────────────────── */
+    #floor-canvas {
+      background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+      border-radius: 12px !important;
+    }
+
+    /* ─── Range ─────────────────────────────────────────────────────────── */
+    input[type='range'] { accent-color: var(--accent); }
+
+    /* ─── Typo ──────────────────────────────────────────────────────────── */
+    h1 { font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+    h2 { font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+    p.text-gray-400, p.text-gray-500 { color: var(--ink-2) !important; }
+    .text-gray-900 { color: var(--ink)   !important; }
+    .text-gray-700 { color: var(--ink)   !important; }
+    .text-gray-600 { color: var(--ink-2) !important; }
+    .text-gray-500 { color: var(--ink-2) !important; }
+    .text-gray-400 { color: var(--ink-3) !important; }
+
+    /* ─── Boutons ───────────────────────────────────────────────────────── */
+    button { font-weight: 500; }
+
+    /* ─── Stat numbers ──────────────────────────────────────────────────── */
+    #stat-total, #stat-covers, #stat-pending, #stat-rate {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="text-slate-900">
+
+<div class="flex h-screen overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="w-60 flex flex-col flex-shrink-0">
+    <!-- Logo -->
+    <div class="px-5 py-5 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <img src="images/logo-mark-removebg-preview.png" alt="NexOne" style="width:32px;height:32px;object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0;transform:rotate(90deg);">
+        <span class="text-white font-bold text-base tracking-tight">NexOne</span>
+      </div>
+    </div>
+
+    <!-- Restaurant name -->
+    <div class="px-6 py-4 border-b border-white/10">
+      <p class="text-gray-400 text-xs uppercase tracking-wider mb-1">Restaurant</p>
+      <p class="text-white font-medium text-sm" id="sidebar-restaurant-name">Le Petit Bistrot</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+        <span class="text-green-400 text-xs">IA active</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <a href="#" onclick="showTab('today')" id="nav-today"
+         class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white text-sm">
+        <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        Aujourd'hui
+      </a>
+      <a href="#" onclick="showTab('reservations')" id="nav-reservations"
+         class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 text-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        Toutes les réservations
+      </a>
+      <a href="#" onclick="showTab('tables')" id="nav-tables"
+         class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 text-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M10 4v16M14 4v16"/>
+        </svg>
+        Plan de salle
+      </a>
+      <a href="#" onclick="showTab('stats')" id="nav-stats"
+         class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 text-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        Statistiques
+      </a>
+      <a href="#" onclick="showTab('settings')" id="nav-settings"
+         class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 text-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        Paramètres
+      </a>
+    </nav>
+
+    <!-- Bottom -->
+    <div class="px-4 py-4 border-t border-white/10">
+      <div class="flex items-center gap-3 px-3 py-2 rounded-lg">
+        <div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white text-sm font-semibold">R</div>
+        <div class="min-w-0">
+          <p class="text-white text-sm font-medium truncate" id="sidebar-owner">Responsable</p>
+          <p class="text-gray-500 text-xs truncate" id="sidebar-phone">Numéro Twilio</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 overflow-y-auto">
+
+    <!-- ===================== TAB: AUJOURD'HUI ===================== -->
+    <div id="tab-today" class="tab-content">
+      <!-- Header -->
+      <div class="bg-white border-b border-gray-100 px-8 py-5 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <h1 class="text-xl font-semibold text-gray-900">Accueil & Check-in</h1>
+          <p class="text-gray-400 text-sm mt-0.5" id="today-date"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="fetchFromSupabase()"
+            class="flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Actualiser
+          </button>
+          <button onclick="autoAssignTables()"
+            class="flex items-center gap-2 border border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Auto-assigner tables
+          </button>
+          <button onclick="openAddModal()"
+            class="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Nouvelle réservation
+          </button>
+        </div>
+      </div>
+
+      <div class="px-8 py-6 space-y-6">
+
+        <!-- Stat cards -->
+        <div class="grid grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl border border-gray-100 p-5 card-hover">
+            <p class="text-gray-500 text-sm">Réservations</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1" id="stat-total">0</p>
+            <p class="text-xs text-gray-400 mt-1">aujourd'hui</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-100 p-5 card-hover">
+            <p class="text-gray-500 text-sm">Couverts réservés</p>
+            <p class="text-3xl font-bold text-orange-500 mt-1" id="stat-covers">0</p>
+            <p class="text-xs text-gray-400 mt-1">sur <span id="stat-max-covers">60</span> max</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-100 p-5 card-hover">
+            <p class="text-gray-500 text-sm">En attente</p>
+            <p class="text-3xl font-bold text-amber-500 mt-1" id="stat-pending">0</p>
+            <p class="text-xs text-gray-400 mt-1">à confirmer</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-100 p-5 card-hover">
+            <p class="text-gray-500 text-sm">Taux de remplissage</p>
+            <p class="text-3xl font-bold text-green-500 mt-1" id="stat-rate">0%</p>
+            <p class="text-xs text-gray-400 mt-1">capacité journalière</p>
+          </div>
+        </div>
+
+        <!-- Capacity bar -->
+        <div class="bg-white rounded-xl border border-gray-100 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-medium text-gray-700">Capacité globale du jour</span>
+            <span class="text-sm text-gray-500"><span id="bar-used">0</span> / <span id="bar-max">60</span> couverts</span>
+          </div>
+          <div class="w-full bg-gray-100 rounded-full h-3">
+            <div id="capacity-bar" class="capacity-bar bg-orange-400 h-3 rounded-full" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Time slots -->
+        <div id="slots-container" class="space-y-6"></div>
+
+      </div>
+    </div>
+
+    <!-- ===================== TAB: TOUTES RÉSERVATIONS ===================== -->
+    <div id="tab-reservations" class="tab-content hidden">
+
+      <!-- Header sticky -->
+      <div class="bg-white border-b border-gray-100 px-8 py-4 sticky top-0 z-10">
+        <div class="flex items-center justify-between mb-3">
+          <h1 class="text-xl font-semibold text-gray-900">Réservations</h1>
+          <div class="flex items-center gap-2">
+            <input id="filter-search" oninput="renderAll()" type="text" placeholder="Rechercher un nom..."
+              class="border border-gray-200 rounded-lg px-3 py-2 text-sm w-44" />
+            <select id="filter-status" onchange="renderAll()" class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-700">
+              <option value="all">Tous statuts</option>
+              <option value="confirmed">Confirmé</option>
+              <option value="pending">En attente</option>
+              <option value="cancelled">Annulé</option>
+            </select>
+            <button onclick="openAddModal()" class="flex items-center gap-1.5 bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Ajouter
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation par jour -->
+        <div class="flex items-center gap-2">
+          <button onclick="shiftDay(-1)" class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 text-gray-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <input type="date" id="filter-date" onchange="renderAll()"
+            class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm bg-white text-gray-700 cursor-pointer" />
+          <button onclick="shiftDay(1)" class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 text-gray-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button onclick="setFilterDate('');renderAll()" id="btn-all-days"
+            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors">
+            Tous les jours
+          </button>
+          <button onclick="setFilterDate(todayStr());renderAll()"
+            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 transition-colors">
+            Aujourd'hui
+          </button>
+
+          <!-- Service filter (généré par JS) -->
+          <div class="flex bg-gray-100 rounded-lg p-0.5 ml-4" id="service-filter-container"></div>
+        </div>
+      </div>
+
+      <!-- Liste par service -->
+      <div class="px-8 py-6 space-y-8" id="reservations-by-service"></div>
+
+    </div>
+
+    <!-- ===================== TAB: PLAN DE SALLE ===================== -->
+    <div id="tab-tables" class="tab-content hidden flex flex-col h-full">
+
+      <!-- Header -->
+      <div class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-10 flex-shrink-0">
+        <div class="flex items-center gap-4">
+          <div>
+            <h1 class="text-xl font-semibold text-gray-900">Plan de salle</h1>
+            <p class="text-gray-400 text-xs mt-0.5" id="tables-subtitle"></p>
+          </div>
+          <!-- Zone tabs supprimés — vue unifiée -->
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Service toggle (généré par JS) -->
+          <div class="flex bg-gray-100 rounded-lg p-0.5" id="service-toggle-container"></div>
+          <!-- Légende -->
+          <div class="flex items-center gap-3 text-xs text-gray-400 mx-2">
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#DCFAF0;border:2px solid #72C4A6;display:inline-block"></span>Libre</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FFF3E0;border:2px solid #F5A623;display:inline-block"></span>Réservée</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FFEBEE;border:2px solid #E57373;display:inline-block"></span>Occupée</span>
+          </div>
+          <button onclick="resetTableAssignments()"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 transition-colors">
+            Réinitialiser
+          </button>
+          <button onclick="autoAssignTables()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-orange-500 hover:bg-orange-600 text-white transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Auto-assigner
+          </button>
+          <!-- Edit toggle -->
+          <button id="edit-mode-btn" onclick="toggleEditMode()"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            Modifier la salle
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas area -->
+      <div class="flex flex-1 overflow-hidden">
+
+        <!-- Floor plan canvas -->
+        <div class="flex-1 overflow-auto p-4 bg-gray-50">
+          <div id="floor-canvas" style="position:relative;min-height:580px;min-width:700px;background:white;border-radius:16px;background-image:radial-gradient(circle,#e5e7eb 1px,transparent 1px);background-size:28px 28px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+            <!-- tables injected here -->
+            <div id="canvas-empty-msg" class="absolute inset-0 flex flex-col items-center justify-center text-gray-300 pointer-events-none">
+              <svg class="w-16 h-16 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 10h18M3 14h18M10 4v16M14 4v16"/></svg>
+              <p class="text-sm">Aucune table — activez "Modifier la salle" pour en ajouter</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Config panel (edit mode) -->
+        <div id="config-panel" class="hidden w-56 bg-white border-l border-gray-100 flex-shrink-0 overflow-y-auto">
+          <div class="p-4 border-b border-gray-100">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Configuration</p>
+          </div>
+
+          <!-- Add table -->
+          <div class="p-4 border-b border-gray-100">
+            <p class="text-xs font-medium text-gray-700 mb-2">Nouvelle table</p>
+            <div class="flex gap-1.5 mb-2">
+              <button onclick="setNewShape('square')" id="shape-square" title="Carré"
+                class="flex-1 h-9 rounded-lg border-2 border-orange-400 bg-orange-50 flex items-center justify-center text-orange-600">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+              </button>
+              <button onclick="setNewShape('circle')" id="shape-circle" title="Rond"
+                class="flex-1 h-9 rounded-lg border-2 border-gray-200 bg-gray-50 flex items-center justify-center text-gray-400">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+              </button>
+              <button onclick="setNewShape('rectangle')" id="shape-rect" title="Rectangle"
+                class="flex-1 h-9 rounded-lg border-2 border-gray-200 bg-gray-50 flex items-center justify-center text-gray-400">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/></svg>
+              </button>
+            </div>
+            <input id="new-t-name" type="text" placeholder="Nom (ex: 01)" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2" />
+            <div class="flex gap-2 mb-2">
+              <select id="new-t-cap" class="flex-1 border border-gray-200 rounded-lg px-2 py-2 text-sm bg-white">
+                <option value="2">2 pers.</option><option value="3">3 pers.</option>
+                <option value="4" selected>4 pers.</option><option value="6">6 pers.</option>
+                <option value="8">8 pers.</option><option value="10">10 pers.</option>
+              </select>
+              <input id="new-t-zone" type="text" placeholder="Zone (ex: Terrasse)" class="flex-1 border border-gray-200 rounded-lg px-2 py-2 text-sm" />
+            </div>
+            <button onclick="addTableToCanvas()"
+              class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg text-xs font-semibold transition-colors">
+              + Ajouter à la salle
+            </button>
+          </div>
+
+          <!-- Selected table config -->
+          <div id="selected-config" class="hidden p-4">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3" id="sel-title">Table sélectionnée</p>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Nom</label>
+                <input id="sel-name" type="text" oninput="updateSelectedTable()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Capacité</label>
+                <select id="sel-cap" onchange="updateSelectedTable()" class="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="2">2 pers.</option><option value="3">3 pers.</option>
+                  <option value="4">4 pers.</option><option value="6">6 pers.</option>
+                  <option value="8">8 pers.</option><option value="10">10 pers.</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Forme</label>
+                <div class="flex gap-1">
+                  <button onclick="updateShape('square')" id="sel-shape-square" class="flex-1 h-8 rounded border-2 border-orange-400 bg-orange-50 text-orange-600 text-xs">■</button>
+                  <button onclick="updateShape('circle')" id="sel-shape-circle" class="flex-1 h-8 rounded border-2 border-gray-200 text-gray-400 text-xs">●</button>
+                  <button onclick="updateShape('rectangle')" id="sel-shape-rect" class="flex-1 h-8 rounded border-2 border-gray-200 text-gray-400 text-xs">▬</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Zone / Emplacement</label>
+                <input id="sel-zone" type="text" oninput="updateSelectedTable()" placeholder="ex: Terrasse, Étage 2, Fenêtre..." class="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Rotation</label>
+                <div class="flex items-center gap-2">
+                  <input id="sel-rotation" type="range" min="0" max="350" step="10"
+                    oninput="updateRotation(this.value)"
+                    class="flex-1 accent-orange-500" />
+                  <span id="sel-rotation-val" class="text-xs text-gray-500 w-10 text-right">0°</span>
+                </div>
+                <div class="flex gap-1 mt-1">
+                  <button onclick="updateRotation(0)"   class="flex-1 text-xs border border-gray-200 rounded py-1 hover:bg-gray-50">↑ 0°</button>
+                  <button onclick="updateRotation(90)"  class="flex-1 text-xs border border-gray-200 rounded py-1 hover:bg-gray-50">→ 90°</button>
+                  <button onclick="updateRotation(180)" class="flex-1 text-xs border border-gray-200 rounded py-1 hover:bg-gray-50">↓ 180°</button>
+                  <button onclick="updateRotation(270)" class="flex-1 text-xs border border-gray-200 rounded py-1 hover:bg-gray-50">← 270°</button>
+                </div>
+              </div>
+              <button onclick="deleteSelectedTable()"
+                class="w-full border border-red-200 text-red-500 hover:bg-red-50 py-2 rounded-lg text-xs font-medium transition-colors mt-2">
+                Supprimer la table
+              </button>
+            </div>
+          </div>
+
+          <!-- Zone management (visible en mode édition) -->
+          <div id="zone-mgmt-section" class="hidden p-4 border-t border-gray-100">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Zones de la salle</p>
+            <p class="text-xs text-gray-400 mb-3">Clique sur une couleur pour ajouter une zone. Double-clique sur le nom d'une zone pour le modifier.</p>
+            <div class="flex gap-1.5 flex-wrap mb-1">
+              <button onclick="addZoneArea(0)" class="w-8 h-8 rounded-lg border-2 border-green-500 hover:scale-110 transition-transform" style="background:#f0fdf4" title="Vert — Salle"></button>
+              <button onclick="addZoneArea(1)" class="w-8 h-8 rounded-lg border-2 border-yellow-500 hover:scale-110 transition-transform" style="background:#fef9c3" title="Jaune — Terrasse"></button>
+              <button onclick="addZoneArea(2)" class="w-8 h-8 rounded-lg border-2 border-blue-500 hover:scale-110 transition-transform" style="background:#eff6ff" title="Bleu — Bar"></button>
+              <button onclick="addZoneArea(3)" class="w-8 h-8 rounded-lg border-2 border-pink-500 hover:scale-110 transition-transform" style="background:#fdf2f8" title="Rose — VIP"></button>
+              <button onclick="addZoneArea(4)" class="w-8 h-8 rounded-lg border-2 border-orange-500 hover:scale-110 transition-transform" style="background:#fff7ed" title="Orange"></button>
+              <button onclick="addZoneArea(5)" class="w-8 h-8 rounded-lg border-2 border-purple-600 hover:scale-110 transition-transform" style="background:#f5f3ff" title="Violet"></button>
+            </div>
+            <p class="text-xs text-gray-300 mt-2">Coin ↘ pour redimensionner · × pour supprimer</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODAL: Popup réservation (mode service) -->
+    <div id="modal-table-service" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
+      <div class="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4">
+        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm" id="svc-table-badge">01</div>
+            <div>
+              <h2 class="text-base font-semibold text-gray-900" id="svc-table-title">Table 01</h2>
+              <p class="text-xs text-gray-400" id="svc-table-cap">4 pers. max</p>
+            </div>
+          </div>
+          <button onclick="closeServiceModal()" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Reservation info -->
+        <div id="svc-resa-info" class="px-6 py-5">
+          <div id="svc-no-resa" class="text-center py-4 text-gray-400 text-sm hidden">Table libre — aucune réservation attribuée</div>
+          <div id="svc-resa-detail">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="text-2xl font-bold text-gray-900" id="svc-time">20:00</div>
+              <div>
+                <p class="font-semibold text-gray-900 text-lg" id="svc-name">—</p>
+                <p class="text-gray-500 text-sm" id="svc-phone">—</p>
+              </div>
+              <div class="ml-auto text-center">
+                <div class="text-xl font-bold text-gray-900" id="svc-covers">2</div>
+                <div class="text-xs text-gray-400">pers.</div>
+              </div>
+            </div>
+            <div id="svc-notes-wrap" class="hidden bg-amber-50 rounded-lg px-3 py-2 mb-4">
+              <p class="text-xs font-medium text-amber-700 mb-0.5">Notes</p>
+              <p class="text-sm text-amber-800" id="svc-notes"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assign resa -->
+        <div class="px-6 pb-2">
+          <label class="block text-xs font-medium text-gray-600 mb-1">Réservation attribuée</label>
+          <select id="svc-resa-select" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white mb-3">
+            <option value="">— Aucune (table libre) —</option>
+          </select>
+        </div>
+
+        <div class="px-6 pb-5 flex gap-2">
+          <button id="svc-btn-occupied" onclick="svcSetOccupied()"
+            class="flex-1 bg-red-100 hover:bg-red-200 text-red-700 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            Marquer occupée
+          </button>
+          <button id="svc-btn-free" onclick="svcSetFree()"
+            class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            Libérer
+          </button>
+          <button onclick="svcSave()"
+            class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-xl text-sm font-semibold transition-colors">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== TAB: STATS ===================== -->
+    <div id="tab-stats" class="tab-content hidden">
+      <div class="bg-white border-b border-gray-100 px-8 py-5 sticky top-0 z-10">
+        <h1 class="text-xl font-semibold text-gray-900">Statistiques</h1>
+        <p class="text-gray-400 text-sm mt-0.5">Aperçu des 7 derniers jours</p>
+      </div>
+      <div class="px-8 py-6 space-y-6">
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl border border-gray-100 p-5">
+            <p class="text-gray-500 text-sm">Réservations cette semaine</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">47</p>
+            <p class="text-xs text-green-500 mt-1">↑ +12% vs semaine dernière</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-100 p-5">
+            <p class="text-gray-500 text-sm">Taux de no-show</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">6%</p>
+            <p class="text-xs text-green-500 mt-1">↓ −2% vs semaine dernière</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-100 p-5">
+            <p class="text-gray-500 text-sm">Groupe moyen</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">2.8</p>
+            <p class="text-xs text-gray-400 mt-1">personnes par réservation</p>
+          </div>
+        </div>
+
+        <!-- Weekly bar chart (CSS only) -->
+        <div class="bg-white rounded-xl border border-gray-100 p-5">
+          <h3 class="text-sm font-medium text-gray-700 mb-4">Réservations par jour</h3>
+          <div class="flex items-end gap-3 h-32">
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-100 rounded-t-md" style="height:60%"></div>
+              <span class="text-xs text-gray-400">Lun</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-300 rounded-t-md" style="height:80%"></div>
+              <span class="text-xs text-gray-400">Mar</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-200 rounded-t-md" style="height:45%"></div>
+              <span class="text-xs text-gray-400">Mer</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-400 rounded-t-md" style="height:90%"></div>
+              <span class="text-xs text-gray-400">Jeu</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-500 rounded-t-md" style="height:100%"></div>
+              <span class="text-xs text-gray-400">Ven</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-500 rounded-t-md" style="height:100%"></div>
+              <span class="text-xs text-gray-400">Sam</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full bg-orange-200 rounded-t-md" style="height:40%"></div>
+              <span class="text-xs text-gray-400">Dim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top hours -->
+        <div class="bg-white rounded-xl border border-gray-100 p-5">
+          <h3 class="text-sm font-medium text-gray-700 mb-4">Créneaux les plus demandés</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-gray-600 w-16">20h00</span>
+              <div class="flex-1 bg-gray-100 rounded-full h-2">
+                <div class="bg-orange-500 h-2 rounded-full" style="width:92%"></div>
+              </div>
+              <span class="text-sm text-gray-500 w-8">92%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-gray-600 w-16">12h30</span>
+              <div class="flex-1 bg-gray-100 rounded-full h-2">
+                <div class="bg-orange-400 h-2 rounded-full" style="width:78%"></div>
+              </div>
+              <span class="text-sm text-gray-500 w-8">78%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-gray-600 w-16">19h30</span>
+              <div class="flex-1 bg-gray-100 rounded-full h-2">
+                <div class="bg-orange-300 h-2 rounded-full" style="width:65%"></div>
+              </div>
+              <span class="text-sm text-gray-500 w-8">65%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-gray-600 w-16">12h00</span>
+              <div class="flex-1 bg-gray-100 rounded-full h-2">
+                <div class="bg-orange-200 h-2 rounded-full" style="width:48%"></div>
+              </div>
+              <span class="text-sm text-gray-500 w-8">48%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== TAB: PARAMÈTRES ===================== -->
+    <div id="tab-settings" class="tab-content hidden">
+      <div class="bg-white border-b border-gray-100 px-8 py-5 sticky top-0 z-10">
+        <h1 class="text-xl font-semibold text-gray-900">Paramètres</h1>
+        <p class="text-gray-400 text-sm mt-0.5">Configuration du restaurant et de l'IA</p>
+      </div>
+      <div class="px-8 py-6 max-w-2xl space-y-6">
+
+        <!-- Restaurant info -->
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <h2 class="text-base font-semibold text-gray-900 mb-4">Informations du restaurant</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom du restaurant</label>
+              <input id="set-name" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="Le Petit Bistrot" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Numéro Twilio (IA)</label>
+                <input id="set-twilio" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="+33 1 XX XX XX XX" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Numéro original</label>
+                <input id="set-original-phone" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="+33 1 XX XX XX XX" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capacity -->
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <h2 class="text-base font-semibold text-gray-900 mb-4">Capacité & créneaux</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Couverts maximum par service</label>
+              <input id="set-max-covers" type="number" min="1" max="500"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="60" />
+              <p class="text-xs text-gray-400 mt-1">L'IA refusera les réservations au-delà de ce seuil pour chaque service.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Service du midi — début</label>
+                <input id="set-lunch-start" type="time" value="12:00"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Service du midi — fin</label>
+                <input id="set-lunch-end" type="time" value="14:30"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Service du soir — début</label>
+                <input id="set-dinner-start" type="time" value="19:00"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Service du soir — fin</label>
+                <input id="set-dinner-end" type="time" value="22:00"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jours de fermeture -->
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <h2 class="text-base font-semibold text-gray-900 mb-4">Jours d'ouverture</h2>
+          <div class="flex gap-2 flex-wrap">
+            <label id="day-lun" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="lun" onchange="toggleDay('lun')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Lun</span></label>
+            <label id="day-mar" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="mar" onchange="toggleDay('mar')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Mar</span></label>
+            <label id="day-mer" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="mer" onchange="toggleDay('mer')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Mer</span></label>
+            <label id="day-jeu" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="jeu" onchange="toggleDay('jeu')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Jeu</span></label>
+            <label id="day-ven" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="ven" onchange="toggleDay('ven')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Ven</span></label>
+            <label id="day-sam" class="cursor-pointer"><input type="checkbox" checked class="hidden day-check" value="sam" onchange="toggleDay('sam')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-orange-100 text-orange-700">Sam</span></label>
+            <label id="day-dim" class="cursor-pointer"><input type="checkbox" class="hidden day-check" value="dim" onchange="toggleDay('dim')"><span class="day-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 text-gray-400">Dim</span></label>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <h2 class="text-base font-semibold text-gray-900 mb-1">Services</h2>
+          <p class="text-xs text-gray-400 mb-3">Définissez les créneaux horaires de chaque service. Le dashboard et les filtres s'adaptent automatiquement.</p>
+          <div id="services-list" class="space-y-2 mb-3"></div>
+          <button onclick="addService()"
+            class="w-full border border-dashed border-gray-200 text-gray-500 text-xs font-medium py-2 rounded-lg hover:border-orange-300 hover:text-orange-500 transition-colors">
+            + Ajouter un service
+          </button>
+        </div>
+
+        <!-- Contexte IA -->
+        <div class="bg-white rounded-xl border border-gray-100 p-6">
+          <h2 class="text-base font-semibold text-gray-900 mb-1">Contexte pour l'IA</h2>
+          <p class="text-xs text-gray-400 mb-3">Décris librement ton restaurant : ambiance, espaces, règles de placement, spécificités. L'IA vocale l'utilisera pour répondre avec précision.</p>
+          <textarea id="set-context-ia" rows="6"
+            class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none"
+            placeholder="Exemple : Restaurant 2 étages. RDC : tables de 2 près des fenêtres côté rue, tables de 4 au centre. À l'étage : groupes et anniversaires uniquement. Terrasse disponible d'avril à octobre, non chauffée. Chiens acceptés en terrasse. Pas de table haute. Cuisine végétarienne possible sur demande. Parking gratuit rue voisine le soir."></textarea>
+          <p class="text-xs text-gray-400 mt-2">Ce texte est synchronisé avec la base de données et injecté automatiquement dans le prompt de l'IA.</p>
+        </div>
+
+        <!-- Save -->
+        <button onclick="saveSettings()"
+          class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl text-sm font-semibold transition-colors">
+          Enregistrer les paramètres
+        </button>
+
+        <!-- Status Google Sheets -->
+        <div class="bg-white rounded-xl border border-gray-100 p-5">
+          <h2 class="text-base font-semibold text-gray-900 mb-3">Connexion Google Sheets</h2>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="sheet-status-dot w-2 h-2 rounded-full bg-yellow-400"></div>
+            <span class="sheet-status-text text-sm text-gray-600">Non connecté — données de démo</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ID du Google Sheet</label>
+              <input id="set-sheet-id" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono"
+                placeholder="15qHzFlSQoLq_fRPqjqBfLRP7YOhJhV4jFZbRYxObYuU" />
+              <p class="text-xs text-gray-400 mt-1">Visible dans l'URL de ton sheet Google.</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Clé API Google</label>
+              <input id="set-api-key" type="password" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono"
+                placeholder="AIzaSy..." />
+              <p class="text-xs text-gray-400 mt-1">Google Cloud Console → API et services → Identifiants → Clé API.</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-lg px-4 py-3">
+              <p class="text-xs text-amber-700 font-medium mb-1">Avant de connecter</p>
+              <p class="text-xs text-amber-600">Dans ton Google Sheet → Partager → <strong>Toute personne avec le lien peut voir</strong>. Sans ça l'API retournera une erreur 403.</p>
+            </div>
+            <button onclick="connectSheet()" class="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-lg text-sm font-semibold transition-colors">
+              Connecter et importer les réservations
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL: Nouvelle réservation / Modifier -->
+<div id="modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 overflow-hidden">
+    <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+      <h2 class="text-lg font-semibold text-gray-900" id="modal-title">Nouvelle réservation</h2>
+      <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <input type="hidden" id="modal-id" />
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Nom du client</label>
+        <input id="modal-name" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="Martin Dupont" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+          <input id="modal-date" type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Heure</label>
+          <input id="modal-time" type="time" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Couverts</label>
+          <input id="modal-covers" type="number" min="1" max="50" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+          <input id="modal-phone" type="tel" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="06 XX XX XX XX" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+        <select id="modal-status" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white">
+          <option value="confirmed">Confirmé</option>
+          <option value="pending">En attente</option>
+          <option value="cancelled">Annulé</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Notes (optionnel)</label>
+        <textarea id="modal-notes" rows="2" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none" placeholder="Allergie, table en terrasse..."></textarea>
+      </div>
+    </div>
+    <div class="px-6 py-4 bg-gray-50 flex gap-3">
+      <button onclick="closeModal()" class="flex-1 border border-gray-200 text-gray-700 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">Annuler</button>
+      <button onclick="saveReservation()" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-lg text-sm font-semibold transition-colors">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="hidden fixed bottom-6 right-6 bg-gray-900 text-white px-4 py-3 rounded-xl text-sm shadow-xl z-50 flex items-center gap-2">
+  <svg id="toast-icon" class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+  </svg>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ÉCRAN DE CONNEXION (masqué par défaut ; affiché par auth.js si non connecté) -->
+<div id="auth-overlay" class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-gray-900/95 backdrop-blur-sm p-4">
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-8">
+    <div class="flex items-center gap-2 mb-6">
+      <img src="images/logo-mark-removebg-preview.png" alt="NexOne" class="w-7 h-7 object-contain" style="transform:rotate(90deg)">
+      <span class="font-bold text-gray-900">NexOne</span>
+    </div>
+    <h1 class="text-lg font-bold text-gray-900 mb-1">Connexion</h1>
+    <p class="text-sm text-gray-500 mb-6">Accédez à votre tableau de bord restaurateur.</p>
+    <form onsubmit="return handleLoginSubmit(event)">
+      <label class="block text-xs font-semibold text-gray-600 mb-1">Email</label>
+      <input id="auth-email" type="email" required autocomplete="username"
+        class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+      <label class="block text-xs font-semibold text-gray-600 mb-1">Mot de passe</label>
+      <input id="auth-password" type="password" required autocomplete="current-password"
+        class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+      <p id="auth-error" class="hidden text-sm text-red-600 mb-2" role="alert"></p>
+      <button id="auth-submit" type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-lg text-sm font-semibold transition-colors mt-2">
+        Se connecter
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/services.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/today.js"></script>
+<script src="js/reservations.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auto-assign.js"></script>
+<script src="js/init.js"></script>
+</body>
+</html>

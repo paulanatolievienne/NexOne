@@ -1,0 +1,166 @@
+{
+  "name": "NexOne — Réponse SMS Feedback",
+  "nodes": [
+    {
+      "id": "sr-webhook",
+      "name": "Webhook SMS Entrant",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [240, 300],
+      "webhookId": "nexone-sms-retour-webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nexone-sms-retour",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "sr-twiml",
+      "name": "Réponse TwiML vide",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [460, 300],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response></Response>",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [{ "name": "Content-Type", "value": "text/xml" }]
+          }
+        }
+      }
+    },
+    {
+      "id": "sr-parse",
+      "name": "Parser SMS",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst fromRaw = body.From || '';\nconst smsBody = (body.Body || '').trim();\n\n// Extraire le premier nombre entre 1 et 10\nconst match = smsBody.match(/\\b(10|[1-9])\\b/);\nconst score = match ? parseInt(match[1]) : null;\n\n// Normaliser le numéro en 10 chiffres (06...) et en 33... (sans +)\nconst digits = fromRaw.replace(/\\D/g, '');\nconst phone10 = digits.startsWith('33') ? '0' + digits.substring(2) : digits;\nconst phone33 = digits.startsWith('33') ? digits : (digits.startsWith('0') ? '33' + digits.substring(1) : '33' + digits);\n\nconst twilio_auth = 'Basic ' + Buffer.from($env.TWILIO_ACCOUNT_SID + ':' + $env.TWILIO_AUTH_TOKEN).toString('base64');\n\nreturn [{ json: { fromE164: fromRaw, phone10, phone33, score, twilio_auth } }];"
+      }
+    },
+    {
+      "id": "sr-find",
+      "name": "Supabase — Chercher réservation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Accept",        "value": "application/json" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "select",              "value": "id,nom_client,telephone,feedback_score" },
+            { "name": "telephone",           "value": "=in.({{ $json.phone10 }},{{ $json.phone33 }})" },
+            { "name": "feedback_sms_sent",   "value": "eq.true" },
+            { "name": "feedback_score",      "value": "is.null" },
+            { "name": "order",               "value": "date_resa.desc" },
+            { "name": "limit",               "value": "1" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "sr-compose",
+      "name": "Composer réponse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 300],
+      "parameters": {
+        "jsCode": "const parsed = $('Parser SMS').first().json;\nconst resaItems = $input.all();\nconst nomResto = $env.RESTAURANT_NOM || 'notre restaurant';\nconst reviewLink = $env.GOOGLE_REVIEW_LINK || '';\n\nif (!resaItems.length || !resaItems[0].json.id) {\n  return [{ json: {\n    replyMsg: 'Merci pour votre message ! Nous n\\'avons pas pu retrouver votre réservation. N\\'hésitez pas à nous appeler directement.',\n    phone: parsed.fromE164,\n    twilio_auth: parsed.twilio_auth,\n    reservation_id: null,\n    score: null\n  }}];\n}\n\nconst resa = resaItems[0].json;\nconst score = parsed.score;\n\nlet replyMsg;\nif (score === null) {\n  replyMsg = `Merci pour votre message ! Pour noter votre expérience au ${nomResto}, répondez simplement avec un chiffre de 1 à 10.`;\n} else if (score >= 8) {\n  replyMsg = `Merci ${resa.nom_client} pour votre note de ${score}/10 ! Votre satisfaction nous tient vraiment à coeur. Si vous avez 2 minutes, un avis Google nous aiderait énormément : ${reviewLink}`;\n} else {\n  replyMsg = `Merci ${resa.nom_client} pour votre honnêteté (${score}/10). Nous sommes désolés que votre expérience n'ait pas été parfaite. Votre retour nous aide à nous améliorer. N'hésitez pas à nous contacter directement.`;\n}\n\nreturn [{ json: {\n  replyMsg,\n  phone: parsed.fromE164,\n  twilio_auth: parsed.twilio_auth,\n  reservation_id: resa.id,\n  score\n}}];"
+      }
+    },
+    {
+      "id": "sr-send",
+      "name": "Twilio — Répondre SMS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1340, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "={{ $json.twilio_auth }}" },
+            { "name": "Content-Type",  "value": "application/x-www-form-urlencoded" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "From", "value": "={{ $env.TWILIO_NUMBER }}" },
+            { "name": "To",   "value": "={{ $json.phone }}" },
+            { "name": "Body", "value": "={{ $json.replyMsg }}" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "sr-score",
+      "name": "Récupérer score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 300],
+      "parameters": {
+        "jsCode": "const data = $('Composer réponse').first().json;\nif (!data.reservation_id || data.score === null) return [];\nreturn [{ json: { reservation_id: data.reservation_id, score: data.score } }];"
+      }
+    },
+    {
+      "id": "sr-patch",
+      "name": "Supabase — Sauvegarder note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1780, 300],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Content-Type",  "value": "application/json" },
+            { "name": "Prefer",        "value": "return=minimal" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "id", "value": "=eq.{{ $json.reservation_id }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ feedback_score: $json.score }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook SMS Entrant":            { "main": [[{ "node": "Réponse TwiML vide",              "type": "main", "index": 0 }]] },
+    "Réponse TwiML vide":             { "main": [[{ "node": "Parser SMS",                       "type": "main", "index": 0 }]] },
+    "Parser SMS":                     { "main": [[{ "node": "Supabase — Chercher réservation",  "type": "main", "index": 0 }]] },
+    "Supabase — Chercher réservation":{ "main": [[{ "node": "Composer réponse",                 "type": "main", "index": 0 }]] },
+    "Composer réponse":               { "main": [[{ "node": "Twilio — Répondre SMS",            "type": "main", "index": 0 }]] },
+    "Twilio — Répondre SMS":          { "main": [[{ "node": "Récupérer score",                  "type": "main", "index": 0 }]] },
+    "Récupérer score":                { "main": [[{ "node": "Supabase — Sauvegarder note",      "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

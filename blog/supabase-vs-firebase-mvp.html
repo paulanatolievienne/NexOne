@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase vs Firebase : lequel choisir pour un MVP en 2026 ? | Paul-Anatolie Vienne</title>
+  <meta name="description" content="PostgreSQL vs NoSQL, Row Level Security, temps réel, coûts et vitesse de développement : comparatif de Supabase et Firebase du point de vue d'un fondateur solo.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/supabase-vs-firebase-mvp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/supabase-vs-firebase-mvp.html">
+  <meta property="og:title" content="Supabase vs Firebase : lequel choisir pour un MVP en 2026 ?">
+  <meta property="og:description" content="PostgreSQL vs NoSQL, RLS, temps réel, coûts : comparatif pour fondateur solo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Supabase vs Firebase : lequel choisir pour un MVP en 2026 ?",
+    "description": "PostgreSQL vs NoSQL, RLS, temps réel, coûts : comparatif pour fondateur solo.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/supabase-vs-firebase-mvp.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Dev</span>
+      <h1>Supabase vs Firebase : lequel choisir pour un MVP en 2026 ?</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 26 juin 2026 · 8 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Quand on lance un produit seul, le choix du backend n'est pas une question d'architecture pure : c'est un arbitrage entre vitesse de développement, coûts à venir et liberté de partir si ça tourne mal. Deux plateformes dominent aujourd'hui ce terrain du « backend clé en main » : <strong>Firebase</strong>, l'historique de Google, et <strong>Supabase</strong>, le challenger open-source bâti sur PostgreSQL. Les deux promettent la même chose au fondateur pressé : une base de données, de l'authentification, des fonctions serverless et du temps réel, sans gérer de serveur. Mais leurs philosophies sont opposées, et ce choix vous suit longtemps.</p>
+
+        <p>Voici un comparatif honnête, axe par axe, du point de vue de quelqu'un qui doit livrer un MVP rapidement sans se piéger pour la suite.</p>
+
+        <h2>Le modèle de données : relationnel contre documents</h2>
+
+        <p>C'est la différence la plus structurante, celle dont tout le reste découle.</p>
+
+        <p><strong>Firebase</strong> repose sur Firestore, une base NoSQL orientée documents. Vous stockez des objets JSON regroupés en collections, sans schéma imposé. C'est très souple au démarrage : vous écrivez ce que vous voulez, vous itérez vite. Le revers apparaît dès que les données deviennent relationnelles. Les jointures n'existent pas nativement, on les simule par dénormalisation (dupliquer des données pour éviter les lectures multiples) ou par requêtes en cascade côté client. Pour une application sociale, du chat ou un feed, ce modèle est confortable. Pour de la facturation, du multi-tenant ou des relations riches entre entités, il devient vite douloureux.</p>
+
+        <p><strong>Supabase</strong> s'appuie sur PostgreSQL, une base relationnelle mature. Vous avez des tables, des clés étrangères, des jointures, des contraintes, des transactions et du SQL complet. Si votre domaine métier est naturellement relationnel (utilisateurs, comptes, commandes, lignes de commande), tout se modélise proprement dès le premier jour. Le coût d'entrée est légèrement supérieur : il faut penser son schéma et connaître un minimum de SQL. Mais ce schéma devient un garde-fou qui empêche les données incohérentes de s'installer silencieusement.</p>
+
+        <ul>
+          <li><strong>Données souples, peu de relations, prototypage rapide</strong> : avantage Firestore.</li>
+          <li><strong>Données structurées, relations, intégrité forte, requêtes analytiques</strong> : avantage PostgreSQL.</li>
+        </ul>
+
+        <h2>La sécurité : Row Level Security contre Security Rules</h2>
+
+        <p>Les deux plateformes laissent souvent le client parler directement à la base, ce qui rend les règles de sécurité absolument centrales.</p>
+
+        <p>Firebase utilise les <strong>Security Rules</strong>, un langage déclaratif maison où vous décrivez qui peut lire ou écrire quel document selon l'utilisateur authentifié. C'est puissant et lisible pour des cas simples, mais la logique vit en dehors de la base, dans une syntaxe spécifique qu'il faut apprendre, et qui devient difficile à tester et à raisonner quand les conditions se multiplient.</p>
+
+        <p>Supabase s'appuie sur la <strong>Row Level Security</strong> (RLS) de PostgreSQL : les règles d'accès sont des politiques SQL attachées directement aux tables. L'avantage est conceptuel : la sécurité vit au même endroit que les données, dans le même langage. Une politique du type « un utilisateur ne voit que ses propres lignes » s'exprime en quelques lignes de SQL et s'applique partout, peu importe d'où vient la requête.</p>
+
+        <p>Un avertissement vaut pour les deux camps : avec ces architectures, oublier d'activer ou de bien écrire une règle expose vos données au monde entier. Sur Supabase, une table sans RLS activée est lisible par n'importe qui via la clé publique ; sur Firebase, des règles en mode test laissées en production sont une faille classique. La sécurité n'est pas un détail de fin de projet, elle se conçoit dès la première table.</p>
+
+        <h2>Le temps réel</h2>
+
+        <p>Firebase a fait du temps réel sa marque de fabrique. Firestore et la Realtime Database poussent les changements vers les clients abonnés avec une fluidité difficile à égaler, et une intégration mobile pensée pour ça depuis l'origine. Pour une application collaborative ou un produit où l'instantanéité est le cœur de l'expérience, c'est un terrain où Firebase reste très fort.</p>
+
+        <p>Supabase propose aussi du temps réel, en écoutant le journal de réplication de PostgreSQL pour diffuser les changements, en plus de canaux de présence et de diffusion de messages. C'est solide et largement suffisant pour la majorité des MVP, mais l'approche reste plus jeune et un cran moins « magique » que celle de Firebase sur des scénarios massivement temps réel.</p>
+
+        <h2>Les fonctions serverless</h2>
+
+        <p>Les deux offrent un moyen d'exécuter du code côté serveur sans gérer d'infrastructure.</p>
+
+        <ul>
+          <li><strong>Firebase Cloud Functions</strong> : fortement intégrées à l'écosystème Google et déclenchables par une foule d'événements (écriture en base, authentification, fichiers, HTTP). Très pratiques, mais le démarrage à froid et le couplage à l'écosystème sont à garder en tête.</li>
+          <li><strong>Supabase Edge Functions</strong> : des fonctions exécutées sur un runtime de périphérie, proches de l'utilisateur. À cela s'ajoute un atout propre à PostgreSQL : une partie de la logique peut vivre directement en base via des fonctions SQL et des déclencheurs, sans même passer par une fonction externe.</li>
+        </ul>
+
+        <h2>Coûts et passage à l'échelle</h2>
+
+        <p>Je reste volontairement qualitatif ici, car les grilles tarifaires évoluent et dépendent fortement de votre usage. Mais les <em>logiques</em> de facturation diffèrent, et c'est ce qui compte pour anticiper.</p>
+
+        <p>Firebase facture largement à l'<strong>opération</strong> : nombre de lectures, d'écritures et de suppressions de documents, en plus du stockage et de la bande passante. Tant que le volume est modeste, c'est très accessible. Le piège est que des choix de modélisation maladroits (lectures en cascade, données dénormalisées rechargées souvent) peuvent faire grimper la facture de façon difficile à prévoir à mesure que l'usage augmente.</p>
+
+        <p>Supabase facture plutôt sur une logique d'<strong>instance et de ressources</strong> (capacité de la base, stockage, transfert), héritée du monde PostgreSQL. C'est souvent plus lisible à projeter : vous savez ce que coûte votre instance, indépendamment du nombre exact de requêtes. En contrepartie, vous portez davantage la responsabilité du dimensionnement et de l'optimisation de votre base à mesure que vous grandissez.</p>
+
+        <p>Aucune des deux n'est universellement « moins chère ». La vraie question est la prévisibilité : Firebase peut surprendre par à-coups liés au trafic, Supabase demande de surveiller la santé de l'instance.</p>
+
+        <h2>Écosystème et intégration mobile</h2>
+
+        <p>C'est sans doute le plus gros argument en faveur de Firebase. La plateforme va bien au-delà de la base de données : analytics, notifications push, crash reporting, A/B testing, hébergement, et des SDK mobiles natifs extrêmement polis. Pour une application mobile grand public où vous voulez tout le « kit du lancement » au même endroit, l'intégration est remarquable.</p>
+
+        <p>Supabase couvre l'essentiel (base, auth, stockage, fonctions, temps réel) avec une approche plus « briques composables » et une excellente expérience côté web et TypeScript. L'écosystème périphérique (analytics produit, notifications, etc.) s'assemble plutôt avec des outils tiers. C'est moins intégré, mais aussi moins enfermant.</p>
+
+        <h2>Portabilité et dépendance au fournisseur</h2>
+
+        <p>Voilà l'axe qui sépare le plus nettement les deux mondes, et que les fondateurs sous-estiment au début.</p>
+
+        <p>Firebase est un service propriétaire de Google. Vos données vivent dans Firestore, vos règles dans un format maison, votre logique dans des Cloud Functions couplées à l'écosystème. Migrer ailleurs plus tard signifie réécrire une bonne partie de cette plomberie. Le confort initial a pour contrepartie une dépendance forte.</p>
+
+        <p>Supabase est <strong>open-source et auto-hébergeable</strong>. Sous le capot, c'est du PostgreSQL standard : vos données et votre schéma sont dans une base que vous pourriez exporter et faire tourner ailleurs, chez un autre hébergeur ou sur votre propre serveur. Cette portabilité est une assurance précieuse pour un MVP qui ne sait pas encore ce qu'il deviendra.</p>
+
+        <p>Sur ce point de portabilité, c'est aussi l'expérience qui m'a guidé : sur <a href="https://nexone-landing.netlify.app/">NexOne</a>, mon standard téléphonique IA pour restaurants, le modèle de données est franchement relationnel (restaurants, créneaux, réservations, appels), et m'appuyer sur PostgreSQL via Supabase m'a évité de me battre contre l'outil dès le départ.</p>
+
+        <h2>Alors, lequel choisir pour votre MVP ?</h2>
+
+        <p>Il n'y a pas de gagnant absolu, seulement un meilleur choix selon votre situation.</p>
+
+        <ul>
+          <li><strong>Choisissez Supabase</strong> si votre application est relationnelle ou multi-tenant, si vous êtes à l'aise avec un peu de SQL, si la prévisibilité des coûts et la portabilité vous rassurent, ou si votre produit vit surtout sur le web.</li>
+          <li><strong>Choisissez Firebase</strong> si vous lancez une application mobile grand public fortement intégrée à l'écosystème Google, si le temps réel massif est au cœur de votre produit, ou si vous voulez le pack analytics, push et crash reporting prêt à l'emploi dès le premier jour.</li>
+        </ul>
+
+        <p>Le réflexe le plus sain reste de partir de votre modèle de données. Si vos entités se parlent beaucoup et que l'intégrité compte, le relationnel de Supabase vous fera gagner du temps sur la durée. Si vos données sont des documents largement indépendants et que vous visez le mobile en priorité, Firebase vous emmènera plus vite au lancement. Dans tous les cas, écrivez vos règles de sécurité dès la première table : c'est le seul point sur lequel aucune des deux plateformes ne pardonne l'improvisation.</p>
+      </div>
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="saas-en-solo-stack-minimale.html">Lancer un SaaS en solo : la stack minimale en 2026</a></li>
+          <li><a href="n8n-automatisation-sans-code.html">n8n : automatiser sans (presque) coder</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>

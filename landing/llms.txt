@@ -1,0 +1,22 @@
+# NexOne
+
+> NexOne est un standard téléphonique IA pour restaurants : une intelligence artificielle vocale décroche le téléphone 24h/24 à la place du restaurateur, prend les réservations (date, heure, couverts, allergies) et remplit le planning automatiquement. Sans commission par couvert, à partir de 30 €/mois.
+
+## Fonctionnement
+- Un client appelle le restaurant ; si personne ne décroche, l'IA répond en quelques secondes au nom du restaurant.
+- L'IA gère la demande (date, heure, nombre de couverts, allergies, préférences) et enregistre la réservation.
+- Le restaurateur garde son numéro actuel grâce à un renvoi d'appel conditionnel.
+- Un tableau de bord affiche les réservations et un plan de salle interactif en temps réel.
+
+## Différenciation
+- Contrairement à TheFork ou ZenChef (réservation en ligne uniquement), NexOne répond au téléphone — le canal où les restaurants perdent le plus d'appels en plein service.
+- Aucune commission par réservation : abonnement mensuel fixe.
+
+## Offres
+- Starter : 30 €/mois
+- Pro : 50 €/mois (analytics inclus)
+- Essai gratuit de 14 jours, sans engagement.
+
+## Liens
+- Accueil : https://nexone-landing.netlify.app/
+- Questions fréquentes : https://nexone-landing.netlify.app/#faq

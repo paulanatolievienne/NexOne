@@ -1,0 +1,147 @@
+{
+  "name": "NexOne — SMS Feedback J+1",
+  "nodes": [
+    {
+      "id": "fb-sched",
+      "name": "Cron 14h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 14 * * *" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fb-date",
+      "name": "Date hier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "jsCode": "const d = new Date();\nd.setDate(d.getDate() - 1);\nconst yyyy = d.getFullYear();\nconst mm = String(d.getMonth() + 1).padStart(2, '0');\nconst dd = String(d.getDate()).padStart(2, '0');\nreturn [{ json: { yesterday: `${yyyy}-${mm}-${dd}` } }];"
+      }
+    },
+    {
+      "id": "fb-get",
+      "name": "Supabase — Réservations dîner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Accept",        "value": "application/json" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "select",              "value": "id,nom_client,telephone,date_resa,heure_resa" },
+            { "name": "date_resa",           "value": "=eq.{{ $json.yesterday }}" },
+            { "name": "heure_resa",          "value": "gte.16:00:00" },
+            { "name": "statut",              "value": "neq.annulé" },
+            { "name": "feedback_sms_sent",   "value": "eq.false" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb-format",
+      "name": "Formater SMS",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300],
+      "parameters": {
+        "jsCode": "const accountSid = $env.TWILIO_ACCOUNT_SID;\nconst authToken  = $env.TWILIO_AUTH_TOKEN;\nconst twilio_auth = 'Basic ' + Buffer.from(accountSid + ':' + authToken).toString('base64');\nconst nomResto = $env.RESTAURANT_NOM || 'notre restaurant';\n\nreturn $input.all().map(item => {\n  const r = item.json;\n  const digits = (r.telephone || '').replace(/\\D/g, '');\n  const phone = digits.startsWith('33') ? '+' + digits\n    : digits.startsWith('0') ? '+33' + digits.substring(1)\n    : '+33' + digits;\n  const smsText = `Bonjour ${r.nom_client} ! Merci d'avoir dîné au ${nomResto} hier soir. Comment s'est passé votre repas ? Répondez simplement avec une note de 1 à 10.`;\n  return { json: { id: r.id, phone, smsText, twilio_auth } };\n});"
+      }
+    },
+    {
+      "id": "fb-send",
+      "name": "Twilio — Envoyer SMS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "={{ $json.twilio_auth }}" },
+            { "name": "Content-Type",  "value": "application/x-www-form-urlencoded" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "From", "value": "={{ $env.TWILIO_NUMBER }}" },
+            { "name": "To",   "value": "={{ $json.phone }}" },
+            { "name": "Body", "value": "={{ $json.smsText }}" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb-ids",
+      "name": "IDs à marquer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 300],
+      "parameters": {
+        "jsCode": "return $('Formater SMS').all().map(item => ({ json: { id: item.json.id } }));"
+      }
+    },
+    {
+      "id": "fb-patch",
+      "name": "Supabase — Marquer envoyé",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 300],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/reservations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey",        "value": "={{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_ANON_KEY }}" },
+            { "name": "Content-Type",  "value": "application/json" },
+            { "name": "Prefer",        "value": "return=minimal" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "id", "value": "=eq.{{ $json.id }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"feedback_sms_sent\": true}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Cron 14h":                      { "main": [[{ "node": "Date hier",                    "type": "main", "index": 0 }]] },
+    "Date hier":                     { "main": [[{ "node": "Supabase — Réservations dîner","type": "main", "index": 0 }]] },
+    "Supabase — Réservations dîner": { "main": [[{ "node": "Formater SMS",                 "type": "main", "index": 0 }]] },
+    "Formater SMS":                  { "main": [[{ "node": "Twilio — Envoyer SMS",          "type": "main", "index": 0 }]] },
+    "Twilio — Envoyer SMS":          { "main": [[{ "node": "IDs à marquer",                "type": "main", "index": 0 }]] },
+    "IDs à marquer":                 { "main": [[{ "node": "Supabase — Marquer envoyé",    "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true }
+}

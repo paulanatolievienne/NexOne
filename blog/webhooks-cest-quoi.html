@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webhooks : c'est quoi et à quoi ça sert ? | Paul-Anatolie Vienne</title>
+  <meta name="description" content="Webhooks expliqués : la différence avec une API classique, comment ils déclenchent des automatisations en temps réel, avec des exemples concrets.">
+  <meta name="author" content="Paul-Anatolie Vienne">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://blog-nexone.netlify.app/webhooks-cest-quoi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Blog — Paul-Anatolie Vienne">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://blog-nexone.netlify.app/webhooks-cest-quoi.html">
+  <meta property="og:title" content="Webhooks : c'est quoi et à quoi ça sert ?">
+  <meta property="og:description" content="Webhooks expliqués : la différence avec une API classique, comment ils déclenchent des automatisations en temps réel, avec des exemples concrets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/logo-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Webhooks : c'est quoi et à quoi ça sert ?",
+    "description": "Webhooks expliqués : la différence avec une API classique, comment ils déclenchent des automatisations en temps réel, avec des exemples concrets.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-06-26",
+    "author": { "@type": "Person", "name": "Paul-Anatolie Vienne", "url": "https://nexone-landing.netlify.app/" },
+    "publisher": { "@type": "Person", "name": "Paul-Anatolie Vienne" },
+    "mainEntityOfPage": "https://blog-nexone.netlify.app/webhooks-cest-quoi.html"
+  }
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-mark-removebg-preview.png" alt="Logo NexOne">
+        <span>Le blog de Paul-Anatolie Vienne</span>
+      </a>
+      <a href="https://nexone-landing.netlify.app/" class="nav-cta">Découvrir NexOne →</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="reading">
+      <span class="tag">Dev</span>
+      <h1>Webhooks : c'est quoi et à quoi ça sert ?</h1>
+      <div class="byline">
+        <span class="avatar">PV</span>
+        <span>Par <span class="author">Paul-Anatolie Vienne</span> · 2026-06-26 · 7 min de lecture</span>
+      </div>
+      <div class="article-body">
+        <p>Un webhook, c'est une notification automatique qu'un service envoie à un autre dès qu'un événement se produit. Plutôt que de demander en boucle « est-ce qu'il y a du nouveau ? », votre application reçoit directement un message au moment précis où quelque chose change : un paiement validé, un message reçu, un formulaire rempli. Si vous travaillez avec des outils en ligne, comprendre ce que sont les webhooks change la façon dont vous connectez vos applications entre elles. C'est l'une des briques les plus simples et les plus puissantes de l'automatisation moderne.</p>
+
+        <h2>La définition d'un webhook</h2>
+        <p>Techniquement, un webhook est un appel HTTP déclenché par un événement. On parle aussi de « callback HTTP » : un service A garde en mémoire l'adresse d'un service B, et chaque fois qu'un événement le concerne, A envoie une requête à B avec les informations utiles. Le mot vient de l'idée d'accrocher (« hook ») votre code sur le web pour qu'il réagisse tout seul.</p>
+        <p>Concrètement, le service qui déclenche le webhook envoie une requête, en général un <code>POST</code>, vers une adresse que vous avez fournie à l'avance. Cette adresse, c'est votre URL d'écoute. La requête transporte les données de l'événement, souvent au format JSON. Votre application n'a rien à demander : elle reçoit, elle traite, elle répond.</p>
+
+        <h2>Pull vs push : la vraie différence avec une API classique</h2>
+        <p>La meilleure façon de comprendre les webhooks, c'est de les comparer à une API que l'on interroge. Avec une API classique, c'est vous qui posez la question : votre application appelle le service, demande l'état actuel des données, et obtient une réponse. C'est le modèle « pull » : on tire l'information quand on en a besoin.</p>
+        <p>Le problème, c'est que vous ne savez pas quand quelque chose change. Pour rester à jour, vous êtes obligé d'interroger le service très régulièrement, par exemple toutes les minutes. C'est ce qu'on appelle le « polling » : la plupart de ces appels ne rapportent rien de neuf et gaspillent des ressources des deux côtés.</p>
+        <p>Le webhook inverse la logique. C'est le modèle « push » : le service vous prévient lui-même au moment où l'événement arrive. Vous ne demandez plus rien, vous écoutez. Résumé en une phrase :</p>
+        <ul>
+          <li><strong>API classique (pull)</strong> : votre application va chercher l'information quand elle le décide.</li>
+          <li><strong>Webhook (push)</strong> : le service envoie l'information dès qu'elle existe, en temps réel.</li>
+          <li><strong>Conséquence</strong> : moins d'appels inutiles, des réactions immédiates, une charge réduite des deux côtés.</li>
+        </ul>
+        <p>Les deux approches sont complémentaires. On utilise souvent un webhook pour être prévenu d'un événement, puis une API classique pour aller récupérer des détails supplémentaires si besoin.</p>
+
+        <h2>Des exemples concrets du quotidien</h2>
+        <p>Les webhooks sont partout dès qu'on enchaîne plusieurs services. Voici les cas les plus courants :</p>
+        <ul>
+          <li><strong>Paiement Stripe</strong> : quand un client paie, Stripe envoie un webhook à votre serveur. Vous débloquez l'accès au produit ou marquez la commande comme payée, sans rien surveiller manuellement.</li>
+          <li><strong>Message reçu</strong> : sur une messagerie ou un outil de chat, chaque nouveau message peut déclencher un webhook qui transmet le contenu à votre application pour le traiter ou le router.</li>
+          <li><strong>Formulaire rempli</strong> : un formulaire de contact peut envoyer un webhook qui ajoute automatiquement le prospect dans un tableur, un CRM ou une boîte mail.</li>
+          <li><strong>Téléphonie</strong> : quand un appel se termine, la plateforme téléphonique envoie un webhook avec la durée, le numéro et parfois la transcription. C'est exactement ce qui permet à un standard intelligent de noter une réservation ou de relancer un client juste après l'appel.</li>
+        </ul>
+        <p>Le point commun de tous ces cas : un événement se produit dans un service, et un autre service réagit instantanément, sans intervention humaine.</p>
+
+        <h2>Comment ça s'utilise en pratique</h2>
+        <p>Mettre en place un webhook tient en trois étapes. D'abord, vous préparez une URL d'écoute : une adresse publique de votre application capable de recevoir une requête HTTP. Ensuite, vous donnez cette URL au service émetteur, dans ses réglages, en indiquant quels événements doivent la déclencher. Enfin, votre code lit le contenu reçu et agit.</p>
+        <p>Ce contenu reçu s'appelle le « payload ». C'est en général un objet JSON qui décrit l'événement. Voici à quoi peut ressembler le payload d'un paiement :</p>
+        <pre><code>POST /webhooks/stripe
+Content-Type: application/json
+
+{
+  "event": "payment.succeeded",
+  "amount": 2990,
+  "currency": "eur",
+  "customer_email": "client@example.com"
+}</code></pre>
+        <p>Votre application lit ces champs, déclenche l'action voulue, puis répond avec un code <code>200</code> pour confirmer la bonne réception. Si elle ne répond pas, la plupart des services réessaient l'envoi plus tard, ce qui évite de perdre un événement en cas de coupure passagère.</p>
+
+        <h2>La sécurité : vérifier la signature</h2>
+        <p>Comme votre URL d'écoute est publique, n'importe qui pourrait théoriquement lui envoyer de fausses requêtes. Il faut donc s'assurer que le webhook vient bien du service attendu. La méthode standard est la signature : l'émetteur calcule une empreinte de la requête à l'aide d'une clé secrète partagée, et l'ajoute dans un en-tête. Votre application recalcule cette empreinte de son côté et compare. Si les deux correspondent, le message est authentique.</p>
+        <p>Quelques bonnes pratiques utiles :</p>
+        <ul>
+          <li>Toujours servir l'URL d'écoute en HTTPS pour chiffrer les données en transit.</li>
+          <li>Vérifier la signature avant de traiter le payload, et rejeter toute requête non signée.</li>
+          <li>Ne jamais inscrire la clé secrète dans le code : la stocker dans une variable d'environnement.</li>
+          <li>Gérer les doublons, car un même événement peut parfois être livré plusieurs fois.</li>
+        </ul>
+
+        <h2>Webhooks et automatisation</h2>
+        <p>Les webhooks prennent toute leur valeur quand on les branche à un outil d'automatisation. Un service comme n8n peut exposer une URL d'écoute prête à l'emploi : vous la collez dans le service émetteur, et chaque événement déclenche automatiquement un enchaînement d'actions. Un paiement arrive, n8n reçoit le webhook, ajoute une ligne dans un tableur, envoie un email de confirmation et notifie l'équipe, le tout sans écrire de serveur.</p>
+        <p>C'est ce qui rend les webhooks si centraux : ils sont le déclencheur naturel des scénarios automatisés. Là où l'API classique vous demande d'aller chercher l'information, le webhook l'apporte au bon moment et lance la chaîne. Une fois cette mécanique comprise, connecter vos outils entre eux devient une question de minutes plutôt que de jours.</p>
+
+        <h2>En résumé</h2>
+        <p>Un webhook est un message HTTP qu'un service envoie dès qu'un événement se produit, par opposition à l'API classique qu'il faut interroger soi-même. C'est le passage du « pull » au « push » : du temps réel, moins d'appels inutiles, et une porte d'entrée idéale vers l'automatisation. Que ce soit pour un paiement, un message, un formulaire ou un appel téléphonique, le principe reste le même : un événement déclenche une réaction immédiate, et c'est exactement ce qui permet de relier vos applications sans effort.</p>
+      </div>
+
+      <div class="related">
+        <h3>À lire aussi</h3>
+        <ul>
+          <li><a href="index.html">Tous les articles</a></li>
+          <li><a href="api-rest-expliquee.html">L'API REST expliquée simplement</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Paul-Anatolie Vienne</span>
+      <span><a href="https://nexone-landing.netlify.app/">NexOne — standard téléphonique IA pour restaurants</a></span>
+    </div>
+  </footer>
+</body>
+</html>
